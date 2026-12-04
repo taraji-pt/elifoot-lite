@@ -44,9 +44,9 @@ def download_image(url: str) -> tuple[bytes, str]:
     if len(data) > MAX_BYTES:
         raise ValueError(f"Image exceeds {MAX_BYTES // (1024 * 1024)} MB: {url}")
 
-    if data.startswith(b"\\x89PNG\\r\\n\\x1a\\n"):
+    if data.startswith(bytes.fromhex("89504e470d0a1a0a")):
         extension = "png"
-    elif data.startswith(b"\\xff\\xd8\\xff"):
+    elif data.startswith(bytes.fromhex("ffd8ff")):
         extension = "jpg"
     elif data.startswith(b"RIFF") and data[8:12] == b"WEBP":
         extension = "webp"
