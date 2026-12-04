@@ -125,6 +125,15 @@ def process(item: dict) -> None:
     request_path = item.get("_request_path")
     if request_path:
         Path(request_path).unlink(missing_ok=True)
+    else:
+        # A manual dispatch for this club also clears any queued request files.
+        for queued in REQUEST_DIR.glob("*.json"):
+            try:
+                queued_item = json.loads(queued.read_text(encoding="utf-8"))
+                if int(queued_item.get("team_id", -1)) == team_id:
+                    queued.unlink(missing_ok=True)
+            except (ValueError, OSError, json.JSONDecodeError):
+                continue
 
     print(f"Imported team {team_id}: {badge_rel} ({len(badge_data)} bytes), "
           f"{stadium_rel} ({len(stadium_data)} bytes)")
