@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Download approved club images and update the matching TEAMS entry."""
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlparse
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+ROOT = Path(__file__).resolve().parents[1]
+TEAMS_FILE = ROOT / "src/data/teams.ts"
+REQUEST_DIR = ROOT / "assets-import/requests"
+MAX_BYTES = 12 * 1024 * 1024
+ALLOWED_HOSTS = {"sortitoutsi.b-cdn.net", "sortitoutsidospaces.b-cdn.net"}
+
+
+def validate_url(url: str) -> None:
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or parsed.hostname not in ALLOWED_HOSTS:
+        raise ValueError(f"URL not allowed (HTTPS Sortitoutsi CDN only): {url}")
+    if parsed.username or parsed.password or parsed.port not in (None, 443):
+        raise ValueError(f"URL contains unsupported authority fields: {url}")
+
+
+class SafeRedirectHandler(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        validate_url(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def download_image(url: str) -> tuple[bytes, str]:
+    validate_url(url)
+    request = Request(url, headers={"User-Agent": "MiniElifoot-ClubAssetImporter/1.0"})
+    opener = build_opener(SafeRedirectHandler())
+    with opener.open(request, timeout=45) as response:
+        validate_url(response.geturl())
+        data = response.read(MAX_BYTES + 1)
+    if not data:
+        raise ValueError(f"Empty image response: {url}")
+    if len(data) > MAX_BYTES:
+        raise ValueError(f"Image exceeds {MAX_BYTES // (1024 * 1024)} MB: {url}")
+
+    if data.startswith(b"\\x89PNG\\r\\n\\x1a\\n"):
+        extension = "png"
+    elif data.startswith(b"\\xff\\xd8\\xff"):
+        extension = "jpg"
+    elif data.startswith(b"RIFF") and data[8:12] == b"WEBP":
+        extension = "webp"
+    else:
+        raise ValueError(f"Downloaded content is not a supported PNG/JPEG/WebP image: {url}")
+    return data, extension
+
+
+def load_requests() -> list[dict]:
+    team_id = os.environ.get("INPUT_TEAM_ID", "").strip()
+    if team_id:
+        return [{
+            "team_id": team_id,
+            "badge_url": os.environ.get("INPUT_BADGE_URL", "").strip(),
+            "stadium_url": os.environ.get("INPUT_STADIUM_URL", "").strip(),
+            "stadium_filename": os.environ.get("INPUT_STADIUM_FILENAME", "").strip(),
+        }]
+
+    requests = []
+    for path in sorted(REQUEST_DIR.glob("*.json")):
+        with path.open(encoding="utf-8") as handle:
+            item = json.load(handle)
+        item["_request_path"] = path
+        requests.append(item)
+    if not requests:
+        raise RuntimeError("No import request found.")
+    return requests
+
+
+def update_team(team_id: int, badge_path: str, stadium_path: str) -> None:
+    source = TEAMS_FILE.read_text(encoding="utf-8")
+    marker = "export const TEAMS: TeamSeed[] = "
+    marker_at = source.index(marker)
+    array_start = source.index("[", marker_at)
+    array_end = source.rfind("];")
+    if array_end < array_start:
+        raise RuntimeError("Could not locate the TEAMS array terminator.")
+
+    teams = json.loads(source[array_start:array_end + 1])
+    matches = [team for team in teams if team.get("id") == team_id]
+    if len(matches) != 1:
+        raise RuntimeError(f"Expected exactly one team with ID {team_id}; found {len(matches)}.")
+
+    matches[0]["badge"] = badge_path
+    matches[0]["stadiumImage"] = stadium_path
+    updated = source[:array_start] + json.dumps(teams, ensure_ascii=False, indent=2) + source[array_end + 1:]
+    TEAMS_FILE.write_text(updated, encoding="utf-8")
+
+
+def process(item: dict) -> None:
+    team_id = int(item["team_id"])
+    if team_id <= 0:
+        raise ValueError("team_id must be a positive integer.")
+    badge_url = str(item["badge_url"]).strip()
+    stadium_url = str(item["stadium_url"]).strip()
+    stadium_stem = str(item["stadium_filename"]).strip().lower()
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", stadium_stem):
+        raise ValueError("stadium_filename must be a lowercase hyphenated filename stem.")
+
+    badge_data, badge_ext = download_image(badge_url)
+    stadium_data, stadium_ext = download_image(stadium_url)
+
+    badge_rel = f"/assets/badges/club_{team_id}.{badge_ext}"
+    stadium_rel = f"/assets/stadiums/{stadium_stem}.{stadium_ext}"
+    badge_file = ROOT / "public" / badge_rel.lstrip("/")
+    stadium_file = ROOT / "public" / stadium_rel.lstrip("/")
+    badge_file.parent.mkdir(parents=True, exist_ok=True)
+    stadium_file.parent.mkdir(parents=True, exist_ok=True)
+    badge_file.write_bytes(badge_data)
+    stadium_file.write_bytes(stadium_data)
+
+    update_team(team_id, badge_rel, stadium_rel)
+    request_path = item.get("_request_path")
+    if request_path:
+        Path(request_path).unlink(missing_ok=True)
+
+    print(f"Imported team {team_id}: {badge_rel} ({len(badge_data)} bytes), "
+          f"{stadium_rel} ({len(stadium_data)} bytes)")
+
+
+def main() -> int:
+    try:
+        for item in load_requests():
+            process(item)
+    except (KeyError, ValueError, OSError, URLError, HTTPError, RuntimeError) as error:
+        print(f"Asset import failed: {error}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
