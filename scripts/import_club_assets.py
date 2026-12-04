@@ -38,9 +38,12 @@ def download_image(url: str) -> tuple[bytes, str]:
     opener = build_opener(SafeRedirectHandler())
     with opener.open(request, timeout=45) as response:
         validate_url(response.geturl())
+        content_type = response.headers.get_content_type()
         data = response.read(MAX_BYTES + 1)
     if not data:
         raise ValueError(f"Empty image response: {url}")
+    if data.lstrip().startswith((b"<!DOCTYPE", b"<html", b"<HTML")):
+        raise ValueError(f"CDN returned HTML instead of an image (HTTP 200, content-type={content_type}): {url}")
     if len(data) > MAX_BYTES:
         raise ValueError(f"Image exceeds {MAX_BYTES // (1024 * 1024)} MB: {url}")
 
