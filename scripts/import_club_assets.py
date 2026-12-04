@@ -83,7 +83,8 @@ def update_team(team_id: int, badge_path: str, stadium_path: str) -> None:
     source = TEAMS_FILE.read_text(encoding="utf-8")
     marker = "export const TEAMS: TeamSeed[] = "
     marker_at = source.index(marker)
-    array_start = source.index("[", marker_at)
+    array_assignment = source.index("= [", marker_at)
+    array_start = array_assignment + 2
     array_end = source.rfind("];")
     if array_end < array_start:
         raise RuntimeError("Could not locate the TEAMS array terminator.")
