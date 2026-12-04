@@ -148,18 +148,33 @@ def update_team(team_id: int, badge_path: str, stadium_path: str) -> None:
     obj = source[left:right]
 
     def set_field(text: str, field: str, value: str) -> str:
+        # Existing values may use either quote style; insert the field if absent.
         pattern = re.compile(
             r'(?m)^(\s*["\']?' + re.escape(field) + r'["\']?\s*:\s*)'
-            r'(["\'])(?:\\.|(?!\2)[^\\])*?\2'
+            r'(["\'])(?:\\.|[^\\])*?\2\s*,?'
         )
         updated, count = pattern.subn(
-            lambda m: m.group(1) + json.dumps(value, ensure_ascii=False),
+            lambda m: m.group(1) + json.dumps(value, ensure_ascii=False) + ",",
             text,
             count=1,
         )
-        if count != 1:
-            raise RuntimeError(f"Could not uniquely update field '{field}' for team {team_id}.")
-        return updated
+        if count:
+            return updated
+
+        # Older team records may not yet define stadiumImage. Add it directly
+        # after badge, preserving the rest of the object verbatim.
+        if field == "stadiumImage":
+            badge_line = re.compile(r'(?m)^(\s*["\']?badge["\']?\s*:\s*["\'](?:\\.|[^\\])*?["\']\s*,?)\s*$')
+            updated, count = badge_line.subn(
+                lambda m: m.group(1) + "\n" + re.match(r"\s*", m.group(1)).group(0)
+                + '"stadiumImage": ' + json.dumps(value, ensure_ascii=False) + ",",
+                text,
+                count=1,
+            )
+            if count:
+                return updated
+        raise RuntimeError(f"Could not update or insert field '{field}' for team {team_id}.")
+
 
     new_obj = set_field(obj, "badge", badge_path)
     new_obj = set_field(new_obj, "stadiumImage", stadium_path)
