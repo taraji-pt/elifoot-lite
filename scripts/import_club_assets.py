@@ -15,13 +15,13 @@ ROOT = Path(__file__).resolve().parents[1]
 TEAMS_FILE = ROOT / "src/data/teams.ts"
 REQUEST_DIR = ROOT / "assets-import/requests"
 MAX_BYTES = 12 * 1024 * 1024
-ALLOWED_HOSTS = {"sortitoutsi.b-cdn.net", "sortitoutsidospaces.b-cdn.net"}
+ALLOWED_HOSTS = {"sortitoutsi.b-cdn.net", "sortitoutsidospaces.b-cdn.net", "upload.wikimedia.org"}
 
 
 def validate_url(url: str) -> None:
     parsed = urlparse(url)
     if parsed.scheme != "https" or parsed.hostname not in ALLOWED_HOSTS:
-        raise ValueError(f"URL not allowed (HTTPS Sortitoutsi CDN only): {url}")
+        raise ValueError(f"URL not allowed (HTTPS approved image hosts only): {url}")
     if parsed.username or parsed.password or parsed.port not in (None, 443):
         raise ValueError(f"URL contains unsupported authority fields: {url}")
 
