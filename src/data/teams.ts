@@ -5000,4 +5000,41 @@ export const TEAMS: TeamSeed[] = [
     }
   ]
 }
+,
+{
+  "id": 343,
+  "name": "Union Sportive de la Médina d'Alger",
+  "country": "ALG",
+  "stadium": "Stade Omar Hamadi",
+  "city": "Alger",
+  "rating": 59,
+  "capacity": 17500,
+  "founded": 1937,
+  "badge": "",
+  "stadiumImage": "",
+  "primaryColor": "#EE0000",
+  "secondaryColor": "#080808",
+  "players": [
+    { "name": "Oussama Benbout", "position": "GR", "nationality": "ALG" },
+    { "name": "Mohamed Idir Hadid", "position": "GR", "nationality": "ALG" },
+    { "name": "Achref Abada", "position": "DEF", "nationality": "ALG" },
+    { "name": "Saâdi Radouani", "position": "DEF", "nationality": "ALG" },
+    { "name": "Haithem Loucif", "position": "DEF", "nationality": "ALG" },
+    { "name": "Che Malone", "position": "DEF", "nationality": "CMR" },
+    { "name": "Ilyes Chetti", "position": "DEF", "nationality": "ALG" },
+    { "name": "Imad Eddine Azzi", "position": "DEF", "nationality": "ALG" },
+    { "name": "Raouf Benguit", "position": "MED", "nationality": "ALG" },
+    { "name": "Zakaria Draoui", "position": "MED", "nationality": "ALG" },
+    { "name": "Aimé Tendeng", "position": "MED", "nationality": "SEN" },
+    { "name": "Glody Likonza", "position": "MED", "nationality": "COD" },
+    { "name": "Dhirar Bensaadallah", "position": "MED", "nationality": "ALG" },
+    { "name": "Salah Eddine Bouziani", "position": "MED", "nationality": "ALG" },
+    { "name": "Houssemeddine Ghacha", "position": "AV", "nationality": "ALG" },
+    { "name": "Ahmed Khaldi", "position": "AV", "nationality": "ALG" },
+    { "name": "Farid Boulaya", "position": "AV", "nationality": "ALG" },
+    { "name": "Mohamed El Amine Ramdaoui", "position": "AV", "nationality": "ALG" },
+    { "name": "Ghiles Guenaoui", "position": "AV", "nationality": "ALG" },
+    { "name": "Dramane Kamagaté", "position": "AV", "nationality": "CIV" }
+  ]
+}
 ];
