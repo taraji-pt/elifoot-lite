@@ -4883,4 +4883,120 @@ export const TEAMS: TeamSeed[] = [
       }
     ]
   }
+,
+{
+  "id": 342,
+  "name": "ASC Jaraaf",
+  "country": "SEN",
+  "stadium": "Stade Léopold Sédar Senghor",
+  "city": "Dakar",
+  "rating": 52,
+  "capacity": 60000,
+  "founded": 1969,
+  "badge": "",
+  "primaryColor": "#298B5A",
+  "secondaryColor": "#FFFFFF",
+  "players": [
+    {
+      "name": "Bécaye Seck",
+      "position": "GR",
+      "nationality": "SEN"
+    },
+    {
+      "name": "Ibrahima Dione",
+      "position": "GR",
+      "nationality": "SEN"
+    },
+    {
+      "name": "Moussa Guissé",
+      "position": "DEF",
+      "nationality": "SEN"
+    },
+    {
+      "name": "Fara Gaye",
+      "position": "DEF",
+      "nationality": "SEN"
+    },
+    {
+      "name": "Malick Sembène",
+      "position": "DEF",
+      "nationality": "SEN"
+    },
+    {
+      "name": "Nouha Coly",
+      "position": "DEF",
+      "nationality": "SEN"
+    },
+    {
+      "name": "Adama Barry",
+      "position": "DEF",
+      "nationality": "SEN"
+    },
+    {
+      "name": "Ibrahima Djite",
+      "position": "DEF",
+      "nationality": "SEN"
+    },
+    {
+      "name": "Youssoupha Camara",
+      "position": "MED",
+      "nationality": "SEN"
+    },
+    {
+      "name": "Abdoulaye Oualy",
+      "position": "MED",
+      "nationality": "SEN"
+    },
+    {
+      "name": "Mor Talla Faye",
+      "position": "MED",
+      "nationality": "SEN"
+    },
+    {
+      "name": "Malick N'Doye",
+      "position": "MED",
+      "nationality": "SEN"
+    },
+    {
+      "name": "Alphousseyni Diambang",
+      "position": "MED",
+      "nationality": "SEN"
+    },
+    {
+      "name": "Sadraque Monteiro",
+      "position": "MED",
+      "nationality": "GNB"
+    },
+    {
+      "name": "Ababacar Sarr",
+      "position": "AV",
+      "nationality": "SEN"
+    },
+    {
+      "name": "Mbaye Fall",
+      "position": "AV",
+      "nationality": "SEN"
+    },
+    {
+      "name": "Seydina Mbaye",
+      "position": "AV",
+      "nationality": "SEN"
+    },
+    {
+      "name": "Boubacar Fall",
+      "position": "AV",
+      "nationality": "SEN"
+    },
+    {
+      "name": "Junior Soumaré",
+      "position": "AV",
+      "nationality": "SEN"
+    },
+    {
+      "name": "Alassane N'Diaye",
+      "position": "AV",
+      "nationality": "SEN"
+    }
+  ]
+}
 ];
