@@ -4893,7 +4893,8 @@ export const TEAMS: TeamSeed[] = [
   "rating": 52,
   "capacity": 60000,
   "founded": 1969,
-  "badge": "",
+  "badge": "/assets/badges/club_342.png",
+  "stadiumImage": "/assets/stadiums/asc-jaraaf.jpg",
   "primaryColor": "#298B5A",
   "secondaryColor": "#FFFFFF",
   "players": [
