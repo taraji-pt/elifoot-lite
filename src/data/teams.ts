@@ -5010,8 +5010,8 @@ export const TEAMS: TeamSeed[] = [
   "rating": 59,
   "capacity": 17500,
   "founded": 1937,
-  "badge": "",
-  "stadiumImage": "",
+  "badge": "/assets/badges/club_343.png",
+  "stadiumImage": "/assets/stadiums/usm-alger.jpg",
   "primaryColor": "#EE0000",
   "secondaryColor": "#080808",
   "players": [
