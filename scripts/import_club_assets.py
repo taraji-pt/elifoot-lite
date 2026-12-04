@@ -80,40 +80,80 @@ def load_requests() -> list[dict]:
 
 
 def update_team(team_id: int, badge_path: str, stadium_path: str) -> None:
-    """Update only the matching team's asset fields without parsing TypeScript as JSON."""
+    """Update only the matching team object, preserving the rest of the TypeScript file."""
     source = TEAMS_FILE.read_text(encoding="utf-8")
     marker = "export const TEAMS: TeamSeed[] = "
     marker_at = source.index(marker)
-    array_assignment = source.index("= [", marker_at)
-    array_start = array_assignment + 3
+    array_start = source.index("[", source.index("=", marker_at))
     array_end = source.rfind("];")
-    if array_end < array_start:
-        raise RuntimeError("Could not locate the TEAMS array terminator.")
+    if array_end <= array_start:
+        raise RuntimeError("Could not locate the TEAMS array.")
 
-    # Team objects are top-level array elements. Match their numeric id and
-    # then replace only the two asset string values in that object.
-    team_pattern = re.compile(
-        r"(?ms)^\s*\{(?:(?!^\s*\},?\s*$).)*?^\s*[\"']id[\"']\s*:\s*"
-        + re.escape(str(team_id))
-        + r"\s*,?(?:(?!^\s*\},?\s*$).)*?^\s*\},?\s*$"
-    )
-    matches = list(team_pattern.finditer(source, array_start, array_end))
+    # Locate top-level team object boundaries by tracking braces while
+    # ignoring braces inside quoted strings and comments.
+    objects = []
+    depth = 0
+    quote = None
+    escaped = False
+    line_comment = False
+    block_comment = False
+    obj_start = None
+    i = array_start + 1
+    while i < array_end:
+        ch = source[i]
+        nxt = source[i + 1] if i + 1 < array_end else ""
+        if line_comment:
+            if ch == "\n":
+                line_comment = False
+        elif block_comment:
+            if ch == "*" and nxt == "/":
+                block_comment = False
+                i += 1
+        elif quote:
+            if escaped:
+                escaped = False
+            elif ch == "\\":
+                escaped = True
+            elif ch == quote:
+                quote = None
+        elif ch == "/" and nxt == "/":
+            line_comment = True
+            i += 1
+        elif ch == "/" and nxt == "*":
+            block_comment = True
+            i += 1
+        elif ch in ("'", '"', "\`"):
+            quote = ch
+        elif ch == "{":
+            if depth == 0:
+                obj_start = i
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0 and obj_start is not None:
+                objects.append((obj_start, i + 1))
+                obj_start = None
+        i += 1
+
+    matches = []
+    for left, right in objects:
+        obj = source[left:right]
+        id_match = re.search(r'(?m)^\s*["\']?id["\']?\s*:\s*(\d+)\s*,?', obj)
+        if id_match and int(id_match.group(1)) == team_id:
+            matches.append((left, right))
     if len(matches) != 1:
-        raise RuntimeError(
-            f"Expected exactly one team object with ID {team_id}; found {len(matches)}."
-        )
+        raise RuntimeError(f"Expected exactly one team object with ID {team_id}; found {len(matches)}.")
 
-    match = matches[0]
-    team_text = match.group(0)
+    left, right = matches[0]
+    obj = source[left:right]
 
-    def replace_string_field(text: str, field: str, value: str) -> str:
-        field_pattern = re.compile(
-            r'(["\\'])' + re.escape(field) + r'\\1\\s*:\\s*'
-            r'(["\\'])(?:\\\\.|(?!\\2).)*?\\2'
+    def set_field(text: str, field: str, value: str) -> str:
+        pattern = re.compile(
+            r'(?m)^(\s*["\']?' + re.escape(field) + r'["\']?\s*:\s*)'
+            r'(["\'])(?:\\.|(?!\2)[^\\])*?\2'
         )
-        updated, count = field_pattern.subn(
-            lambda m: m.group(1) + field + m.group(1) + ": "
-            + json.dumps(value, ensure_ascii=False),
+        updated, count = pattern.subn(
+            lambda m: m.group(1) + json.dumps(value, ensure_ascii=False),
             text,
             count=1,
         )
@@ -121,10 +161,9 @@ def update_team(team_id: int, badge_path: str, stadium_path: str) -> None:
             raise RuntimeError(f"Could not uniquely update field '{field}' for team {team_id}.")
         return updated
 
-    updated_team = replace_string_field(team_text, "badge", badge_path)
-    updated_team = replace_string_field(updated_team, "stadiumImage", stadium_path)
-    updated_source = source[:match.start()] + updated_team + source[match.end():]
-    TEAMS_FILE.write_text(updated_source, encoding="utf-8")
+    new_obj = set_field(obj, "badge", badge_path)
+    new_obj = set_field(new_obj, "stadiumImage", stadium_path)
+    TEAMS_FILE.write_text(source[:left] + new_obj + source[right:], encoding="utf-8")
 
 
 def process(item: dict) -> None:
