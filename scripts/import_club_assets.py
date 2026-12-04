@@ -80,24 +80,51 @@ def load_requests() -> list[dict]:
 
 
 def update_team(team_id: int, badge_path: str, stadium_path: str) -> None:
+    """Update only the matching team's asset fields without parsing TypeScript as JSON."""
     source = TEAMS_FILE.read_text(encoding="utf-8")
     marker = "export const TEAMS: TeamSeed[] = "
     marker_at = source.index(marker)
     array_assignment = source.index("= [", marker_at)
-    array_start = array_assignment + 2
+    array_start = array_assignment + 3
     array_end = source.rfind("];")
     if array_end < array_start:
         raise RuntimeError("Could not locate the TEAMS array terminator.")
 
-    teams = json.loads(source[array_start:array_end + 1])
-    matches = [team for team in teams if team.get("id") == team_id]
+    # Team objects are top-level array elements. Match their numeric id and
+    # then replace only the two asset string values in that object.
+    team_pattern = re.compile(
+        r"(?ms)^\s*\{(?:(?!^\s*\},?\s*$).)*?^\s*[\"']id[\"']\s*:\s*"
+        + re.escape(str(team_id))
+        + r"\s*,?(?:(?!^\s*\},?\s*$).)*?^\s*\},?\s*$"
+    )
+    matches = list(team_pattern.finditer(source, array_start, array_end))
     if len(matches) != 1:
-        raise RuntimeError(f"Expected exactly one team with ID {team_id}; found {len(matches)}.")
+        raise RuntimeError(
+            f"Expected exactly one team object with ID {team_id}; found {len(matches)}."
+        )
 
-    matches[0]["badge"] = badge_path
-    matches[0]["stadiumImage"] = stadium_path
-    updated = source[:array_start] + json.dumps(teams, ensure_ascii=False, indent=2) + source[array_end + 1:]
-    TEAMS_FILE.write_text(updated, encoding="utf-8")
+    match = matches[0]
+    team_text = match.group(0)
+
+    def replace_string_field(text: str, field: str, value: str) -> str:
+        field_pattern = re.compile(
+            r'(["\\'])' + re.escape(field) + r'\\1\\s*:\\s*'
+            r'(["\\'])(?:\\\\.|(?!\\2).)*?\\2'
+        )
+        updated, count = field_pattern.subn(
+            lambda m: m.group(1) + field + m.group(1) + ": "
+            + json.dumps(value, ensure_ascii=False),
+            text,
+            count=1,
+        )
+        if count != 1:
+            raise RuntimeError(f"Could not uniquely update field '{field}' for team {team_id}.")
+        return updated
+
+    updated_team = replace_string_field(team_text, "badge", badge_path)
+    updated_team = replace_string_field(updated_team, "stadiumImage", stadium_path)
+    updated_source = source[:match.start()] + updated_team + source[match.end():]
+    TEAMS_FILE.write_text(updated_source, encoding="utf-8")
 
 
 def process(item: dict) -> None:
