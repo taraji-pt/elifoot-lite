@@ -617,4 +617,40 @@ export const TEAMS: TeamSeed[] = [{
     { "name": "Sherzod Mahamadiev", "position": "AV", "nationality": "TJK" },
     { "name": "Dilovarsho Ganiev", "position": "AV", "nationality": "TJK" }
   ]
+},
+{
+  "id": 351,
+  "name": "Horoya AC",
+  "country": "GUI",
+  "stadium": "Stade de Yorokoguia",
+  "city": "Dubréka",
+  "rating": 51,
+  "capacity": 5000,
+  "founded": 1975,
+  "badge": "/assets/badges/club_351.png",
+  "stadiumImage": "/assets/stadiums/horoya-ac.jpg",
+  "primaryColor": "#E30613",
+  "secondaryColor": "#FFFFFF",
+  "players": [
+    { "name": "Sekou Salifou Sylla", "position": "GR", "nationality": "GUI" },
+    { "name": "Kerfala Sanoh", "position": "GR", "nationality": "GUI" },
+    { "name": "Salif Coulibaly", "position": "DEF", "nationality": "MLI" },
+    { "name": "Alsény Camara", "position": "DEF", "nationality": "GUI" },
+    { "name": "Mohamed Lamine Fofana", "position": "DEF", "nationality": "GUI" },
+    { "name": "M'Bemba Camara", "position": "DEF", "nationality": "GUI" },
+    { "name": "Abou Mangué", "position": "DEF", "nationality": "GUI" },
+    { "name": "El Jireh Nsingani", "position": "DEF", "nationality": "COD" },
+    { "name": "Ismaël Camara", "position": "MED", "nationality": "GUI" },
+    { "name": "Seyei Sebe Baffour", "position": "MED", "nationality": "GHA" },
+    { "name": "Abdoulaye Paye Camara", "position": "MED", "nationality": "GUI" },
+    { "name": "Alsény Soumah", "position": "MED", "nationality": "GUI" },
+    { "name": "Aboubacar Sylla", "position": "MED", "nationality": "GUI" },
+    { "name": "Lansana Sylla", "position": "MED", "nationality": "GUI" },
+    { "name": "Yakhouba Barry", "position": "AV", "nationality": "GUI" },
+    { "name": "Mandela Ocansey", "position": "AV", "nationality": "BFA" },
+    { "name": "Daouda Camara", "position": "AV", "nationality": "GUI" },
+    { "name": "Alya Touré", "position": "AV", "nationality": "GUI" },
+    { "name": "Naby Soumah", "position": "AV", "nationality": "GUI" },
+    { "name": "Sekou Keita", "position": "AV", "nationality": "GUI" }
+  ]
 }];
