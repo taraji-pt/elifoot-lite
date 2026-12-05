@@ -71,9 +71,16 @@ def load_requests() -> list[dict]:
     requests = []
     for path in sorted(REQUEST_DIR.glob("*.json")):
         with path.open(encoding="utf-8") as handle:
-            item = json.load(handle)
-        item["_request_path"] = path
-        requests.append(item)
+            payload = json.load(handle)
+        # A request file may contain one club object or a batch of club objects.
+        items = payload if isinstance(payload, list) else [payload]
+        if not items:
+            raise RuntimeError(f"Empty import request: {path}")
+        for item in items:
+            if not isinstance(item, dict):
+                raise ValueError(f"Every import request in {path} must be an object.")
+            item["_request_path"] = path
+            requests.append(item)
     if not requests:
         raise RuntimeError("No import request found.")
     return requests
@@ -204,15 +211,15 @@ def process(item: dict) -> None:
     stadium_file.write_bytes(stadium_data)
 
     update_team(team_id, badge_rel, stadium_rel)
-    request_path = item.get("_request_path")
-    if request_path:
-        Path(request_path).unlink(missing_ok=True)
-    else:
+    # Queued request files are removed by main() only after the entire
+    # batch succeeds, so a failed item never discards unprocessed requests.
+    if not item.get("_request_path"):
         # A manual dispatch for this club also clears any queued request files.
         for queued in REQUEST_DIR.glob("*.json"):
             try:
-                queued_item = json.loads(queued.read_text(encoding="utf-8"))
-                if int(queued_item.get("team_id", -1)) == team_id:
+                payload = json.loads(queued.read_text(encoding="utf-8"))
+                queued_items = payload if isinstance(payload, list) else [payload]
+                if any(int(entry.get("team_id", -1)) == team_id for entry in queued_items if isinstance(entry, dict)):
                     queued.unlink(missing_ok=True)
             except (ValueError, OSError, json.JSONDecodeError):
                 continue
@@ -223,8 +230,13 @@ def process(item: dict) -> None:
 
 def main() -> int:
     try:
-        for item in load_requests():
+        requests = load_requests()
+        for item in requests:
             process(item)
+        # Delete each queued file only after every item in the batch succeeded.
+        queued_paths = {Path(item["_request_path"]) for item in requests if item.get("_request_path")}
+        for path in queued_paths:
+            path.unlink(missing_ok=True)
     except (KeyError, ValueError, OSError, URLError, HTTPError, RuntimeError) as error:
         print(f"Asset import failed: {error}", file=sys.stderr)
         return 1
