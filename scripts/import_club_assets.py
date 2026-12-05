@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TEAMS_FILE = ROOT / "src/data/teams.ts"
 REQUEST_DIR = ROOT / "assets-import/requests"
 MAX_BYTES = 12 * 1024 * 1024
-ALLOWED_HOSTS = {"sortitoutsi.b-cdn.net", "sortitoutsidospaces.b-cdn.net", "upload.wikimedia.org"}
+ALLOWED_HOSTS = {"sortitoutsi.b-cdn.net", "sortitoutsidospaces.b-cdn.net", "upload.wikimedia.org", "www.europlan-online.de"}
 
 
 def validate_url(url: str) -> None:
