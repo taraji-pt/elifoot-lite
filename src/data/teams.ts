@@ -5386,4 +5386,121 @@ export const TEAMS: TeamSeed[] = [
     }
   ]
 }
+,
+{
+  "id": 347,
+  "name": "Mouloudia Club d'Alger",
+  "country": "ALG",
+  "stadium": "Stade Olympique du 5 Juillet",
+  "city": "Alger",
+  "rating": 59,
+  "capacity": 66000,
+  "founded": 1921,
+  "badge": "/assets/badges/club_347.png",
+  "primaryColor": "#00843D",
+  "secondaryColor": "#D71920",
+  "stadiumImage": "/assets/stadiums/mouloudia-club-dalger.jpg",
+  "players": [
+    {
+      "name": "Abdelatif Ramdane",
+      "position": "GR",
+      "nationality": "ALG"
+    },
+    {
+      "name": "Yassine Gourari",
+      "position": "GR",
+      "nationality": "FRA"
+    },
+    {
+      "name": "Ayoub Abdellaoui",
+      "position": "DEF",
+      "nationality": "ALG"
+    },
+    {
+      "name": "Ayoub Ghezala",
+      "position": "DEF",
+      "nationality": "ALG"
+    },
+    {
+      "name": "Mohamed Réda Halaïmia",
+      "position": "DEF",
+      "nationality": "ALG"
+    },
+    {
+      "name": "Marwane Khelif",
+      "position": "DEF",
+      "nationality": "ALG"
+    },
+    {
+      "name": "Abdelkader Menezla",
+      "position": "DEF",
+      "nationality": "ALG"
+    },
+    {
+      "name": "Aimen Bouguerra",
+      "position": "DEF",
+      "nationality": "ALG"
+    },
+    {
+      "name": "Zinedine Ferhat",
+      "position": "MED",
+      "nationality": "ALG"
+    },
+    {
+      "name": "Mohamed Zoungrana",
+      "position": "MED",
+      "nationality": "BFA"
+    },
+    {
+      "name": "Mohamed Benkhemassa",
+      "position": "MED",
+      "nationality": "ALG"
+    },
+    {
+      "name": "Merouane Mehdaoui",
+      "position": "MED",
+      "nationality": "ALG"
+    },
+    {
+      "name": "Oussama Benhaoua",
+      "position": "MED",
+      "nationality": "ALG"
+    },
+    {
+      "name": "Mohamed Islam Abdelkader",
+      "position": "MED",
+      "nationality": "ALG"
+    },
+    {
+      "name": "Zakaria Naïdji",
+      "position": "AV",
+      "nationality": "ALG"
+    },
+    {
+      "name": "Mohamed Saliou Bangoura",
+      "position": "AV",
+      "nationality": "GUI"
+    },
+    {
+      "name": "Ali Azaizeh",
+      "position": "AV",
+      "nationality": "JOR"
+    },
+    {
+      "name": "Soufiane Bayazid",
+      "position": "AV",
+      "nationality": "ALG"
+    },
+    {
+      "name": "Ben Ahmed Kohili",
+      "position": "AV",
+      "nationality": "ALG"
+    },
+    {
+      "name": "Siriman Konaté",
+      "position": "AV",
+      "nationality": "ALG"
+    }
+  ]
+}
 ];
