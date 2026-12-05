@@ -5503,4 +5503,41 @@ export const TEAMS: TeamSeed[] = [
     }
   ]
 }
+,
+{
+  "id": 348,
+  "name": "Hapoel Be'er-Sheva",
+  "country": "ISR",
+  "stadium": "Turner Stadium",
+  "city": "Be'er-Sheva",
+  "rating": 65,
+  "capacity": 16126,
+  "founded": 1949,
+  "badge": "/assets/badges/club_348.png",
+  "primaryColor": "#F60000",
+  "secondaryColor": "#FFFFFF",
+  "stadiumImage": "/assets/stadiums/hapoel-beer-sheva.jpg",
+  "players": [
+    { "name": "Ofir Marciano", "position": "GR", "nationality": "ISR" },
+    { "name": "Marco Wolff", "position": "GR", "nationality": "ARG" },
+    { "name": "Pedro Amador", "position": "DEF", "nationality": "POR" },
+    { "name": "Guy Mizrahi", "position": "DEF", "nationality": "ISR" },
+    { "name": "Djibril Diop", "position": "DEF", "nationality": "SEN" },
+    { "name": "Idan Nachmias", "position": "DEF", "nationality": "ISR" },
+    { "name": "Yoan Stoyanov", "position": "DEF", "nationality": "BUL" },
+    { "name": "Miguel Vítor", "position": "DEF", "nationality": "ISR" },
+    { "name": "Lucas Ventura", "position": "MED", "nationality": "BRA" },
+    { "name": "Dan Biton", "position": "MED", "nationality": "ISR" },
+    { "name": "Eliel Peretz", "position": "MED", "nationality": "ISR" },
+    { "name": "Hamode Kanaan", "position": "MED", "nationality": "ISR" },
+    { "name": "Amir Ganah", "position": "MED", "nationality": "ISR" },
+    { "name": "Amankwah Forson", "position": "MED", "nationality": "GHA" },
+    { "name": "Igor Zlatanović", "position": "AV", "nationality": "SRB" },
+    { "name": "Adrián Ugarriza", "position": "AV", "nationality": "PER" },
+    { "name": "Javon East", "position": "AV", "nationality": "JAM" },
+    { "name": "Zahi Ahmed", "position": "AV", "nationality": "ISR" },
+    { "name": "Mohamad Abu Rumi", "position": "AV", "nationality": "ISR" },
+    { "name": "João Victor", "position": "AV", "nationality": "BRA" }
+  ]
+}
 ];
