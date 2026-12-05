@@ -5037,4 +5037,353 @@ export const TEAMS: TeamSeed[] = [
     { "name": "Dramane Kamagaté", "position": "AV", "nationality": "CIV" }
   ]
 }
+,
+{
+  "id": 344,
+  "name": "Club Atlético de Madrid",
+  "country": "ESP",
+  "stadium": "Riyadh Air Metropolitano",
+  "city": "Madrid",
+  "rating": 87,
+  "capacity": 70692,
+  "founded": 1903,
+  "badge": "/assets/badges/club_344.png",
+  "primaryColor": "#CD0020",
+  "secondaryColor": "#FFFFFF",
+  "stadiumImage": "/assets/stadiums/atletico-madrid.jpg",
+  "players": [
+    {
+      "name": "Jan Oblak",
+      "position": "GR",
+      "nationality": "SVN"
+    },
+    {
+      "name": "Juan Musso",
+      "position": "GR",
+      "nationality": "ARG"
+    },
+    {
+      "name": "Marcos Llorente",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Cristian Romero",
+      "position": "DEF",
+      "nationality": "ARG"
+    },
+    {
+      "name": "Alejandro Grimaldo",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Marc Pubill",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Dávid Hancko",
+      "position": "DEF",
+      "nationality": "SVK"
+    },
+    {
+      "name": "Robin Le Normand",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Álex Baena",
+      "position": "MED",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Pablo Barrios",
+      "position": "MED",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Morten Hjulmand",
+      "position": "MED",
+      "nationality": "DEN"
+    },
+    {
+      "name": "Koke",
+      "position": "MED",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Johnny Cardoso",
+      "position": "MED",
+      "nationality": "USA"
+    },
+    {
+      "name": "Rodrigo Mendoza",
+      "position": "MED",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Julián Álvarez",
+      "position": "AV",
+      "nationality": "ARG"
+    },
+    {
+      "name": "Ademola Lookman",
+      "position": "AV",
+      "nationality": "NGA"
+    },
+    {
+      "name": "Kang-In Lee",
+      "position": "AV",
+      "nationality": "KOR"
+    },
+    {
+      "name": "Giuliano Simeone",
+      "position": "AV",
+      "nationality": "ARG"
+    },
+    {
+      "name": "Jonathan David",
+      "position": "AV",
+      "nationality": "CAN"
+    },
+    {
+      "name": "Alexander Sørloth",
+      "position": "AV",
+      "nationality": "NOR"
+    }
+  ]
+},
+{
+  "id": 345,
+  "name": "F.C. Barcelona",
+  "country": "ESP",
+  "stadium": "Spotify Camp Nou",
+  "city": "Barcelona",
+  "rating": 91,
+  "capacity": 62500,
+  "founded": 1899,
+  "badge": "/assets/badges/club_345.png",
+  "primaryColor": "#0041BD",
+  "secondaryColor": "#A50044",
+  "stadiumImage": "/assets/stadiums/barcelona.jpg",
+  "players": [
+    {
+      "name": "Joan García",
+      "position": "GR",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Dominik Livaković",
+      "position": "GR",
+      "nationality": "CRO"
+    },
+    {
+      "name": "Pau Cubarsí",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Eric García",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Jules Koundé",
+      "position": "DEF",
+      "nationality": "FRA"
+    },
+    {
+      "name": "Andreas Christensen",
+      "position": "DEF",
+      "nationality": "DEN"
+    },
+    {
+      "name": "João Cancelo",
+      "position": "DEF",
+      "nationality": "POR"
+    },
+    {
+      "name": "Gerard Martín",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Rodri",
+      "position": "MED",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Pedri",
+      "position": "MED",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Dani Olmo",
+      "position": "MED",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Frenkie de Jong",
+      "position": "MED",
+      "nationality": "NED"
+    },
+    {
+      "name": "Gavi",
+      "position": "MED",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Marc Bernal",
+      "position": "MED",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Lamine Yamal",
+      "position": "AV",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Raphinha",
+      "position": "AV",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Fermín",
+      "position": "AV",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Anthony Gordon",
+      "position": "AV",
+      "nationality": "ENG"
+    },
+    {
+      "name": "Gabriel Jesus",
+      "position": "AV",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Karim Adeyemi",
+      "position": "AV",
+      "nationality": "GER"
+    }
+  ]
+},
+{
+  "id": 346,
+  "name": "Real Madrid C.F.",
+  "country": "ESP",
+  "stadium": "Santiago Bernabéu",
+  "city": "Madrid",
+  "rating": 92,
+  "capacity": 83186,
+  "founded": 1902,
+  "badge": "/assets/badges/club_346.png",
+  "primaryColor": "#FFFFFF",
+  "secondaryColor": "#FEBE10",
+  "stadiumImage": "/assets/stadiums/real-madrid.jpg",
+  "players": [
+    {
+      "name": "Thibaut Courtois",
+      "position": "GR",
+      "nationality": "BEL"
+    },
+    {
+      "name": "Andriy Lunin",
+      "position": "GR",
+      "nationality": "UKR"
+    },
+    {
+      "name": "Éder Militão",
+      "position": "DEF",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Denzel Dumfries",
+      "position": "DEF",
+      "nationality": "NED"
+    },
+    {
+      "name": "Marc Cucurella",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Trent Alexander-Arnold",
+      "position": "DEF",
+      "nationality": "ENG"
+    },
+    {
+      "name": "Ibrahima Konaté",
+      "position": "DEF",
+      "nationality": "FRA"
+    },
+    {
+      "name": "Dean Huijsen",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Jude Bellingham",
+      "position": "MED",
+      "nationality": "ENG"
+    },
+    {
+      "name": "Federico Valverde",
+      "position": "MED",
+      "nationality": "URU"
+    },
+    {
+      "name": "Aurélien Tchouaméni",
+      "position": "MED",
+      "nationality": "FRA"
+    },
+    {
+      "name": "Bernardo Silva",
+      "position": "MED",
+      "nationality": "POR"
+    },
+    {
+      "name": "Arda Güler",
+      "position": "MED",
+      "nationality": "TUR"
+    },
+    {
+      "name": "Eduardo Camavinga",
+      "position": "MED",
+      "nationality": "FRA"
+    },
+    {
+      "name": "Kylian Mbappé",
+      "position": "AV",
+      "nationality": "FRA"
+    },
+    {
+      "name": "Vinícius Júnior",
+      "position": "AV",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Rodrygo",
+      "position": "AV",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Yan Diomandé",
+      "position": "AV",
+      "nationality": "CIV"
+    },
+    {
+      "name": "Brahim Díaz",
+      "position": "AV",
+      "nationality": "MAR"
+    },
+    {
+      "name": "Carlos Espí",
+      "position": "AV",
+      "nationality": "ESP"
+    }
+  ]
+}
 ];
