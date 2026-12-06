@@ -76,7 +76,7 @@ export function loadDatabase(): TeamSeed[] {
       return migrated;
     });
     // Acrescenta apenas os clubes recém-importados à base personalizada já existente.
-    for (const id of [376, 377, 378, 379, 380, 381, 382, 383, 384, 385]) {
+    for (const id of [376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387]) {
       const source = defaultsById.get(id);
       if (source && !migratedTeams.some((team) => team.id === id)) {
         migratedTeams.push(deepClone(source));
