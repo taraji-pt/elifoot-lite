@@ -392,7 +392,7 @@ function MatchStadium({ team, imageSrc, onClick }: { team: Team; imageSrc: strin
   return (
     <>
       {imageSrc && (
-        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-lg" aria-hidden="true">
+        <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-lg" aria-hidden="true">
           <img src={imageSrc} alt="" className="absolute inset-0 h-full w-full object-cover object-center opacity-[0.13]" onError={(e) => { e.currentTarget.style.display = "none"; }} />
           <div className="absolute inset-0 bg-gradient-to-r from-card/90 via-card/82 to-card/72" />
           <div className="absolute inset-0 bg-black/20" />
@@ -1313,7 +1313,7 @@ function Match({ state, onPlayerClick }: { state: GameState; onPlayerClick: (pla
     const availableCount = team.lineup.filter((id) => (state.suspensions?.[id] ?? 0) <= 0).length;
     const ok = availableCount === 11;
     return (
-      <div className={`${card} relative overflow-hidden text-center`}>
+      <div className={`${card} relative isolate overflow-hidden text-center`}>
         <MatchStadium team={home} imageSrc={stadiumImageSrc({ ...home, stadiumImage: homeStadiumImage })} onClick={() => setStadiumOpen(true)} />
         <div className="text-sm font-semibold text-muted-foreground">
           {isCup
@@ -1431,7 +1431,7 @@ function Match({ state, onPlayerClick }: { state: GameState; onPlayerClick: (pla
 
   return (
     <div className="space-y-4">
-      <div className={`${card} relative overflow-hidden text-center`}>
+      <div className={`${card} relative isolate overflow-hidden text-center`}>
         <MatchStadium team={home} imageSrc={stadiumImageSrc({ ...home, stadiumImage: home.stadiumImage?.trim() || loadDatabase().find((t) => t.id === home.id)?.stadiumImage || "" })} onClick={() => setStadiumOpen(true)} />
         <div className="text-sm font-semibold text-muted-foreground">
           {match.competition === "cup"
