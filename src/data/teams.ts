@@ -173,7 +173,7 @@ export const TEAMS: TeamSeed[] = [{
   "founded": 1899,
   "badge": "/assets/badges/club_345.png",
   "primaryColor": "#0041BD",
-  "secondaryColor": "#A50044",
+  "secondaryColor": "#FFC531",
   "stadiumImage": "/assets/stadiums/barcelona.jpg",
   "players": [
     {
@@ -289,7 +289,7 @@ export const TEAMS: TeamSeed[] = [{
   "founded": 1902,
   "badge": "/assets/badges/club_346.png",
   "primaryColor": "#FFFFFF",
-  "secondaryColor": "#FEBE10",
+  "secondaryColor": "#204139",
   "stadiumImage": "/assets/stadiums/real-madrid.jpg",
   "players": [
     {
@@ -405,7 +405,7 @@ export const TEAMS: TeamSeed[] = [{
   "founded": 1921,
   "badge": "/assets/badges/club_347.png",
   "primaryColor": "#00843D",
-  "secondaryColor": "#D71920",
+  "secondaryColor": "#FFFFFF",
   "stadiumImage": "/assets/stadiums/mouloudia-club-dalger.jpg",
   "players": [
     {
@@ -592,8 +592,8 @@ export const TEAMS: TeamSeed[] = [{
   "capacity": 13770,
   "founded": 1975,
   "badge": "/assets/badges/club_350.png",
-  "primaryColor": "#00529B",
-  "secondaryColor": "#FFFFFF",
+  "primaryColor": "#FFFFFF",
+  "secondaryColor": "#D71920",
   "stadiumImage": "/assets/stadiums/regar-tadaz-tursunzoda.jpg",
   "players": [
     { "name": "Takam Takam", "position": "GR", "nationality": "CMR" },
@@ -629,8 +629,8 @@ export const TEAMS: TeamSeed[] = [{
   "founded": 1975,
   "badge": "/assets/badges/club_351.png",
   "stadiumImage": "/assets/stadiums/horoya-ac.jpg",
-  "primaryColor": "#E30613",
-  "secondaryColor": "#FFFFFF",
+  "primaryColor": "#F6EEEE",
+  "secondaryColor": "#AC2962",
   "players": [
     { "name": "Sekou Salifou Sylla", "position": "GR", "nationality": "GUI" },
     { "name": "Kerfala Sanoh", "position": "GR", "nationality": "GUI" },
@@ -665,8 +665,8 @@ export const TEAMS: TeamSeed[] = [{
   "founded": 1919,
   "badge": "/assets/badges/club_352.png",
   "stadiumImage": "/assets/stadiums/esperance-tunis.jpg",
-  "primaryColor": "#E30613",
-  "secondaryColor": "#F7C600",
+  "primaryColor": "#F6B400",
+  "secondaryColor": "#080808",
   "players": [
     {
       "name": "Béchir Ben Saïd",
@@ -1129,7 +1129,7 @@ export const TEAMS: TeamSeed[] = [{
   "capacity": 32600,
   "founded": 1970,
   "badge": "/assets/badges/club_356.png",
-  "primaryColor": "#0054A6",
+  "primaryColor": "#002062",
   "secondaryColor": "#FFFFFF",
   "stadiumImage": "/assets/stadiums/buriram-united.jpg",
   "players": [
@@ -1361,8 +1361,8 @@ export const TEAMS: TeamSeed[] = [{
   "capacity": 8000,
   "founded": 1967,
   "badge": "/assets/badges/club_358.png",
-  "primaryColor": "#002D62",
-  "secondaryColor": "#F58220",
+  "primaryColor": "#F58220",
+  "secondaryColor": "#002D62",
   "stadiumImage": "/assets/stadiums/port-fc.jpg",
   "players": [
     {
@@ -1825,8 +1825,8 @@ export const TEAMS: TeamSeed[] = [{
   "capacity": 38000,
   "founded": 1937,
   "badge": "/assets/badges/club_362.png",
-  "primaryColor": "#FFFFFF",
-  "secondaryColor": "#D71920",
+  "primaryColor": "#D71920",
+  "secondaryColor": "#FFFFFF",
   "stadiumImage": "/assets/stadiums/homs-al-fidaa.jpg",
   "players": [
     {
@@ -2057,8 +2057,8 @@ export const TEAMS: TeamSeed[] = [{
   "capacity": 30983,
   "founded": 1948,
   "badge": "/assets/badges/club_364.png",
-  "primaryColor": "#00529B",
-  "secondaryColor": "#FFFFFF",
+  "primaryColor": "#FFFFFF",
+  "secondaryColor": "#00529B",
   "stadiumImage": "/assets/stadiums/u-craiova-1948-cs.jpg",
   "players": [
     {
@@ -2290,7 +2290,7 @@ export const TEAMS: TeamSeed[] = [{
   "founded": 1957,
   "badge": "/assets/badges/club_366.png",
   "primaryColor": "#0057B8",
-  "secondaryColor": "#FFFFFF",
+  "secondaryColor": "#D5D5DE",
   "stadiumImage": "/assets/stadiums/al-hilal.jpg",
   "players": [
     {
@@ -2638,7 +2638,7 @@ export const TEAMS: TeamSeed[] = [{
   "founded": 1956,
   "badge": "/assets/badges/club_369.png",
   "primaryColor": "#F4D21F",
-  "secondaryColor": "#004B87",
+  "secondaryColor": "#293131",
   "stadiumImage": "/assets/stadiums/al-taawoun.jpg",
   "players": [
     {
@@ -2870,8 +2870,8 @@ export const TEAMS: TeamSeed[] = [{
   "capacity": 44000,
   "founded": 1912,
   "badge": "/assets/badges/club_371.png",
-  "primaryColor": "#00529B",
-  "secondaryColor": "#D71920",
+  "primaryColor": "#204162",
+  "secondaryColor": "#FFFFFF",
   "stadiumImage": "/assets/stadiums/cerro-porteno.jpg",
   "players": [
     {
