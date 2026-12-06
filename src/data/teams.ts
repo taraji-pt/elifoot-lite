@@ -5644,7 +5644,8 @@ export const TEAMS: TeamSeed[] = [{
   "rating": 64,
   "capacity": 6500,
   "founded": 1939,
-  "badge": "",
+  "badge": "/assets/badges/club_395.png",
+  "stadiumImage": "/assets/stadiums/mjallby-aif.jpg",
   "primaryColor": "#F5D000",
   "secondaryColor": "#111111",
   "players": [
