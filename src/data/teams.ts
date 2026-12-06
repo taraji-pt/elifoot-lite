@@ -1006,7 +1006,7 @@ export const TEAMS: TeamSeed[] = [{
 {
   "id": 355,
   "name": "ASC Kara",
-  "country": "TGO",
+  "country": "TOG",
   "stadium": "Stade Municipal de Kara",
   "city": "Kara",
   "rating": 52,
@@ -1020,17 +1020,17 @@ export const TEAMS: TeamSeed[] = [{
     {
       "name": "Abdoul Essowavana",
       "position": "GR",
-      "nationality": "TGO"
+      "nationality": "TOG"
     },
     {
       "name": "Mensah Ekoué",
       "position": "GR",
-      "nationality": "TGO"
+      "nationality": "TOG"
     },
     {
       "name": "Amoudane Ouro-Ayeva",
       "position": "DEF",
-      "nationality": "TGO"
+      "nationality": "TOG"
     },
     {
       "name": "Mèche Coulibaly",
@@ -1040,22 +1040,22 @@ export const TEAMS: TeamSeed[] = [{
     {
       "name": "Jean-Paul Sonhaye",
       "position": "DEF",
-      "nationality": "TGO"
+      "nationality": "TOG"
     },
     {
       "name": "Asbate Harouna",
       "position": "DEF",
-      "nationality": "TGO"
+      "nationality": "TOG"
     },
     {
       "name": "Benoît Amédomé",
       "position": "DEF",
-      "nationality": "TGO"
+      "nationality": "TOG"
     },
     {
       "name": "Lucien Djassayo",
       "position": "DEF",
-      "nationality": "TGO"
+      "nationality": "TOG"
     },
     {
       "name": "Moussa Marone",
@@ -1065,32 +1065,32 @@ export const TEAMS: TeamSeed[] = [{
     {
       "name": "Kokouvi Amékoudji",
       "position": "MED",
-      "nationality": "TGO"
+      "nationality": "TOG"
     },
     {
       "name": "Jules Aziamale",
       "position": "MED",
-      "nationality": "TGO"
+      "nationality": "TOG"
     },
     {
       "name": "Marouf Ouro-Tagba",
       "position": "MED",
-      "nationality": "TGO"
+      "nationality": "TOG"
     },
     {
       "name": "Essotolom Abalo",
       "position": "MED",
-      "nationality": "TGO"
+      "nationality": "TOG"
     },
     {
       "name": "César Sohoumé",
       "position": "MED",
-      "nationality": "TGO"
+      "nationality": "TOG"
     },
     {
       "name": "Bilali Akoro",
       "position": "AV",
-      "nationality": "TGO"
+      "nationality": "TOG"
     },
     {
       "name": "Abdoul Razak Coulibaly",
@@ -1100,17 +1100,17 @@ export const TEAMS: TeamSeed[] = [{
     {
       "name": "Napo Sonhaye",
       "position": "AV",
-      "nationality": "TGO"
+      "nationality": "TOG"
     },
     {
       "name": "Savant De Souza",
       "position": "AV",
-      "nationality": "TGO"
+      "nationality": "TOG"
     },
     {
       "name": "Enock Assigno",
       "position": "AV",
-      "nationality": "TGO"
+      "nationality": "TOG"
     },
     {
       "name": "Ezéchiel Okotou",
