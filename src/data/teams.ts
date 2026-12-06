@@ -4368,5 +4368,237 @@ export const TEAMS: TeamSeed[] = [{
       "nationality": "KEN"
     }
   ]
+},
+{
+  "id": 384,
+  "name": "SC East Bengal",
+  "country": "IND",
+  "stadium": "Salt Lake Stadium",
+  "city": "Kolkata",
+  "rating": 45,
+  "capacity": 85000,
+  "founded": 1920,
+  "badge": "/assets/badges/club_384.png",
+  "stadiumImage": "/assets/stadiums/sc-east-bengal.jpg",
+  "primaryColor": "#E60000",
+  "secondaryColor": "#FFD500",
+  "players": [
+    {
+      "name": "Prabhsukhan Singh Gill",
+      "position": "GR",
+      "nationality": "IND"
+    },
+    {
+      "name": "Phurba Lachenpa",
+      "position": "GR",
+      "nationality": "IND"
+    },
+    {
+      "name": "Diego Živulić",
+      "position": "DEF",
+      "nationality": "CRO"
+    },
+    {
+      "name": "Nacho Monsalve",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Anwar Ali",
+      "position": "DEF",
+      "nationality": "IND"
+    },
+    {
+      "name": "Jay Gupta",
+      "position": "DEF",
+      "nationality": "IND"
+    },
+    {
+      "name": "Lalchungnunga",
+      "position": "DEF",
+      "nationality": "IND"
+    },
+    {
+      "name": "Boris Singh",
+      "position": "DEF",
+      "nationality": "IND"
+    },
+    {
+      "name": "Dani Ramírez",
+      "position": "MED",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Mohammed Rashid",
+      "position": "MED",
+      "nationality": "PLE"
+    },
+    {
+      "name": "Chris Ikonomidis",
+      "position": "MED",
+      "nationality": "AUS"
+    },
+    {
+      "name": "Mahesh Singh",
+      "position": "MED",
+      "nationality": "IND"
+    },
+    {
+      "name": "Jeakson Singh",
+      "position": "MED",
+      "nationality": "IND"
+    },
+    {
+      "name": "Danish Farooq",
+      "position": "MED",
+      "nationality": "IND"
+    },
+    {
+      "name": "Nsungusi Effiong",
+      "position": "AV",
+      "nationality": "NGA"
+    },
+    {
+      "name": "Aké Loba",
+      "position": "AV",
+      "nationality": "CIV"
+    },
+    {
+      "name": "Łukasz Zwoliński",
+      "position": "AV",
+      "nationality": "POL"
+    },
+    {
+      "name": "Bipin Singh",
+      "position": "AV",
+      "nationality": "IND"
+    },
+    {
+      "name": "Edmund Lalrindika",
+      "position": "AV",
+      "nationality": "IND"
+    },
+    {
+      "name": "David Lalhlansanga",
+      "position": "AV",
+      "nationality": "IND"
+    }
+  ]
+},
+{
+  "id": 385,
+  "name": "FC Goa",
+  "country": "IND",
+  "stadium": "Fatorda Stadium",
+  "city": "Margao",
+  "rating": 37,
+  "capacity": 19400,
+  "founded": 2014,
+  "badge": "/assets/badges/club_385.png",
+  "stadiumImage": "/assets/stadiums/fc-goa.jpg",
+  "primaryColor": "#FF6200",
+  "secondaryColor": "#FFFFFF",
+  "players": [
+    {
+      "name": "Lara Sharma",
+      "position": "GR",
+      "nationality": "IND"
+    },
+    {
+      "name": "Bob Jackson",
+      "position": "GR",
+      "nationality": "IND"
+    },
+    {
+      "name": "Álex Zalaya",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Sandesh Jhingan",
+      "position": "DEF",
+      "nationality": "IND"
+    },
+    {
+      "name": "Jerry Lalrinzuala",
+      "position": "DEF",
+      "nationality": "IND"
+    },
+    {
+      "name": "Seriton Fernandes",
+      "position": "DEF",
+      "nationality": "IND"
+    },
+    {
+      "name": "Nim Dorjee Tamang",
+      "position": "DEF",
+      "nationality": "IND"
+    },
+    {
+      "name": "Aakash Sangwan",
+      "position": "DEF",
+      "nationality": "IND"
+    },
+    {
+      "name": "Álex Vallejo",
+      "position": "MED",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Franchu",
+      "position": "MED",
+      "nationality": "ARG"
+    },
+    {
+      "name": "Tomba Singh",
+      "position": "MED",
+      "nationality": "IND"
+    },
+    {
+      "name": "Harsh Patre",
+      "position": "MED",
+      "nationality": "IND"
+    },
+    {
+      "name": "Prachit Gaonkar",
+      "position": "MED",
+      "nationality": "IND"
+    },
+    {
+      "name": "Mervin Fernandes",
+      "position": "MED",
+      "nationality": "IND"
+    },
+    {
+      "name": "Chiki",
+      "position": "AV",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Jorge Ortiz",
+      "position": "AV",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Udanta Singh",
+      "position": "AV",
+      "nationality": "IND"
+    },
+    {
+      "name": "Isak Vanlalruatfela",
+      "position": "AV",
+      "nationality": "IND"
+    },
+    {
+      "name": "Ishan Pandita",
+      "position": "AV",
+      "nationality": "IND"
+    },
+    {
+      "name": "Muhammed Nemil",
+      "position": "AV",
+      "nationality": "IND"
+    }
+  ]
 }
 ];
