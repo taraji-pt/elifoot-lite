@@ -3212,7 +3212,7 @@ export const TEAMS: TeamSeed[] = [{
 {
   "id": 374,
   "name": "FC Nouadhibou",
-  "country": "MRT",
+  "country": "MTN",
   "stadium": "Stade Municipal Nouadhibou",
   "city": "Nouadhibou",
   "rating": 61,
@@ -3226,7 +3226,7 @@ export const TEAMS: TeamSeed[] = [{
     [
       "Babacar Diop",
       "GR",
-      "MRT"
+      "MTN"
     ],
     [
       "Abiboulaye Hainikoye",
@@ -3236,7 +3236,7 @@ export const TEAMS: TeamSeed[] = [{
     [
       "Yassin El Welly",
       "DEF",
-      "MRT"
+      "MTN"
     ],
     [
       "Salia Sacko",
@@ -3246,27 +3246,27 @@ export const TEAMS: TeamSeed[] = [{
     [
       "Demini Saleck",
       "DEF",
-      "MRT"
+      "MTN"
     ],
     [
       "Sid Ahmed Rachid",
       "DEF",
-      "MRT"
+      "MTN"
     ],
     [
       "Mohamed El Abd Sidi Ahmed",
       "DEF",
-      "MRT"
+      "MTN"
     ],
     [
       "Yeslem Sedoum",
       "DEF",
-      "MRT"
+      "MTN"
     ],
     [
       "Abdallahi Mahmoud",
       "MED",
-      "MRT"
+      "MTN"
     ],
     [
       "Amadou Soumaré",
@@ -3276,17 +3276,17 @@ export const TEAMS: TeamSeed[] = [{
     [
       "Bessam Ahmed",
       "MED",
-      "MRT"
+      "MTN"
     ],
     [
       "Mohamed Lemine Hawbott",
       "MED",
-      "MRT"
+      "MTN"
     ],
     [
       "Mohamed Saïd",
       "MED",
-      "MRT"
+      "MTN"
     ],
     [
       "Pape Malick Ndoye",
@@ -3306,17 +3306,17 @@ export const TEAMS: TeamSeed[] = [{
     [
       "Cheikh Hattab",
       "AV",
-      "MRT"
+      "MTN"
     ],
     [
       "Moulaye Idriss",
       "AV",
-      "MRT"
+      "MTN"
     ],
     [
       "Ahmed El Moctar",
       "AV",
-      "MRT"
+      "MTN"
     ],
     [
       "Aboubacar Conté",
