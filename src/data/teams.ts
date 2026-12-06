@@ -3208,4 +3208,237 @@ export const TEAMS: TeamSeed[] = [{
     }
   ]
 }
+,
+{
+  "id": 374,
+  "name": "FC Nouadhibou",
+  "country": "MRT",
+  "stadium": "Stade Municipal Nouadhibou",
+  "city": "Nouadhibou",
+  "rating": 61,
+  "capacity": 1000,
+  "founded": 1999,
+  "badge": "/assets/badges/club_374.png",
+  "primaryColor": "#F58220",
+  "secondaryColor": "#111111",
+  "stadiumImage": "/assets/stadiums/fc-nouadhibou.jpg",
+  "players": [
+    [
+      "Babacar Diop",
+      "GR",
+      "MRT"
+    ],
+    [
+      "Abiboulaye Hainikoye",
+      "GR",
+      "NER"
+    ],
+    [
+      "Yassin El Welly",
+      "DEF",
+      "MRT"
+    ],
+    [
+      "Salia Sacko",
+      "DEF",
+      "MLI"
+    ],
+    [
+      "Demini Saleck",
+      "DEF",
+      "MRT"
+    ],
+    [
+      "Sid Ahmed Rachid",
+      "DEF",
+      "MRT"
+    ],
+    [
+      "Mohamed El Abd Sidi Ahmed",
+      "DEF",
+      "MRT"
+    ],
+    [
+      "Yeslem Sedoum",
+      "DEF",
+      "MRT"
+    ],
+    [
+      "Abdallahi Mahmoud",
+      "MED",
+      "MRT"
+    ],
+    [
+      "Amadou Soumaré",
+      "MED",
+      "MLI"
+    ],
+    [
+      "Bessam Ahmed",
+      "MED",
+      "MRT"
+    ],
+    [
+      "Mohamed Lemine Hawbott",
+      "MED",
+      "MRT"
+    ],
+    [
+      "Mohamed Saïd",
+      "MED",
+      "MRT"
+    ],
+    [
+      "Pape Malick Ndoye",
+      "MED",
+      "SEN"
+    ],
+    [
+      "Kartier Dembélé",
+      "AV",
+      "MLI"
+    ],
+    [
+      "Ousmane Faye",
+      "AV",
+      "SEN"
+    ],
+    [
+      "Cheikh Hattab",
+      "AV",
+      "MRT"
+    ],
+    [
+      "Moulaye Idriss",
+      "AV",
+      "MRT"
+    ],
+    [
+      "Ahmed El Moctar",
+      "AV",
+      "MRT"
+    ],
+    [
+      "Aboubacar Conté",
+      "AV",
+      "GUI"
+    ]
+  ]
+},
+{
+  "id": 375,
+  "name": "Association Sportive Réal de Bamako",
+  "country": "MLI",
+  "stadium": "Stade Modibo Keïta",
+  "city": "Bamako",
+  "rating": 64,
+  "capacity": 25000,
+  "founded": 1960,
+  "badge": "/assets/badges/club_375.png",
+  "primaryColor": "#D71920",
+  "secondaryColor": "#FFFFFF",
+  "stadiumImage": "/assets/stadiums/real-bamako.jpg",
+  "players": [
+    [
+      "Youssouf Koïta",
+      "GR",
+      "MLI"
+    ],
+    [
+      "Mamadou Diakité",
+      "GR",
+      "MLI"
+    ],
+    [
+      "Daouda Koné",
+      "GR",
+      "MLI"
+    ],
+    [
+      "Bourama Togola",
+      "GR",
+      "MLI"
+    ],
+    [
+      "Émile Koné",
+      "DEF",
+      "MLI"
+    ],
+    [
+      "Souleymane Coulibaly",
+      "DEF",
+      "MLI"
+    ],
+    [
+      "Ismaël Bamba",
+      "DEF",
+      "MLI"
+    ],
+    [
+      "Yaya Sangaré",
+      "DEF",
+      "MLI"
+    ],
+    [
+      "Sambala Kanté",
+      "DEF",
+      "MLI"
+    ],
+    [
+      "Adama Traoré",
+      "DEF",
+      "MLI"
+    ],
+    [
+      "Mohamed Sanoko",
+      "MED",
+      "MLI"
+    ],
+    [
+      "Oumar Maïga",
+      "MED",
+      "MLI"
+    ],
+    [
+      "Sory Traoré",
+      "MED",
+      "MLI"
+    ],
+    [
+      "Adama Keïta",
+      "MED",
+      "MLI"
+    ],
+    [
+      "Donatien Tchami",
+      "MED",
+      "CMR"
+    ],
+    [
+      "Boubacar Keïta",
+      "MED",
+      "MLI"
+    ],
+    [
+      "Djibril Coulibaly",
+      "AV",
+      "MLI"
+    ],
+    [
+      "Banou Cissé",
+      "AV",
+      "MLI"
+    ],
+    [
+      "Nouhou Cissé",
+      "AV",
+      "MLI"
+    ],
+    [
+      "Aboubacar Camara",
+      "AV",
+      "MLI"
+    ]
+  ]
+}
 ];
