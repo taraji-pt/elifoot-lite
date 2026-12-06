@@ -86,7 +86,7 @@ def load_requests() -> list[dict]:
     return requests
 
 
-def update_team(team_id: int, badge_path: str, stadium_path: str) -> None:
+def update_team(team_id: int, badge_path: str, stadium_path: str | None) -> None:
     """Update only the matching team object, preserving the rest of the TypeScript file."""
     source = TEAMS_FILE.read_text(encoding="utf-8")
     marker = "export const TEAMS: TeamSeed[] = "
@@ -184,7 +184,8 @@ def update_team(team_id: int, badge_path: str, stadium_path: str) -> None:
 
 
     new_obj = set_field(obj, "badge", badge_path)
-    new_obj = set_field(new_obj, "stadiumImage", stadium_path)
+    if stadium_path:
+        new_obj = set_field(new_obj, "stadiumImage", stadium_path)
     TEAMS_FILE.write_text(source[:left] + new_obj + source[right:], encoding="utf-8")
 
 
@@ -193,22 +194,28 @@ def process(item: dict) -> None:
     if team_id <= 0:
         raise ValueError("team_id must be a positive integer.")
     badge_url = str(item["badge_url"]).strip()
-    stadium_url = str(item["stadium_url"]).strip()
-    stadium_stem = str(item["stadium_filename"]).strip().lower()
-    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", stadium_stem):
+    stadium_url = str(item.get("stadium_url", "")).strip()
+    stadium_stem = str(item.get("stadium_filename", "")).strip().lower()
+    if bool(stadium_url) != bool(stadium_stem):
+        raise ValueError("stadium_url and stadium_filename must either both be provided or both be empty.")
+    if stadium_stem and not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", stadium_stem):
         raise ValueError("stadium_filename must be a lowercase hyphenated filename stem.")
 
     badge_data, badge_ext = download_image(badge_url)
-    stadium_data, stadium_ext = download_image(stadium_url)
+    stadium_data = None
+    stadium_ext = None
+    if stadium_url:
+        stadium_data, stadium_ext = download_image(stadium_url)
 
     badge_rel = f"/assets/badges/club_{team_id}.{badge_ext}"
-    stadium_rel = f"/assets/stadiums/{stadium_stem}.{stadium_ext}"
+    stadium_rel = f"/assets/stadiums/{stadium_stem}.{stadium_ext}" if stadium_data and stadium_ext else None
     badge_file = ROOT / "public" / badge_rel.lstrip("/")
-    stadium_file = ROOT / "public" / stadium_rel.lstrip("/")
     badge_file.parent.mkdir(parents=True, exist_ok=True)
-    stadium_file.parent.mkdir(parents=True, exist_ok=True)
     badge_file.write_bytes(badge_data)
-    stadium_file.write_bytes(stadium_data)
+    if stadium_rel and stadium_data:
+        stadium_file = ROOT / "public" / stadium_rel.lstrip("/")
+        stadium_file.parent.mkdir(parents=True, exist_ok=True)
+        stadium_file.write_bytes(stadium_data)
 
     update_team(team_id, badge_rel, stadium_rel)
     # Queued request files are removed by main() only after the entire
@@ -224,8 +231,11 @@ def process(item: dict) -> None:
             except (ValueError, OSError, json.JSONDecodeError):
                 continue
 
-    print(f"Imported team {team_id}: {badge_rel} ({len(badge_data)} bytes), "
-          f"{stadium_rel} ({len(stadium_data)} bytes)")
+    if stadium_rel and stadium_data:
+        print(f"Imported team {team_id}: {badge_rel} ({len(badge_data)} bytes), "
+              f"{stadium_rel} ({len(stadium_data)} bytes)")
+    else:
+        print(f"Imported team {team_id}: {badge_rel} ({len(badge_data)} bytes); no stadium image in source.")
 
 
 def main() -> int:
