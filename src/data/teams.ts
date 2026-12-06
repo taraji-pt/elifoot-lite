@@ -5634,5 +5634,120 @@ export const TEAMS: TeamSeed[] = [{
         "nationality": "UZB"
       }
     ]
-  }
+  },
+{
+  "id": 395,
+  "name": "Mjällby AIF",
+  "country": "SWE",
+  "stadium": "Strandvallen",
+  "city": "Hällevik",
+  "rating": 64,
+  "capacity": 6500,
+  "founded": 1939,
+  "badge": "",
+  "primaryColor": "#F5D000",
+  "secondaryColor": "#111111",
+  "players": [
+    {
+      "name": "Abdullah Iqbal",
+      "position": "DEF",
+      "nationality": "PAK"
+    },
+    {
+      "name": "Jesper Gustavsson",
+      "position": "MED",
+      "nationality": "SWE"
+    },
+    {
+      "name": "Axel Norén",
+      "position": "DEF",
+      "nationality": "SWE"
+    },
+    {
+      "name": "Mads Enggård",
+      "position": "MED",
+      "nationality": "DEN"
+    },
+    {
+      "name": "Ali Youssef",
+      "position": "AV",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Tom Pettersson",
+      "position": "DEF",
+      "nationality": "SWE"
+    },
+    {
+      "name": "Viktor Gustafson",
+      "position": "MED",
+      "nationality": "SWE"
+    },
+    {
+      "name": "Jeppe Kjær",
+      "position": "MED",
+      "nationality": "DEN"
+    },
+    {
+      "name": "Áki Samuelsen",
+      "position": "MED",
+      "nationality": "FRO"
+    },
+    {
+      "name": "Villiam Granath",
+      "position": "MED",
+      "nationality": "SWE"
+    },
+    {
+      "name": "Robin Wallinder",
+      "position": "GR",
+      "nationality": "SWE"
+    },
+    {
+      "name": "Timo Stavitski",
+      "position": "MED",
+      "nationality": "FIN"
+    },
+    {
+      "name": "Tony Miettinen",
+      "position": "DEF",
+      "nationality": "FIN"
+    },
+    {
+      "name": "Jacob Bergström",
+      "position": "AV",
+      "nationality": "SWE"
+    },
+    {
+      "name": "Max Nielsen",
+      "position": "DEF",
+      "nationality": "DEN"
+    },
+    {
+      "name": "Ludvig Svanberg",
+      "position": "DEF",
+      "nationality": "SWE"
+    },
+    {
+      "name": "Ian Hoffmann",
+      "position": "DEF",
+      "nationality": "USA"
+    },
+    {
+      "name": "Martin Agnarsson",
+      "position": "DEF",
+      "nationality": "FRO"
+    },
+    {
+      "name": "Alexander Lundin",
+      "position": "GR",
+      "nationality": "SWE"
+    },
+    {
+      "name": "Ludvig Tidstrand",
+      "position": "DEF",
+      "nationality": "SWE"
+    }
+  ]
+}
 ];
