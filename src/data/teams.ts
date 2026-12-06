@@ -3223,106 +3223,106 @@ export const TEAMS: TeamSeed[] = [{
   "secondaryColor": "#0031A4",
   "stadiumImage": "/assets/stadiums/fc-nouadhibou.jpg",
   "players": [
-    [
-      "Babacar Diop",
-      "GR",
-      "MTN"
-    ],
-    [
-      "Abiboulaye Hainikoye",
-      "GR",
-      "NER"
-    ],
-    [
-      "Yassin El Welly",
-      "DEF",
-      "MTN"
-    ],
-    [
-      "Salia Sacko",
-      "DEF",
-      "MLI"
-    ],
-    [
-      "Demini Saleck",
-      "DEF",
-      "MTN"
-    ],
-    [
-      "Sid Ahmed Rachid",
-      "DEF",
-      "MTN"
-    ],
-    [
-      "Mohamed El Abd Sidi Ahmed",
-      "DEF",
-      "MTN"
-    ],
-    [
-      "Yeslem Sedoum",
-      "DEF",
-      "MTN"
-    ],
-    [
-      "Abdallahi Mahmoud",
-      "MED",
-      "MTN"
-    ],
-    [
-      "Amadou Soumaré",
-      "MED",
-      "MLI"
-    ],
-    [
-      "Bessam Ahmed",
-      "MED",
-      "MTN"
-    ],
-    [
-      "Mohamed Lemine Hawbott",
-      "MED",
-      "MTN"
-    ],
-    [
-      "Mohamed Saïd",
-      "MED",
-      "MTN"
-    ],
-    [
-      "Pape Malick Ndoye",
-      "MED",
-      "SEN"
-    ],
-    [
-      "Kartier Dembélé",
-      "AV",
-      "MLI"
-    ],
-    [
-      "Ousmane Faye",
-      "AV",
-      "SEN"
-    ],
-    [
-      "Cheikh Hattab",
-      "AV",
-      "MTN"
-    ],
-    [
-      "Moulaye Idriss",
-      "AV",
-      "MTN"
-    ],
-    [
-      "Ahmed El Moctar",
-      "AV",
-      "MTN"
-    ],
-    [
-      "Aboubacar Conté",
-      "AV",
-      "GUI"
-    ]
+    {
+      "name": "Babacar Diop",
+      "position": "GR",
+      "nationality": "MTN"
+    },
+    {
+      "name": "Abiboulaye Hainikoye",
+      "position": "GR",
+      "nationality": "NER"
+    },
+    {
+      "name": "Yassin El Welly",
+      "position": "DEF",
+      "nationality": "MTN"
+    },
+    {
+      "name": "Salia Sacko",
+      "position": "DEF",
+      "nationality": "MLI"
+    },
+    {
+      "name": "Demini Saleck",
+      "position": "DEF",
+      "nationality": "MTN"
+    },
+    {
+      "name": "Sid Ahmed Rachid",
+      "position": "DEF",
+      "nationality": "MTN"
+    },
+    {
+      "name": "Mohamed El Abd Sidi Ahmed",
+      "position": "DEF",
+      "nationality": "MTN"
+    },
+    {
+      "name": "Yeslem Sedoum",
+      "position": "DEF",
+      "nationality": "MTN"
+    },
+    {
+      "name": "Abdallahi Mahmoud",
+      "position": "MED",
+      "nationality": "MTN"
+    },
+    {
+      "name": "Amadou Soumaré",
+      "position": "MED",
+      "nationality": "MLI"
+    },
+    {
+      "name": "Bessam Ahmed",
+      "position": "MED",
+      "nationality": "MTN"
+    },
+    {
+      "name": "Mohamed Lemine Hawbott",
+      "position": "MED",
+      "nationality": "MTN"
+    },
+    {
+      "name": "Mohamed Saïd",
+      "position": "MED",
+      "nationality": "MTN"
+    },
+    {
+      "name": "Pape Malick Ndoye",
+      "position": "MED",
+      "nationality": "SEN"
+    },
+    {
+      "name": "Kartier Dembélé",
+      "position": "AV",
+      "nationality": "MLI"
+    },
+    {
+      "name": "Ousmane Faye",
+      "position": "AV",
+      "nationality": "SEN"
+    },
+    {
+      "name": "Cheikh Hattab",
+      "position": "AV",
+      "nationality": "MTN"
+    },
+    {
+      "name": "Moulaye Idriss",
+      "position": "AV",
+      "nationality": "MTN"
+    },
+    {
+      "name": "Ahmed El Moctar",
+      "position": "AV",
+      "nationality": "MTN"
+    },
+    {
+      "name": "Aboubacar Conté",
+      "position": "AV",
+      "nationality": "GUI"
+    }
   ]
 },
 {
@@ -3339,106 +3339,106 @@ export const TEAMS: TeamSeed[] = [{
   "secondaryColor": "#FFFFFF",
   "stadiumImage": "/assets/stadiums/real-bamako.jpg",
   "players": [
-    [
-      "Youssouf Koïta",
-      "GR",
-      "MLI"
-    ],
-    [
-      "Mamadou Diakité",
-      "GR",
-      "MLI"
-    ],
-    [
-      "Daouda Koné",
-      "GR",
-      "MLI"
-    ],
-    [
-      "Bourama Togola",
-      "GR",
-      "MLI"
-    ],
-    [
-      "Émile Koné",
-      "DEF",
-      "MLI"
-    ],
-    [
-      "Souleymane Coulibaly",
-      "DEF",
-      "MLI"
-    ],
-    [
-      "Ismaël Bamba",
-      "DEF",
-      "MLI"
-    ],
-    [
-      "Yaya Sangaré",
-      "DEF",
-      "MLI"
-    ],
-    [
-      "Sambala Kanté",
-      "DEF",
-      "MLI"
-    ],
-    [
-      "Adama Traoré",
-      "DEF",
-      "MLI"
-    ],
-    [
-      "Mohamed Sanoko",
-      "MED",
-      "MLI"
-    ],
-    [
-      "Oumar Maïga",
-      "MED",
-      "MLI"
-    ],
-    [
-      "Sory Traoré",
-      "MED",
-      "MLI"
-    ],
-    [
-      "Adama Keïta",
-      "MED",
-      "MLI"
-    ],
-    [
-      "Donatien Tchami",
-      "MED",
-      "CMR"
-    ],
-    [
-      "Boubacar Keïta",
-      "MED",
-      "MLI"
-    ],
-    [
-      "Djibril Coulibaly",
-      "AV",
-      "MLI"
-    ],
-    [
-      "Banou Cissé",
-      "AV",
-      "MLI"
-    ],
-    [
-      "Nouhou Cissé",
-      "AV",
-      "MLI"
-    ],
-    [
-      "Aboubacar Camara",
-      "AV",
-      "MLI"
-    ]
+    {
+      "name": "Youssouf Koïta",
+      "position": "GR",
+      "nationality": "MLI"
+    },
+    {
+      "name": "Mamadou Diakité",
+      "position": "GR",
+      "nationality": "MLI"
+    },
+    {
+      "name": "Daouda Koné",
+      "position": "GR",
+      "nationality": "MLI"
+    },
+    {
+      "name": "Bourama Togola",
+      "position": "GR",
+      "nationality": "MLI"
+    },
+    {
+      "name": "Émile Koné",
+      "position": "DEF",
+      "nationality": "MLI"
+    },
+    {
+      "name": "Souleymane Coulibaly",
+      "position": "DEF",
+      "nationality": "MLI"
+    },
+    {
+      "name": "Ismaël Bamba",
+      "position": "DEF",
+      "nationality": "MLI"
+    },
+    {
+      "name": "Yaya Sangaré",
+      "position": "DEF",
+      "nationality": "MLI"
+    },
+    {
+      "name": "Sambala Kanté",
+      "position": "DEF",
+      "nationality": "MLI"
+    },
+    {
+      "name": "Adama Traoré",
+      "position": "DEF",
+      "nationality": "MLI"
+    },
+    {
+      "name": "Mohamed Sanoko",
+      "position": "MED",
+      "nationality": "MLI"
+    },
+    {
+      "name": "Oumar Maïga",
+      "position": "MED",
+      "nationality": "MLI"
+    },
+    {
+      "name": "Sory Traoré",
+      "position": "MED",
+      "nationality": "MLI"
+    },
+    {
+      "name": "Adama Keïta",
+      "position": "MED",
+      "nationality": "MLI"
+    },
+    {
+      "name": "Donatien Tchami",
+      "position": "MED",
+      "nationality": "CMR"
+    },
+    {
+      "name": "Boubacar Keïta",
+      "position": "MED",
+      "nationality": "MLI"
+    },
+    {
+      "name": "Djibril Coulibaly",
+      "position": "AV",
+      "nationality": "MLI"
+    },
+    {
+      "name": "Banou Cissé",
+      "position": "AV",
+      "nationality": "MLI"
+    },
+    {
+      "name": "Nouhou Cissé",
+      "position": "AV",
+      "nationality": "MLI"
+    },
+    {
+      "name": "Aboubacar Camara",
+      "position": "AV",
+      "nationality": "MLI"
+    }
   ]
 }
 ,
