@@ -30,7 +30,7 @@ export function loadDatabase(): TeamSeed[] {
     // uma edição feita pelo utilizador no Editor.
     const defaults = defaultDatabase();
     const defaultsById = new Map(defaults.map((team) => [team.id, team]));
-    return parsed.map((team) => {
+    const migratedTeams = parsed.map((team) => {
       const source = defaultsById.get(team.id);
       if (!source) return team;
       const migrated = { ...team };
@@ -75,6 +75,14 @@ export function loadDatabase(): TeamSeed[] {
       }
       return migrated;
     });
+    // Acrescenta apenas os clubes recém-importados à base personalizada já existente.
+    for (const id of [376, 377, 378]) {
+      const source = defaultsById.get(id);
+      if (source && !migratedTeams.some((team) => team.id === id)) {
+        migratedTeams.push(deepClone(source));
+      }
+    }
+    return migratedTeams;
   } catch {
     return defaultDatabase();
   }
