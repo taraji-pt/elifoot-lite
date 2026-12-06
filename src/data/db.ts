@@ -47,6 +47,9 @@ export function loadDatabase(): TeamSeed[] {
       // Atualiza cores antigas da base guardada apenas quando ainda correspondem
       // aos valores predefinidos anteriores; preserva cores personalizadas no Editor.
       const legacyColors: Record<number, [string, string, string, string]> = {
+        359: ["#F36C21", "#111111", "#F36C21", "#FFFFFF"],
+        374: ["#F58220", "#111111", "#F68300", "#0031A4"],
+        375: ["#D71920", "#FFFFFF", "#000000", "#FFFFFF"],
         345: ["#0041BD", "#A50044", "#0041BD", "#FFC531"],
         346: ["#FFFFFF", "#FEBE10", "#FFFFFF", "#204139"],
         347: ["#00843D", "#D71920", "#00843D", "#FFFFFF"],
