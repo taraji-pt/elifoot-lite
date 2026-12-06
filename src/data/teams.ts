@@ -3441,4 +3441,352 @@ export const TEAMS: TeamSeed[] = [{
     ]
   ]
 }
+,
+{
+  "id": 376,
+  "name": "Associação Black Bulls",
+  "country": "MOZ",
+  "stadium": "Lalgy Arena",
+  "city": "Matola",
+  "rating": 47,
+  "capacity": 3000,
+  "founded": 2017,
+  "badge": "/assets/badges/club_376.png",
+  "primaryColor": "#0839C5",
+  "secondaryColor": "#FFFFFF",
+  "players": [
+    {
+      "name": "José Guirrugo",
+      "position": "GR",
+      "nationality": "MOZ"
+    },
+    {
+      "name": "Teixeira Nhanombe",
+      "position": "GR",
+      "nationality": "MOZ"
+    },
+    {
+      "name": "Mouctar Ndiaye",
+      "position": "DEF",
+      "nationality": "SEN"
+    },
+    {
+      "name": "Pascal Eze",
+      "position": "DEF",
+      "nationality": "NGA"
+    },
+    {
+      "name": "Martinho",
+      "position": "DEF",
+      "nationality": "MOZ"
+    },
+    {
+      "name": "Danilo Muzé",
+      "position": "DEF",
+      "nationality": "MOZ"
+    },
+    {
+      "name": "Wisdom Mpinganjira",
+      "position": "DEF",
+      "nationality": "MWI"
+    },
+    {
+      "name": "Momodou Jallow",
+      "position": "DEF",
+      "nationality": "GAM"
+    },
+    {
+      "name": "Khadre Guèye",
+      "position": "MED",
+      "nationality": "SEN"
+    },
+    {
+      "name": "Rume Akporoh",
+      "position": "MED",
+      "nationality": "NGA"
+    },
+    {
+      "name": "Candinho",
+      "position": "MED",
+      "nationality": "MOZ"
+    },
+    {
+      "name": "Stephen Seameh",
+      "position": "MED",
+      "nationality": "LBR"
+    },
+    {
+      "name": "Júlio Júnior",
+      "position": "MED",
+      "nationality": "MOZ"
+    },
+    {
+      "name": "Joel Catamo",
+      "position": "MED",
+      "nationality": "MOZ"
+    },
+    {
+      "name": "Ibrahima Diop",
+      "position": "AV",
+      "nationality": "SEN"
+    },
+    {
+      "name": "Mouhamed Mané",
+      "position": "AV",
+      "nationality": "SEN"
+    },
+    {
+      "name": "Ejaita Ifoni",
+      "position": "AV",
+      "nationality": "NGA"
+    },
+    {
+      "name": "Hammed",
+      "position": "AV",
+      "nationality": "NGA"
+    },
+    {
+      "name": "Babatunde Bright",
+      "position": "AV",
+      "nationality": "NGA"
+    },
+    {
+      "name": "Dénio Munhave",
+      "position": "AV",
+      "nationality": "MOZ"
+    }
+  ]
+},
+{
+  "id": 377,
+  "name": "Shan United",
+  "country": "MYA",
+  "stadium": "Yangon United Sports Complex",
+  "city": "Yangon",
+  "rating": 38,
+  "capacity": 3500,
+  "founded": 2015,
+  "badge": "/assets/badges/club_377.png",
+  "stadiumImage": "/assets/stadiums/shan-united.jpg",
+  "primaryColor": "#E60000",
+  "secondaryColor": "#FFFFFF",
+  "players": [
+    {
+      "name": "Kyaw Zin Phyo",
+      "position": "GR",
+      "nationality": "MYA"
+    },
+    {
+      "name": "Pyae Phyo Thu",
+      "position": "GR",
+      "nationality": "MYA"
+    },
+    {
+      "name": "Rodrigue Nanitelamio",
+      "position": "DEF",
+      "nationality": "FRA"
+    },
+    {
+      "name": "Stephen Owusu Banahene",
+      "position": "DEF",
+      "nationality": "GHA"
+    },
+    {
+      "name": "Nanda Kyaw",
+      "position": "DEF",
+      "nationality": "MYA"
+    },
+    {
+      "name": "Hein Thiha Zaw",
+      "position": "DEF",
+      "nationality": "MYA"
+    },
+    {
+      "name": "Aung Wunna Soe",
+      "position": "DEF",
+      "nationality": "MYA"
+    },
+    {
+      "name": "Everett Boateng",
+      "position": "DEF",
+      "nationality": "GHA"
+    },
+    {
+      "name": "Mark Sekyi",
+      "position": "MED",
+      "nationality": "GHA"
+    },
+    {
+      "name": "Kyaw Min Oo",
+      "position": "MED",
+      "nationality": "MYA"
+    },
+    {
+      "name": "Hlaing Bo Bo",
+      "position": "MED",
+      "nationality": "MYA"
+    },
+    {
+      "name": "Lwin Moe Aung",
+      "position": "MED",
+      "nationality": "MYA"
+    },
+    {
+      "name": "Myo Ko Tun",
+      "position": "MED",
+      "nationality": "MYA"
+    },
+    {
+      "name": "Peter Aung Wai Htoo",
+      "position": "MED",
+      "nationality": "MYA"
+    },
+    {
+      "name": "Edson Júnior",
+      "position": "AV",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Damian Puentes",
+      "position": "AV",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Thu Rein Tun",
+      "position": "AV",
+      "nationality": "MYA"
+    },
+    {
+      "name": "Aung Kyaw Naing",
+      "position": "AV",
+      "nationality": "MYA"
+    },
+    {
+      "name": "Sa Aung Pyae Ko",
+      "position": "AV",
+      "nationality": "MYA"
+    },
+    {
+      "name": "Thet Wai Moe",
+      "position": "AV",
+      "nationality": "MYA"
+    }
+  ]
+},
+{
+  "id": 378,
+  "name": "Yangon United",
+  "country": "MYA",
+  "stadium": "Yangon United Sports Complex",
+  "city": "Yangon",
+  "rating": 39,
+  "capacity": 3500,
+  "founded": 2009,
+  "badge": "/assets/badges/club_378.png",
+  "stadiumImage": "/assets/stadiums/yangon-united.jpg",
+  "primaryColor": "#20CDCD",
+  "secondaryColor": "#002062",
+  "players": [
+    {
+      "name": "San Sat Naing",
+      "position": "GR",
+      "nationality": "MYA"
+    },
+    {
+      "name": "Zin Nyi Nyi Aung",
+      "position": "GR",
+      "nationality": "MYA"
+    },
+    {
+      "name": "Thiago Tomais",
+      "position": "DEF",
+      "nationality": "BRA"
+    },
+    {
+      "name": "David Htan",
+      "position": "DEF",
+      "nationality": "MYA"
+    },
+    {
+      "name": "Hein Zeyar Lin",
+      "position": "DEF",
+      "nationality": "MYA"
+    },
+    {
+      "name": "Hein Phyo Win",
+      "position": "DEF",
+      "nationality": "MYA"
+    },
+    {
+      "name": "Lat Wai Bhone",
+      "position": "DEF",
+      "nationality": "MYA"
+    },
+    {
+      "name": "Kaung Htet Paing",
+      "position": "DEF",
+      "nationality": "MYA"
+    },
+    {
+      "name": "Mg Mg Lwin",
+      "position": "MED",
+      "nationality": "MYA"
+    },
+    {
+      "name": "João Bahia",
+      "position": "MED",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Theo Nimely",
+      "position": "MED",
+      "nationality": "LBR"
+    },
+    {
+      "name": "Aung Myo Khant",
+      "position": "MED",
+      "nationality": "MYA"
+    },
+    {
+      "name": "Ar Kar Kyaw",
+      "position": "MED",
+      "nationality": "MYA"
+    },
+    {
+      "name": "Zaw Win Thein",
+      "position": "MED",
+      "nationality": "MYA"
+    },
+    {
+      "name": "Albert Korvah",
+      "position": "AV",
+      "nationality": "LBR"
+    },
+    {
+      "name": "Than Paing",
+      "position": "AV",
+      "nationality": "MYA"
+    },
+    {
+      "name": "Moustapha Djidjiwa",
+      "position": "AV",
+      "nationality": "CMR"
+    },
+    {
+      "name": "Guy Michel",
+      "position": "AV",
+      "nationality": "CMR"
+    },
+    {
+      "name": "Oakkar Naing",
+      "position": "AV",
+      "nationality": "MYA"
+    },
+    {
+      "name": "Kaung Si Thu",
+      "position": "AV",
+      "nationality": "MYA"
+    }
+  ]
+}
 ];
