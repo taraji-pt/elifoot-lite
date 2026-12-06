@@ -1478,7 +1478,7 @@ export const TEAMS: TeamSeed[] = [{
   "founded": 2004,
   "badge": "/assets/badges/club_359.png",
   "primaryColor": "#F36C21",
-  "secondaryColor": "#111111",
+  "secondaryColor": "#FFFFFF",
   "stadiumImage": "/assets/stadiums/ratchaburi-mitr-phol-fc.jpg",
   "players": [
     {
@@ -1825,8 +1825,8 @@ export const TEAMS: TeamSeed[] = [{
   "capacity": 38000,
   "founded": 1937,
   "badge": "/assets/badges/club_362.png",
-  "primaryColor": "#D71920",
-  "secondaryColor": "#FFFFFF",
+  "primaryColor": "#FFFFFF",
+  "secondaryColor": "#D71920",
   "stadiumImage": "/assets/stadiums/homs-al-fidaa.jpg",
   "players": [
     {
