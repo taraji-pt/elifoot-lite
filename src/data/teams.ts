@@ -3335,7 +3335,7 @@ export const TEAMS: TeamSeed[] = [{
   "capacity": 25000,
   "founded": 1960,
   "badge": "/assets/badges/club_375.png",
-  "primaryColor": "#D71920",
+  "primaryColor": "#000000",
   "secondaryColor": "#FFFFFF",
   "stadiumImage": "/assets/stadiums/real-bamako.jpg",
   "players": [
