@@ -1118,5 +1118,469 @@ export const TEAMS: TeamSeed[] = [{
       "nationality": "BEN"
     }
   ]
+},
+{
+  "id": 356,
+  "name": "Buriram United",
+  "country": "THA",
+  "stadium": "Chang Arena",
+  "city": "Buriram",
+  "rating": 65,
+  "capacity": 32600,
+  "founded": 1970,
+  "badge": "/assets/badges/club_356.png",
+  "primaryColor": "#0054A6",
+  "secondaryColor": "#FFFFFF",
+  "stadiumImage": "/assets/stadiums/buriram-united.jpg",
+  "players": [
+    {
+      "name": "Neil Etheridge",
+      "position": "GR",
+      "nationality": "PHI"
+    },
+    {
+      "name": "Chatchai Bootprom",
+      "position": "GR",
+      "nationality": "THA"
+    },
+    {
+      "name": "Nathan",
+      "position": "DEF",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Theerathon Bunmathan",
+      "position": "DEF",
+      "nationality": "THA"
+    },
+    {
+      "name": "Kingsley Schindler",
+      "position": "DEF",
+      "nationality": "GHA"
+    },
+    {
+      "name": "Lucas",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Caju",
+      "position": "DEF",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Uroš Radaković",
+      "position": "DEF",
+      "nationality": "SRB"
+    },
+    {
+      "name": "Sebas Moyano",
+      "position": "MED",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Goran Čaušić",
+      "position": "MED",
+      "nationality": "SRB"
+    },
+    {
+      "name": "Toni Moya",
+      "position": "MED",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Darlan Mendes",
+      "position": "MED",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Kenny Dougall",
+      "position": "MED",
+      "nationality": "AUS"
+    },
+    {
+      "name": "Vukan Savićević",
+      "position": "MED",
+      "nationality": "MNE"
+    },
+    {
+      "name": "Bissoli",
+      "position": "AV",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Paulinho",
+      "position": "AV",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Stefan Schimmer",
+      "position": "AV",
+      "nationality": "GER"
+    },
+    {
+      "name": "Alexandru Tudorie",
+      "position": "AV",
+      "nationality": "ROU"
+    },
+    {
+      "name": "Supachai Chaided",
+      "position": "AV",
+      "nationality": "THA"
+    },
+    {
+      "name": "Anan Yodsangwal",
+      "position": "AV",
+      "nationality": "THA"
+    }
+  ]
+},
+{
+  "id": 357,
+  "name": "BG Pathum United",
+  "country": "THA",
+  "stadium": "True BG Stadium",
+  "city": "Pathum Thani",
+  "rating": 60,
+  "capacity": 15114,
+  "founded": 2006,
+  "badge": "/assets/badges/club_357.png",
+  "primaryColor": "#005BAC",
+  "secondaryColor": "#FFFFFF",
+  "stadiumImage": "/assets/stadiums/bg-pathum-united.jpg",
+  "players": [
+    {
+      "name": "Saranon Anu-in",
+      "position": "GR",
+      "nationality": "THA"
+    },
+    {
+      "name": "Issarapong Waewdee",
+      "position": "GR",
+      "nationality": "THA"
+    },
+    {
+      "name": "Takahiro Yanagi",
+      "position": "DEF",
+      "nationality": "JPN"
+    },
+    {
+      "name": "Fabio Kaufmann",
+      "position": "DEF",
+      "nationality": "GER"
+    },
+    {
+      "name": "Yeferson Quintana",
+      "position": "DEF",
+      "nationality": "URU"
+    },
+    {
+      "name": "Elias Dolah",
+      "position": "DEF",
+      "nationality": "THA"
+    },
+    {
+      "name": "Marko Nikolić",
+      "position": "DEF",
+      "nationality": "SRB"
+    },
+    {
+      "name": "Kritsada Kaman",
+      "position": "DEF",
+      "nationality": "THA"
+    },
+    {
+      "name": "Lucas Andersen",
+      "position": "MED",
+      "nationality": "DEN"
+    },
+    {
+      "name": "Ryan Edwards",
+      "position": "MED",
+      "nationality": "AUS"
+    },
+    {
+      "name": "Anthony Belmonte",
+      "position": "MED",
+      "nationality": "FRA"
+    },
+    {
+      "name": "Sarach Yooyen",
+      "position": "MED",
+      "nationality": "THA"
+    },
+    {
+      "name": "Pasqual Verkamp",
+      "position": "MED",
+      "nationality": "THA"
+    },
+    {
+      "name": "Akarapong Pumwiset",
+      "position": "MED",
+      "nationality": "THA"
+    },
+    {
+      "name": "Chanathip Songkrasin",
+      "position": "AV",
+      "nationality": "THA"
+    },
+    {
+      "name": "Raniel",
+      "position": "AV",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Patrik Gustavsson",
+      "position": "AV",
+      "nationality": "THA"
+    },
+    {
+      "name": "Ashley Coffey",
+      "position": "AV",
+      "nationality": "ENG"
+    },
+    {
+      "name": "João Magno",
+      "position": "AV",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Matheus Costa",
+      "position": "AV",
+      "nationality": "BRA"
+    }
+  ]
+},
+{
+  "id": 358,
+  "name": "Port FC",
+  "country": "THA",
+  "stadium": "Port Authority of Thailand Stadium",
+  "city": "Bangkok",
+  "rating": 59,
+  "capacity": 8000,
+  "founded": 1967,
+  "badge": "/assets/badges/club_358.png",
+  "primaryColor": "#002D62",
+  "secondaryColor": "#F58220",
+  "stadiumImage": "/assets/stadiums/port-fc.jpg",
+  "players": [
+    {
+      "name": "Michael Falkesgaard",
+      "position": "GR",
+      "nationality": "PHI"
+    },
+    {
+      "name": "Somporn Yos",
+      "position": "GR",
+      "nationality": "THA"
+    },
+    {
+      "name": "Erik Sviatchenko",
+      "position": "DEF",
+      "nationality": "DEN"
+    },
+    {
+      "name": "Noboru Shimura",
+      "position": "DEF",
+      "nationality": "JPN"
+    },
+    {
+      "name": "Matheus Lins",
+      "position": "DEF",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Asnawi Mangkualam",
+      "position": "DEF",
+      "nationality": "IDN"
+    },
+    {
+      "name": "Marcel Scalese",
+      "position": "DEF",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Manuel Bihr",
+      "position": "DEF",
+      "nationality": "THA"
+    },
+    {
+      "name": "Kaká Mendes",
+      "position": "MED",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Lucas Tocantins",
+      "position": "MED",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Sivakorn Tiatrakul",
+      "position": "MED",
+      "nationality": "THA"
+    },
+    {
+      "name": "Carlos Jatobá",
+      "position": "MED",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Essam Al-Subhi",
+      "position": "MED",
+      "nationality": "OMA"
+    },
+    {
+      "name": "Seksan Ratree",
+      "position": "MED",
+      "nationality": "THA"
+    },
+    {
+      "name": "Rui Costa",
+      "position": "AV",
+      "nationality": "POR"
+    },
+    {
+      "name": "Ruan Ribeiro",
+      "position": "AV",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Teerasak Poeiphimai",
+      "position": "AV",
+      "nationality": "THA"
+    },
+    {
+      "name": "Bruno Moreira",
+      "position": "AV",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Anuson Adomsook",
+      "position": "AV",
+      "nationality": "THA"
+    },
+    {
+      "name": "Thasuchon Sailada",
+      "position": "AV",
+      "nationality": "THA"
+    }
+  ]
+},
+{
+  "id": 359,
+  "name": "Ratchaburi Mitr Phol FC",
+  "country": "THA",
+  "stadium": "Ratchaburi Stadium",
+  "city": "Ratchaburi",
+  "rating": 62,
+  "capacity": 10000,
+  "founded": 2004,
+  "badge": "/assets/badges/club_359.png",
+  "primaryColor": "#F36C21",
+  "secondaryColor": "#111111",
+  "stadiumImage": "/assets/stadiums/ratchaburi-mitr-phol-fc.jpg",
+  "players": [
+    {
+      "name": "Kampol Pathomakkakul",
+      "position": "GR",
+      "nationality": "THA"
+    },
+    {
+      "name": "Nopphon Lakhonphon",
+      "position": "GR",
+      "nationality": "THA"
+    },
+    {
+      "name": "Pablo Insua",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Sai Van Wermeskerken",
+      "position": "DEF",
+      "nationality": "JPN"
+    },
+    {
+      "name": "Jonathan Khemdee",
+      "position": "DEF",
+      "nationality": "THA"
+    },
+    {
+      "name": "Kevin Deeromram",
+      "position": "DEF",
+      "nationality": "THA"
+    },
+    {
+      "name": "Jesse Curran",
+      "position": "DEF",
+      "nationality": "PHI"
+    },
+    {
+      "name": "Tarek Aggoun",
+      "position": "DEF",
+      "nationality": "FRA"
+    },
+    {
+      "name": "Roque Mesa",
+      "position": "MED",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Jonathan Viera",
+      "position": "MED",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Ekanit Panya",
+      "position": "MED",
+      "nationality": "THA"
+    },
+    {
+      "name": "Thanawat Suengchitthawon",
+      "position": "MED",
+      "nationality": "THA"
+    },
+    {
+      "name": "Scott Allardice",
+      "position": "MED",
+      "nationality": "SCO"
+    },
+    {
+      "name": "Njiva Rakotoharimalala",
+      "position": "MED",
+      "nationality": "MAD"
+    },
+    {
+      "name": "Robert Žulj",
+      "position": "AV",
+      "nationality": "AUT"
+    },
+    {
+      "name": "Rafael Bilu",
+      "position": "AV",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Bruno Mendes",
+      "position": "AV",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Tana",
+      "position": "AV",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Jordan Gele",
+      "position": "AV",
+      "nationality": "FRA"
+    },
+    {
+      "name": "Gleyson",
+      "position": "AV",
+      "nationality": "BRA"
+    }
+  ]
 }
 ];
