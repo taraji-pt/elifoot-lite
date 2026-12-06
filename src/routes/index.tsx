@@ -129,8 +129,8 @@ function Start() {
       </div>
       <div className="mt-8 flex items-center justify-between gap-3">
         <h2 className="text-sm font-semibold uppercase text-muted-foreground">2. Países</h2>
-        <button type="button" className={btn2} onClick={() => setSelected(countries.map((c) => c.code))} disabled={selected.length === countries.length}>
-          Selecionar todos
+        <button type="button" className={btn2} onClick={() => setSelected((current) => current.length === countries.length ? [] : countries.map((c) => c.code))}>
+          {selected.length === countries.length ? "Desselecionar todos" : "Selecionar todos"}
         </button>
       </div>
       <div className="mt-2 grid gap-1.5 sm:grid-cols-2">
