@@ -5640,14 +5640,14 @@ export const TEAMS: TeamSeed[] = [{
   "name": "Mjällby AIF",
   "country": "SWE",
   "stadium": "Strandvallen",
-  "city": "Hällevik",
+  "city": "Sölvesborg",
   "rating": 64,
-  "capacity": 6500,
+  "capacity": 7500,
   "founded": 1939,
   "badge": "/assets/badges/club_395.png",
   "stadiumImage": "/assets/stadiums/mjallby-aif.jpg",
-  "primaryColor": "#F5D000",
-  "secondaryColor": "#111111",
+  "primaryColor": "#FFF600",
+  "secondaryColor": "#080808",
   "players": [
     {
       "name": "Abdullah Iqbal",
