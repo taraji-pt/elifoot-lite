@@ -5660,14 +5660,14 @@ export const TEAMS: TeamSeed[] = [{
       "nationality": "SWE"
     },
     {
-      "name": "Axel Norén",
-      "position": "DEF",
-      "nationality": "SWE"
-    },
-    {
       "name": "Mads Enggård",
       "position": "MED",
       "nationality": "DEN"
+    },
+    {
+      "name": "Axel Norén",
+      "position": "DEF",
+      "nationality": "SWE"
     },
     {
       "name": "Ali Youssef",
@@ -5710,6 +5710,11 @@ export const TEAMS: TeamSeed[] = [{
       "nationality": "FIN"
     },
     {
+      "name": "Max Nielsen",
+      "position": "DEF",
+      "nationality": "DEN"
+    },
+    {
       "name": "Tony Miettinen",
       "position": "DEF",
       "nationality": "FIN"
@@ -5718,11 +5723,6 @@ export const TEAMS: TeamSeed[] = [{
       "name": "Jacob Bergström",
       "position": "AV",
       "nationality": "SWE"
-    },
-    {
-      "name": "Max Nielsen",
-      "position": "DEF",
-      "nationality": "DEN"
     },
     {
       "name": "Ludvig Svanberg",
