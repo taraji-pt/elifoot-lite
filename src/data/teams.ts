@@ -5649,106 +5649,26 @@ export const TEAMS: TeamSeed[] = [{
   "primaryColor": "#FFF600",
   "secondaryColor": "#080808",
   "players": [
-    {
-      "name": "Abdullah Iqbal",
-      "position": "DEF",
-      "nationality": "PAK"
-    },
-    {
-      "name": "Jesper Gustavsson",
-      "position": "MED",
-      "nationality": "SWE"
-    },
-    {
-      "name": "Mads Enggård",
-      "position": "MED",
-      "nationality": "DEN"
-    },
-    {
-      "name": "Axel Norén",
-      "position": "DEF",
-      "nationality": "SWE"
-    },
-    {
-      "name": "Ali Youssef",
-      "position": "AV",
-      "nationality": "TUN"
-    },
-    {
-      "name": "Tom Pettersson",
-      "position": "DEF",
-      "nationality": "SWE"
-    },
-    {
-      "name": "Viktor Gustafson",
-      "position": "MED",
-      "nationality": "SWE"
-    },
-    {
-      "name": "Jeppe Kjær",
-      "position": "MED",
-      "nationality": "DEN"
-    },
-    {
-      "name": "Áki Samuelsen",
-      "position": "MED",
-      "nationality": "FRO"
-    },
-    {
-      "name": "Villiam Granath",
-      "position": "MED",
-      "nationality": "SWE"
-    },
-    {
-      "name": "Robin Wallinder",
-      "position": "GR",
-      "nationality": "SWE"
-    },
-    {
-      "name": "Timo Stavitski",
-      "position": "MED",
-      "nationality": "FIN"
-    },
-    {
-      "name": "Max Nielsen",
-      "position": "DEF",
-      "nationality": "DEN"
-    },
-    {
-      "name": "Tony Miettinen",
-      "position": "DEF",
-      "nationality": "FIN"
-    },
-    {
-      "name": "Jacob Bergström",
-      "position": "AV",
-      "nationality": "SWE"
-    },
-    {
-      "name": "Ludvig Svanberg",
-      "position": "DEF",
-      "nationality": "SWE"
-    },
-    {
-      "name": "Ian Hoffmann",
-      "position": "DEF",
-      "nationality": "USA"
-    },
-    {
-      "name": "Martin Agnarsson",
-      "position": "DEF",
-      "nationality": "FRO"
-    },
-    {
-      "name": "Alexander Lundin",
-      "position": "GR",
-      "nationality": "SWE"
-    },
-    {
-      "name": "Ludvig Tidstrand",
-      "position": "DEF",
-      "nationality": "SWE"
-    }
+    { "name": "Robin Wallinder", "position": "GR", "nationality": "SWE" },
+    { "name": "Alexander Lundin", "position": "GR", "nationality": "SWE" },
+    { "name": "Abdullah Iqbal", "position": "DEF", "nationality": "PAK" },
+    { "name": "Axel Norén", "position": "DEF", "nationality": "SWE" },
+    { "name": "Tom Pettersson", "position": "DEF", "nationality": "SWE" },
+    { "name": "Max Nielsen", "position": "DEF", "nationality": "DEN" },
+    { "name": "Tony Miettinen", "position": "DEF", "nationality": "FIN" },
+    { "name": "Ludvig Svanberg", "position": "DEF", "nationality": "SWE" },
+    { "name": "Jesper Gustavsson", "position": "MED", "nationality": "SWE" },
+    { "name": "Mads Enggård", "position": "MED", "nationality": "DEN" },
+    { "name": "Viktor Gustafson", "position": "MED", "nationality": "SWE" },
+    { "name": "Áki Samuelsen", "position": "MED", "nationality": "FRO" },
+    { "name": "Timo Stavitski", "position": "MED", "nationality": "FIN" },
+    { "name": "Teo Helge", "position": "MED", "nationality": "SWE" },
+    { "name": "Ali Youssef", "position": "AV", "nationality": "TUN" },
+    { "name": "Jeppe Kjær", "position": "AV", "nationality": "DEN" },
+    { "name": "Villiam Granath", "position": "AV", "nationality": "SWE" },
+    { "name": "Jacob Bergström", "position": "AV", "nationality": "SWE" },
+    { "name": "Olle Lindberg", "position": "AV", "nationality": "SWE" },
+    { "name": "Paul Colley", "position": "AV", "nationality": "GAM" }
   ]
 }
 ];
