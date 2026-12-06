@@ -4832,5 +4832,353 @@ export const TEAMS: TeamSeed[] = [{
       "nationality": "IRQ"
     }
   ]
+},
+{
+  "id": 388,
+  "name": "Red Arrows FC",
+  "country": "ZAM",
+  "stadium": "Nkoloma Stadium",
+  "city": "Lusaka",
+  "rating": 49,
+  "capacity": 7500,
+  "founded": 1972,
+  "badge": "/assets/badges/club_388.png",
+  "stadiumImage": "/assets/stadiums/red-arrows-fc.jpg",
+  "primaryColor": "#E60000",
+  "secondaryColor": "#FFFFFF",
+  "players": [
+    {
+      "name": "Kenny Mumba",
+      "position": "GR",
+      "nationality": "ZAM"
+    },
+    {
+      "name": "Danny Munyao",
+      "position": "GR",
+      "nationality": "ZAM"
+    },
+    {
+      "name": "Fackson Kapumbu",
+      "position": "DEF",
+      "nationality": "ZAM"
+    },
+    {
+      "name": "Nickson Mubili",
+      "position": "DEF",
+      "nationality": "ZAM"
+    },
+    {
+      "name": "Kebson Kamanga",
+      "position": "DEF",
+      "nationality": "ZAM"
+    },
+    {
+      "name": "Zephaniah Phiri",
+      "position": "DEF",
+      "nationality": "ZAM"
+    },
+    {
+      "name": "Michel Gesimo",
+      "position": "DEF",
+      "nationality": "COD"
+    },
+    {
+      "name": "Chewe Mukuka",
+      "position": "DEF",
+      "nationality": "ZAM"
+    },
+    {
+      "name": "Alassane Diarra",
+      "position": "MED",
+      "nationality": "MLI"
+    },
+    {
+      "name": "Paul Katema",
+      "position": "MED",
+      "nationality": "ZAM"
+    },
+    {
+      "name": "Godfrey Ngwenya",
+      "position": "MED",
+      "nationality": "ZAM"
+    },
+    {
+      "name": "Saddam Yussuf Phiri",
+      "position": "MED",
+      "nationality": "ZAM"
+    },
+    {
+      "name": "Bruce Musakanya",
+      "position": "MED",
+      "nationality": "ZAM"
+    },
+    {
+      "name": "Lazarous Chishimba",
+      "position": "MED",
+      "nationality": "ZAM"
+    },
+    {
+      "name": "Moyela Libamba",
+      "position": "AV",
+      "nationality": "ZAM"
+    },
+    {
+      "name": "Ricky Banda",
+      "position": "AV",
+      "nationality": "ZAM"
+    },
+    {
+      "name": "Twiza Chaibela",
+      "position": "AV",
+      "nationality": "ZAM"
+    },
+    {
+      "name": "Francis Simwanza",
+      "position": "AV",
+      "nationality": "ZAM"
+    },
+    {
+      "name": "Hope Katwishi",
+      "position": "AV",
+      "nationality": "ZAM"
+    },
+    {
+      "name": "Angel Lubamba",
+      "position": "AV",
+      "nationality": "ZAM"
+    }
+  ]
+},
+{
+  "id": 389,
+  "name": "Cong An Ha Noi",
+  "country": "VIE",
+  "stadium": "Hang Day Stadium",
+  "city": "Ha Noi",
+  "rating": 54,
+  "capacity": 22500,
+  "founded": 2022,
+  "badge": "/assets/badges/club_389.png",
+  "stadiumImage": "/assets/stadiums/cong-an-ha-noi.jpg",
+  "primaryColor": "#D50010",
+  "secondaryColor": "#FFD500",
+  "players": [
+    {
+      "name": "Nguyen Filip",
+      "position": "GR",
+      "nationality": "VIE"
+    },
+    {
+      "name": "Y Eli Nie",
+      "position": "GR",
+      "nationality": "VIE"
+    },
+    {
+      "name": "Frans Putros",
+      "position": "DEF",
+      "nationality": "IRQ"
+    },
+    {
+      "name": "Cao Quang Vinh",
+      "position": "DEF",
+      "nationality": "VIE"
+    },
+    {
+      "name": "Kévin Pham Ba",
+      "position": "DEF",
+      "nationality": "FRA"
+    },
+    {
+      "name": "Bui Hoang Viet Anh",
+      "position": "DEF",
+      "nationality": "VIE"
+    },
+    {
+      "name": "Doan Van Hau",
+      "position": "DEF",
+      "nationality": "VIE"
+    },
+    {
+      "name": "Leygley Adou",
+      "position": "DEF",
+      "nationality": "VIE"
+    },
+    {
+      "name": "Stefan Mauk",
+      "position": "MED",
+      "nationality": "AUS"
+    },
+    {
+      "name": "Damià Sabater",
+      "position": "MED",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Nguyen Quang Hai",
+      "position": "MED",
+      "nationality": "VIE"
+    },
+    {
+      "name": "Le Pham Thanh Long",
+      "position": "MED",
+      "nationality": "VIE"
+    },
+    {
+      "name": "Hoang Van Toan",
+      "position": "MED",
+      "nationality": "VIE"
+    },
+    {
+      "name": "Bui Xuan Thinh",
+      "position": "MED",
+      "nationality": "VIE"
+    },
+    {
+      "name": "Brayan Perea",
+      "position": "AV",
+      "nationality": "COL"
+    },
+    {
+      "name": "Alan Grafite",
+      "position": "AV",
+      "nationality": "BRA"
+    },
+    {
+      "name": "David Henen",
+      "position": "AV",
+      "nationality": "TOG"
+    },
+    {
+      "name": "Léo Artur",
+      "position": "AV",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Nguyen Dinh Bac",
+      "position": "AV",
+      "nationality": "VIE"
+    },
+    {
+      "name": "Dinh Thanh Binh",
+      "position": "AV",
+      "nationality": "VIE"
+    }
+  ]
+},
+{
+  "id": 390,
+  "name": "The Cong-Viettel FC",
+  "country": "VIE",
+  "stadium": "My Dinh National Stadium",
+  "city": "Ha Noi",
+  "rating": 51,
+  "capacity": 40192,
+  "founded": 1954,
+  "badge": "/assets/badges/club_390.png",
+  "stadiumImage": "/assets/stadiums/the-cong-viettel.jpg",
+  "primaryColor": "#FF0829",
+  "secondaryColor": "#FFFFFF",
+  "players": [
+    {
+      "name": "Nguyen Van Viet",
+      "position": "GR",
+      "nationality": "VIE"
+    },
+    {
+      "name": "Lawrence Caruso",
+      "position": "GR",
+      "nationality": "AUS"
+    },
+    {
+      "name": "Lucão",
+      "position": "DEF",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Luong Chi Khai",
+      "position": "DEF",
+      "nationality": "VIE"
+    },
+    {
+      "name": "Phan Tuan Tai",
+      "position": "DEF",
+      "nationality": "VIE"
+    },
+    {
+      "name": "Bui Tien Dung",
+      "position": "DEF",
+      "nationality": "VIE"
+    },
+    {
+      "name": "Nguyen Thanh Binh",
+      "position": "DEF",
+      "nationality": "VIE"
+    },
+    {
+      "name": "Pham Trung Hieu",
+      "position": "DEF",
+      "nationality": "VIE"
+    },
+    {
+      "name": "Wesley Natã",
+      "position": "MED",
+      "nationality": "BRA"
+    },
+    {
+      "name": "André Luiz",
+      "position": "MED",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Khuat Van Khang",
+      "position": "MED",
+      "nationality": "VIE"
+    },
+    {
+      "name": "Trieu Viet Hung",
+      "position": "MED",
+      "nationality": "VIE"
+    },
+    {
+      "name": "Doan Ngoc Tan",
+      "position": "MED",
+      "nationality": "VIE"
+    },
+    {
+      "name": "Dinh Xuan Tien",
+      "position": "MED",
+      "nationality": "VIE"
+    },
+    {
+      "name": "Hernandes",
+      "position": "AV",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Lucas Ribamar",
+      "position": "AV",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Júnior Brandão",
+      "position": "AV",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Rimario",
+      "position": "AV",
+      "nationality": "JAM"
+    },
+    {
+      "name": "Nham Manh Dung",
+      "position": "AV",
+      "nationality": "VIE"
+    },
+    {
+      "name": "Tran Danh Trung",
+      "position": "AV",
+      "nationality": "VIE"
+    }
+  ]
 }
 ];
