@@ -4600,5 +4600,237 @@ export const TEAMS: TeamSeed[] = [{
       "nationality": "IND"
     }
   ]
+},
+{
+  "id": 386,
+  "name": "Al-Quwa Al-Jawiya",
+  "country": "IRQ",
+  "stadium": "Al-Sha'ab Stadium",
+  "city": "Baghdad",
+  "rating": 54,
+  "capacity": 45000,
+  "founded": 1931,
+  "badge": "/assets/badges/club_386.png",
+  "stadiumImage": "/assets/stadiums/al-quwa-al-jawiya.jpg",
+  "primaryColor": "#1052B4",
+  "secondaryColor": "#FFFFFF",
+  "players": [
+    {
+      "name": "Mohammed Saleh",
+      "position": "GR",
+      "nationality": "IRQ"
+    },
+    {
+      "name": "Mohammed Raheem",
+      "position": "GR",
+      "nationality": "IRQ"
+    },
+    {
+      "name": "Mohanad Jeahze",
+      "position": "DEF",
+      "nationality": "IRQ"
+    },
+    {
+      "name": "Saed Al-Rosan",
+      "position": "DEF",
+      "nationality": "JOR"
+    },
+    {
+      "name": "Muslim Mousa",
+      "position": "DEF",
+      "nationality": "IRQ"
+    },
+    {
+      "name": "Ruslan Hanoon",
+      "position": "DEF",
+      "nationality": "IRQ"
+    },
+    {
+      "name": "Achref Boudrama",
+      "position": "DEF",
+      "nationality": "ALG"
+    },
+    {
+      "name": "Abbas Adel",
+      "position": "DEF",
+      "nationality": "IRQ"
+    },
+    {
+      "name": "Moses Orkuma",
+      "position": "MED",
+      "nationality": "NGA"
+    },
+    {
+      "name": "Tomás Andrade",
+      "position": "MED",
+      "nationality": "ARG"
+    },
+    {
+      "name": "Saad Abdul Amir",
+      "position": "MED",
+      "nationality": "IRQ"
+    },
+    {
+      "name": "Mohammed Sami",
+      "position": "MED",
+      "nationality": "IRQ"
+    },
+    {
+      "name": "Abbas Fawzi",
+      "position": "MED",
+      "nationality": "IRQ"
+    },
+    {
+      "name": "Al-Hareth Hatam",
+      "position": "MED",
+      "nationality": "IRQ"
+    },
+    {
+      "name": "Haythem Jouini",
+      "position": "AV",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Anthony Okpotu",
+      "position": "AV",
+      "nationality": "NGA"
+    },
+    {
+      "name": "Tuisila Kisinda",
+      "position": "AV",
+      "nationality": "COD"
+    },
+    {
+      "name": "Murad Mohammed",
+      "position": "AV",
+      "nationality": "IRQ"
+    },
+    {
+      "name": "Mohammed Jawad",
+      "position": "AV",
+      "nationality": "IRQ"
+    },
+    {
+      "name": "Ali Akbar Taher",
+      "position": "AV",
+      "nationality": "IRQ"
+    }
+  ]
+},
+{
+  "id": 387,
+  "name": "Al-Shorta Sports Club",
+  "country": "IRQ",
+  "stadium": "Al-Sha'ab Stadium",
+  "city": "Baghdad",
+  "rating": 57,
+  "capacity": 45000,
+  "founded": 1932,
+  "badge": "/assets/badges/club_387.png",
+  "stadiumImage": "/assets/stadiums/al-shorta.jpg",
+  "primaryColor": "#20AC7B",
+  "secondaryColor": "#FFFF7B",
+  "players": [
+    {
+      "name": "Jalal Hassan",
+      "position": "GR",
+      "nationality": "IRQ"
+    },
+    {
+      "name": "Hasan Ahmed",
+      "position": "GR",
+      "nationality": "IRQ"
+    },
+    {
+      "name": "Diego Hernández",
+      "position": "DEF",
+      "nationality": "COL"
+    },
+    {
+      "name": "Abdoul Magid Moumouni",
+      "position": "DEF",
+      "nationality": "NIG"
+    },
+    {
+      "name": "Maytham Jabbar",
+      "position": "DEF",
+      "nationality": "IRQ"
+    },
+    {
+      "name": "Rubén Ramírez",
+      "position": "DEF",
+      "nationality": "VEN"
+    },
+    {
+      "name": "Ahmed Yahya",
+      "position": "DEF",
+      "nationality": "IRQ"
+    },
+    {
+      "name": "Adam Rasheed",
+      "position": "DEF",
+      "nationality": "IRQ"
+    },
+    {
+      "name": "Hussein Ali",
+      "position": "MED",
+      "nationality": "IRQ"
+    },
+    {
+      "name": "Bassam Shakir",
+      "position": "MED",
+      "nationality": "IRQ"
+    },
+    {
+      "name": "Ali Mohsin",
+      "position": "MED",
+      "nationality": "IRQ"
+    },
+    {
+      "name": "Ahmed Farhan",
+      "position": "MED",
+      "nationality": "IRQ"
+    },
+    {
+      "name": "Cristian Barco",
+      "position": "MED",
+      "nationality": "ARG"
+    },
+    {
+      "name": "Boaz Ngalamulume",
+      "position": "MED",
+      "nationality": "COD"
+    },
+    {
+      "name": "Mohanad Ali",
+      "position": "AV",
+      "nationality": "IRQ"
+    },
+    {
+      "name": "Leonel Ateba",
+      "position": "AV",
+      "nationality": "CMR"
+    },
+    {
+      "name": "Ahmed Zero",
+      "position": "AV",
+      "nationality": "IRQ"
+    },
+    {
+      "name": "Atheer Saleh",
+      "position": "AV",
+      "nationality": "IRQ"
+    },
+    {
+      "name": "Kingsley Kuku",
+      "position": "AV",
+      "nationality": "NGA"
+    },
+    {
+      "name": "Abdullah Basim",
+      "position": "AV",
+      "nationality": "IRQ"
+    }
+  ]
 }
 ];
