@@ -2521,8 +2521,8 @@ export const TEAMS: TeamSeed[] = [{
   "capacity": 26000,
   "founded": 1967,
   "badge": "/assets/badges/club_368.png",
-  "primaryColor": "#B51F35",
-  "secondaryColor": "#FFFFFF",
+  "primaryColor": "#AC0818",
+  "secondaryColor": "#FFE600",
   "stadiumImage": "/assets/stadiums/al-qadsiah.jpg",
   "players": [
     {
@@ -2754,8 +2754,8 @@ export const TEAMS: TeamSeed[] = [{
   "capacity": 6000,
   "founded": 1912,
   "badge": "/assets/badges/club_370.png",
-  "primaryColor": "#111111",
-  "secondaryColor": "#FFFFFF",
+  "primaryColor": "#FFF600",
+  "secondaryColor": "#080808",
   "stadiumImage": "/assets/stadiums/deportivo-recoleta.jpg",
   "players": [
     {
