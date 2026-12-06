@@ -3788,5 +3788,585 @@ export const TEAMS: TeamSeed[] = [{
       "nationality": "MYA"
     }
   ]
+},
+{
+  "id": 379,
+  "name": "R.C. Celta de Vigo",
+  "country": "ESP",
+  "stadium": "Abanca-Balaídos",
+  "city": "Vigo",
+  "rating": 78,
+  "capacity": 24870,
+  "founded": 1923,
+  "badge": "/assets/badges/club_379.png",
+  "stadiumImage": "/assets/stadiums/celta-de-vigo.jpg",
+  "primaryColor": "#8BD5F6",
+  "secondaryColor": "#FFFFFF",
+  "players": [
+    {
+      "name": "Ionuţ Radu",
+      "position": "GR",
+      "nationality": "ROU"
+    },
+    {
+      "name": "Altay Bayındır",
+      "position": "GR",
+      "nationality": "TUR"
+    },
+    {
+      "name": "Carl Starfelt",
+      "position": "DEF",
+      "nationality": "SWE"
+    },
+    {
+      "name": "Marcos Alonso",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Javi Rueda",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Javi Rodríguez",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Sergio Carreira",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Javi Galán",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Ilaix Moriba",
+      "position": "MED",
+      "nationality": "GUI"
+    },
+    {
+      "name": "Aleix Febas",
+      "position": "MED",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Miguel Román",
+      "position": "MED",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Hugo Álvarez",
+      "position": "MED",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Couhaib Driouech",
+      "position": "MED",
+      "nationality": "NED"
+    },
+    {
+      "name": "Williot Swedberg",
+      "position": "MED",
+      "nationality": "SWE"
+    },
+    {
+      "name": "Borja Iglesias",
+      "position": "AV",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Ferran Jutglà",
+      "position": "AV",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Iago Aspas",
+      "position": "AV",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Jones El-Abdellaoui",
+      "position": "AV",
+      "nationality": "MAR"
+    },
+    {
+      "name": "Pablo Durán",
+      "position": "AV",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Hugo González",
+      "position": "AV",
+      "nationality": "ESP"
+    }
+  ]
+},
+{
+  "id": 380,
+  "name": "Real Betis Balompié",
+  "country": "ESP",
+  "stadium": "Estadio La Cartuja",
+  "city": "Sevilla",
+  "rating": 80,
+  "capacity": 70000,
+  "founded": 1907,
+  "badge": "/assets/badges/club_380.png",
+  "stadiumImage": "/assets/stadiums/real-betis.jpg",
+  "primaryColor": "#00944A",
+  "secondaryColor": "#FFFFFF",
+  "players": [
+    {
+      "name": "Álvaro Valles",
+      "position": "GR",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Diego Conde",
+      "position": "GR",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Fran García",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Natan",
+      "position": "DEF",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Diego Llorente",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Marc Bartra",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Héctor Bellerín",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Valentín Gómez",
+      "position": "DEF",
+      "nationality": "ARG"
+    },
+    {
+      "name": "Isco",
+      "position": "MED",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Pablo Fornals",
+      "position": "MED",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Giovani Lo Celso",
+      "position": "MED",
+      "nationality": "ARG"
+    },
+    {
+      "name": "Dani Ceballos",
+      "position": "MED",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Marc Roca",
+      "position": "MED",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Álvaro Fidalgo",
+      "position": "MED",
+      "nationality": "MEX"
+    },
+    {
+      "name": "Ez Abde",
+      "position": "AV",
+      "nationality": "MAR"
+    },
+    {
+      "name": "Antony",
+      "position": "AV",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Cucho Hernández",
+      "position": "AV",
+      "nationality": "COL"
+    },
+    {
+      "name": "Aitor Ruibal",
+      "position": "AV",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Troy Parrott",
+      "position": "AV",
+      "nationality": "IRL"
+    },
+    {
+      "name": "Rodrigo Riquelme",
+      "position": "AV",
+      "nationality": "ESP"
+    }
+  ]
+},
+{
+  "id": 381,
+  "name": "Getafe C.F.",
+  "country": "ESP",
+  "stadium": "Coliseum",
+  "city": "Getafe",
+  "rating": 75,
+  "capacity": 16500,
+  "founded": 1983,
+  "badge": "/assets/badges/club_381.png",
+  "stadiumImage": "/assets/stadiums/getafe.jpg",
+  "primaryColor": "#314AA4",
+  "secondaryColor": "#FFFFFF",
+  "players": [
+    {
+      "name": "David Soria",
+      "position": "GR",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Jiří Letáček",
+      "position": "GR",
+      "nationality": "CZE"
+    },
+    {
+      "name": "Dani Carvajal",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Zaid Romero",
+      "position": "DEF",
+      "nationality": "ARG"
+    },
+    {
+      "name": "Johan Mojica",
+      "position": "DEF",
+      "nationality": "COL"
+    },
+    {
+      "name": "Djéné Dakonam",
+      "position": "DEF",
+      "nationality": "TOG"
+    },
+    {
+      "name": "Kiko Femenía",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Andrés García",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Ramón Terrats",
+      "position": "MED",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Orel Mangala",
+      "position": "MED",
+      "nationality": "BEL"
+    },
+    {
+      "name": "Mario Martín",
+      "position": "MED",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Nemanja Gudelj",
+      "position": "MED",
+      "nationality": "SRB"
+    },
+    {
+      "name": "Francho Serrano",
+      "position": "MED",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Omar Abou Taleb",
+      "position": "MED",
+      "nationality": "EGY"
+    },
+    {
+      "name": "Martín Satriano",
+      "position": "AV",
+      "nationality": "URU"
+    },
+    {
+      "name": "Enes Ünal",
+      "position": "AV",
+      "nationality": "TUR"
+    },
+    {
+      "name": "Borja Mayoral",
+      "position": "AV",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Christantus Uche",
+      "position": "AV",
+      "nationality": "NGA"
+    },
+    {
+      "name": "Iván Azón",
+      "position": "AV",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Juanmi",
+      "position": "AV",
+      "nationality": "ESP"
+    }
+  ]
+},
+{
+  "id": 382,
+  "name": "Villarreal C.F.",
+  "country": "ESP",
+  "stadium": "Estadio de La Cerámica",
+  "city": "Villarreal",
+  "rating": 82,
+  "capacity": 23000,
+  "founded": 1923,
+  "badge": "/assets/badges/club_382.png",
+  "stadiumImage": "/assets/stadiums/villarreal.jpg",
+  "primaryColor": "#FFE600",
+  "secondaryColor": "#293952",
+  "players": [
+    {
+      "name": "Péter Gulácsi",
+      "position": "GR",
+      "nationality": "HUN"
+    },
+    {
+      "name": "Luiz Júnior",
+      "position": "GR",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Renato Veiga",
+      "position": "DEF",
+      "nationality": "POR"
+    },
+    {
+      "name": "Santiago Mouriño",
+      "position": "DEF",
+      "nationality": "URU"
+    },
+    {
+      "name": "Juan Foyth",
+      "position": "DEF",
+      "nationality": "ARG"
+    },
+    {
+      "name": "Carlos Romero",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Sergi Cardona",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Pau Navarro",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Pape Guèye",
+      "position": "MED",
+      "nationality": "SEN"
+    },
+    {
+      "name": "Santi Comesaña",
+      "position": "MED",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Nathan-Dylan Saliba",
+      "position": "MED",
+      "nationality": "CAN"
+    },
+    {
+      "name": "Alassane Diatta",
+      "position": "MED",
+      "nationality": "SEN"
+    },
+    {
+      "name": "Carlos Macià",
+      "position": "MED",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Tajon Buchanan",
+      "position": "MED",
+      "nationality": "CAN"
+    },
+    {
+      "name": "Alberto Moleiro",
+      "position": "AV",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Gerard Moreno",
+      "position": "AV",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Georges Mikautadze",
+      "position": "AV",
+      "nationality": "GEO"
+    },
+    {
+      "name": "Ayoze Pérez",
+      "position": "AV",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Nicolas Pépé",
+      "position": "AV",
+      "nationality": "CIV"
+    },
+    {
+      "name": "Ilias Akhomach",
+      "position": "AV",
+      "nationality": "MAR"
+    }
+  ]
+},
+{
+  "id": 383,
+  "name": "Real Sociedad de Fútbol",
+  "country": "ESP",
+  "stadium": "Reale Arena",
+  "city": "San Sebastián",
+  "rating": 80,
+  "capacity": 39500,
+  "founded": 1909,
+  "badge": "/assets/badges/club_383.png",
+  "stadiumImage": "/assets/stadiums/real-sociedad.jpg",
+  "primaryColor": "#FFFFFF",
+  "secondaryColor": "#00319C",
+  "players": [
+    {
+      "name": "Álex Remiro",
+      "position": "GR",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Unai Marrero",
+      "position": "GR",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Sergio Gómez",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Jon Martín",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Jon Aramburu",
+      "position": "DEF",
+      "nationality": "VEN"
+    },
+    {
+      "name": "Igor Zubeldia",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Mamadou Sarr",
+      "position": "DEF",
+      "nationality": "SEN"
+    },
+    {
+      "name": "Héctor Fort",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Carlos Soler",
+      "position": "MED",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Luka Sučić",
+      "position": "MED",
+      "nationality": "CRO"
+    },
+    {
+      "name": "Yangel Herrera",
+      "position": "MED",
+      "nationality": "VEN"
+    },
+    {
+      "name": "Jon Gorrotxategi",
+      "position": "MED",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Beñat Turrientes",
+      "position": "MED",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Pablo Marín",
+      "position": "MED",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Mikel Oyarzábal",
+      "position": "AV",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Gonçalo Guedes",
+      "position": "AV",
+      "nationality": "POR"
+    },
+    {
+      "name": "Takefusa Kubo",
+      "position": "AV",
+      "nationality": "JPN"
+    },
+    {
+      "name": "Ander Barrenetxea",
+      "position": "AV",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Orri Óskarsson",
+      "position": "AV",
+      "nationality": "ISL"
+    },
+    {
+      "name": "Job Ochieng",
+      "position": "AV",
+      "nationality": "KEN"
+    }
+  ]
 }
 ];
