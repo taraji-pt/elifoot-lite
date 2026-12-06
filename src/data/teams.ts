@@ -5180,5 +5180,461 @@ export const TEAMS: TeamSeed[] = [{
       "nationality": "VIE"
     }
   ]
-}
+},
+[
+  {
+    "id": 391,
+    "name": "Vanuatu United FC",
+    "country": "VAN",
+    "stadium": "Freshwater Stadium",
+    "city": "Port Vila",
+    "rating": 34,
+    "capacity": 2000,
+    "founded": 2025,
+    "badge": "/assets/badges/club_391.png",
+    "stadiumImage": "/assets/stadiums/vanuatu-united-fc.jpg",
+    "primaryColor": "#080808",
+    "secondaryColor": "#4A4A4A",
+    "players": [
+      {
+        "name": "Matthew Acton",
+        "position": "GR",
+        "nationality": "AUS"
+      },
+      {
+        "name": "Kalo Firiam",
+        "position": "GR",
+        "nationality": "VAN"
+      },
+      {
+        "name": "Dgen Leo",
+        "position": "GR",
+        "nationality": "VAN"
+      },
+      {
+        "name": "Michel Coulon",
+        "position": "DEF",
+        "nationality": "VAN"
+      },
+      {
+        "name": "Jason Thomas",
+        "position": "DEF",
+        "nationality": "VAN"
+      },
+      {
+        "name": "Kerry Iawak",
+        "position": "DEF",
+        "nationality": "VAN"
+      },
+      {
+        "name": "Robea Haruel",
+        "position": "DEF",
+        "nationality": "VAN"
+      },
+      {
+        "name": "Nicholas King",
+        "position": "DEF",
+        "nationality": "VAN"
+      },
+      {
+        "name": "Edward Roqara",
+        "position": "DEF",
+        "nationality": "VAN"
+      },
+      {
+        "name": "Andrew Toungon",
+        "position": "DEF",
+        "nationality": "VAN"
+      },
+      {
+        "name": "William Cardona",
+        "position": "MED",
+        "nationality": "USA"
+      },
+      {
+        "name": "Raoul Coulon",
+        "position": "MED",
+        "nationality": "VAN"
+      },
+      {
+        "name": "Azariah Soromon",
+        "position": "AV",
+        "nationality": "VAN"
+      },
+      {
+        "name": "Jordy Tasip",
+        "position": "AV",
+        "nationality": "VAN"
+      },
+      {
+        "name": "Tony Kaltack",
+        "position": "AV",
+        "nationality": "VAN"
+      },
+      {
+        "name": "Kaltfer Kaltack",
+        "position": "AV",
+        "nationality": "VAN"
+      },
+      {
+        "name": "Kathy Iamak",
+        "position": "AV",
+        "nationality": "VAN"
+      },
+      {
+        "name": "Luka Tioni",
+        "position": "AV",
+        "nationality": "VAN"
+      }
+    ]
+  },
+  {
+    "id": 392,
+    "name": "Nasaf Qarshi",
+    "country": "UZB",
+    "stadium": "Qarshi Markaziy",
+    "city": "Qarshi",
+    "rating": 59,
+    "capacity": 22000,
+    "founded": 1997,
+    "badge": "/assets/badges/club_392.png",
+    "stadiumImage": "/assets/stadiums/nasaf-qarshi.jpg",
+    "primaryColor": "#830018",
+    "secondaryColor": "#E6EE00",
+    "players": [
+      {
+        "name": "Abduvohid Ne'matov",
+        "position": "GR",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Samandar Muratboyev",
+        "position": "GR",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Zafarmurod Abdurahmatov",
+        "position": "DEF",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Sharof Muhiddinov",
+        "position": "DEF",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Umarbek Eshmurodov",
+        "position": "DEF",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Oybek Rustamov",
+        "position": "DEF",
+        "nationality": "UZB"
+      },
+      {
+        "name": "G'olib G'aybullayev",
+        "position": "DEF",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Abbos G'ulomov",
+        "position": "DEF",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Sardorbek Bahromov",
+        "position": "MED",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Adenis Shala",
+        "position": "MED",
+        "nationality": "KOS"
+      },
+      {
+        "name": "Paata Ghudushauri",
+        "position": "MED",
+        "nationality": "GEO"
+      },
+      {
+        "name": "Kingsley Sokari",
+        "position": "MED",
+        "nationality": "NGA"
+      },
+      {
+        "name": "Bekjon Rahmatov",
+        "position": "MED",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Yashnarbek Berdirahmonov",
+        "position": "MED",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Bobur Abduxoliqov",
+        "position": "AV",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Yusuf Otubanjo",
+        "position": "AV",
+        "nationality": "NGA"
+      },
+      {
+        "name": "Davronbek Usmonov",
+        "position": "AV",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Samandar Toirov",
+        "position": "AV",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Nazarbek Boboyorov",
+        "position": "AV",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Yahyo Ro'zimatov",
+        "position": "AV",
+        "nationality": "UZB"
+      }
+    ]
+  },
+  {
+    "id": 393,
+    "name": "Neftchi Farg'ona",
+    "country": "UZB",
+    "stadium": "Istiqlol Stadioni",
+    "city": "Farg'ona",
+    "rating": 63,
+    "capacity": 20000,
+    "founded": 1962,
+    "badge": "/assets/badges/club_393.png",
+    "stadiumImage": "/assets/stadiums/neftchi-farg-ona.jpg",
+    "primaryColor": "#FFDE18",
+    "secondaryColor": "#080808",
+    "players": [
+      {
+        "name": "Botirali Ergashev",
+        "position": "GR",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Akbar To'rayev",
+        "position": "GR",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Koffi Kouao",
+        "position": "DEF",
+        "nationality": "CIV"
+      },
+      {
+        "name": "Farruh Sayfiyev",
+        "position": "DEF",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Ibrohimhalil Yo'ldoshev",
+        "position": "DEF",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Abdulla Abdullayev",
+        "position": "DEF",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Bojan Ciger",
+        "position": "DEF",
+        "nationality": "SRB"
+      },
+      {
+        "name": "Michel",
+        "position": "DEF",
+        "nationality": "BRA"
+      },
+      {
+        "name": "Jamshid Iskanderov",
+        "position": "MED",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Ratinho",
+        "position": "MED",
+        "nationality": "BRA"
+      },
+      {
+        "name": "Ikromjon Aliboev",
+        "position": "MED",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Abrorbek Ismoilov",
+        "position": "MED",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Bilolxon Toshmirzayev",
+        "position": "MED",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Rustambek Fomin",
+        "position": "MED",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Stipe Perica",
+        "position": "AV",
+        "nationality": "CRO"
+      },
+      {
+        "name": "Marcus Forss",
+        "position": "AV",
+        "nationality": "FIN"
+      },
+      {
+        "name": "Alisher Odilov",
+        "position": "AV",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Yan Sasse",
+        "position": "AV",
+        "nationality": "BRA"
+      },
+      {
+        "name": "Zoran Marušić",
+        "position": "AV",
+        "nationality": "SRB"
+      },
+      {
+        "name": "Vladimir Jovović",
+        "position": "AV",
+        "nationality": "MNE"
+      }
+    ]
+  },
+  {
+    "id": 394,
+    "name": "Paxtakor Toshkent",
+    "country": "UZB",
+    "stadium": "Paxtakor Stadioni",
+    "city": "Toshkent",
+    "rating": 63,
+    "capacity": 35000,
+    "founded": 1956,
+    "badge": "/assets/badges/club_394.png",
+    "stadiumImage": "/assets/stadiums/paxtakor-toshkent.jpg",
+    "primaryColor": "#20204A",
+    "secondaryColor": "#FFFFFF",
+    "players": [
+      {
+        "name": "Vladimir Nazarov",
+        "position": "GR",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Sanjar Quvvatov",
+        "position": "GR",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Hojiakbar Alijonov",
+        "position": "DEF",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Sherzod Nasrullayev",
+        "position": "DEF",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Zaid Tahseen",
+        "position": "DEF",
+        "nationality": "IRQ"
+      },
+      {
+        "name": "Muhammadrasul Abdumajidov",
+        "position": "DEF",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Morteza Pouraliganji",
+        "position": "DEF",
+        "nationality": "IRN"
+      },
+      {
+        "name": "Dilshod Saitov",
+        "position": "DEF",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Flamarion",
+        "position": "MED",
+        "nationality": "BRA"
+      },
+      {
+        "name": "Dostonbek Hamdamov",
+        "position": "MED",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Akmal Mozgovoy",
+        "position": "MED",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Sardor Sobirxo'jayev",
+        "position": "MED",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Abdurauf Bo'riyev",
+        "position": "MED",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Oybek Bozorov",
+        "position": "MED",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Bashar Resan",
+        "position": "AV",
+        "nationality": "IRQ"
+      },
+      {
+        "name": "Aymen Hussein",
+        "position": "AV",
+        "nationality": "IRQ"
+      },
+      {
+        "name": "Stephen Chinedu",
+        "position": "AV",
+        "nationality": "NGA"
+      },
+      {
+        "name": "Davron To'laganov",
+        "position": "AV",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Dilshodbek Sharofiddinov",
+        "position": "AV",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Diyor Halikov",
+        "position": "AV",
+        "nationality": "UZB"
+      }
+    ]
+  }
+]
 ];
