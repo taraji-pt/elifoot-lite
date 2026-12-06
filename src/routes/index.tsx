@@ -385,6 +385,37 @@ function StadiumModal({ team, onClose }: { team: Team; onClose: () => void }) {
   );
 }
 
+function MatchStadium({ team, imageSrc, onClick }: { team: Team; imageSrc: string; onClick: () => void }) {
+  const stadium = team.stadium?.trim();
+  const city = team.city?.trim();
+  if (!stadium && !city) return null;
+  return (
+    <>
+      {imageSrc && (
+        <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-lg" aria-hidden="true">
+          <img src={imageSrc} alt="" className="absolute inset-0 h-full w-full object-cover object-center opacity-[0.16]" onError={(e) => { e.currentTarget.style.display = "none"; }} />
+          <div className="absolute inset-0 bg-gradient-to-r from-card/95 via-card/85 to-card/75" />
+          <div className="absolute inset-0 bg-black/10" />
+        </div>
+      )}
+      <div className="relative z-10">
+        <button type="button" className="group relative mx-auto inline-flex items-center justify-center gap-2 rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50" onClick={onClick} title={stadium ? `Ver fotografia de ${stadium}` : `Ver localização de ${city}`}>
+          <span aria-hidden="true">🏟️</span>
+          {stadium && <span className="font-medium">{stadium}</span>}
+          {stadium && city && <span>·</span>}
+          {city && <span>{city}</span>}
+          {imageSrc && (
+            <span className="pointer-events-none absolute left-1/2 top-full z-30 mt-2 w-64 -translate-x-1/2 translate-y-1 rounded-lg border border-white/15 bg-black/90 p-1 opacity-0 shadow-2xl transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+              <img src={imageSrc} alt={stadium || `Estádio de ${team.name}`} className="h-32 w-full rounded-md object-cover" />
+              <span className="block px-2 py-1 text-left text-xs text-white/85">{stadium || team.name}</span>
+            </span>
+          )}
+        </button>
+      </div>
+    </>
+  );
+}
+
 function StartingLineups({ home, away, state, onPlayerClick }: { home: Team; away: Team; state: GameState; onPlayerClick: (playerId: number) => void }) {
   const playersFor = (team: Team) =>
     team.lineup
@@ -1282,7 +1313,8 @@ function Match({ state, onPlayerClick }: { state: GameState; onPlayerClick: (pla
     const availableCount = team.lineup.filter((id) => (state.suspensions?.[id] ?? 0) <= 0).length;
     const ok = availableCount === 11;
     return (
-      <div className={`${card} text-center`}>
+      <div className={`${card} relative overflow-hidden text-center`}>
+        <MatchStadium team={home} imageSrc={stadiumImageSrc({ ...home, stadiumImage: homeStadiumImage })} onClick={() => setStadiumOpen(true)} />
         <div className="text-sm font-semibold text-muted-foreground">
           {isCup
             ? `🏆 Taça — ${state.cup.rounds[state.cup.currentRound]?.name ?? "Eliminatória"}`
@@ -1293,19 +1325,7 @@ function Match({ state, onPlayerClick }: { state: GameState; onPlayerClick: (pla
             O teu jogo da Liga já terminou. Agora é a tua vez na Taça.
           </div>
         )}
-      {(home.stadium?.trim() || home.city?.trim()) && (
-        <button
-          type="button"
-          className="group mx-auto mt-2 inline-flex items-center justify-center gap-2 rounded-sm text-sm text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
-          onClick={() => setStadiumOpen(true)}
-          title={home.stadium?.trim() ? `Ver informações de ${home.stadium.trim()}` : `Ver localização de ${home.city?.trim()}`}
-        >
-          {home.stadium?.trim() && <span aria-hidden="true">🏟️</span>}
-          {home.stadium?.trim() && <span className="group-hover:underline">{home.stadium.trim()}</span>}
-          {home.stadium?.trim() && home.city?.trim() && <span>·</span>}
-          {home.city?.trim() && <span className="group-hover:underline">{home.city.trim()}</span>}
-        </button>
-      )}
+
       {stadiumOpen && (
         <StadiumModal
           team={{ ...home, stadiumImage: homeStadiumImage }}
@@ -1411,7 +1431,8 @@ function Match({ state, onPlayerClick }: { state: GameState; onPlayerClick: (pla
 
   return (
     <div className="space-y-4">
-      <div className={`${card} text-center`}>
+      <div className={`${card} relative overflow-hidden text-center`}>
+        <MatchStadium team={home} imageSrc={stadiumImageSrc({ ...home, stadiumImage: home.stadiumImage?.trim() || loadDatabase().find((t) => t.id === home.id)?.stadiumImage || "" })} onClick={() => setStadiumOpen(true)} />
         <div className="text-sm font-semibold text-muted-foreground">
           {match.competition === "cup"
             ? `🏆 Taça — ${state.cup.rounds[state.cup.currentRound]?.name ?? "Eliminatória"}`
