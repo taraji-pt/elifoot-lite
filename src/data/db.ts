@@ -47,10 +47,19 @@ export function loadDatabase(): TeamSeed[] {
       // Atualiza cores antigas da base guardada apenas quando ainda correspondem
       // aos valores predefinidos anteriores; preserva cores personalizadas no Editor.
       const legacyColors: Record<number, [string, string, string, string]> = {
-        359: ["#F36C21", "#111111", "#F36C21", "#FFFFFF"],
-        362: ["#D71920", "#FFFFFF", "#FFFFFF", "#D71920"],
-        374: ["#F58220", "#111111", "#F68300", "#0031A4"],
-        375: ["#D71920", "#FFFFFF", "#000000", "#FFFFFF"],
+        345: ["#0041BD", "#A50044", "#0041BD", "#FFC531"],
+        346: ["#FFFFFF", "#FEBE10", "#FFFFFF", "#204139"],
+        347: ["#00843D", "#D71920", "#00843D", "#FFFFFF"],
+        350: ["#00529B", "#FFFFFF", "#FFFFFF", "#D71920"],
+        351: ["#E30613", "#FFFFFF", "#F6EEEE", "#AC2962"],
+        352: ["#E30613", "#F7C600", "#F6B400", "#080808"],
+        356: ["#0054A6", "#FFFFFF", "#002062", "#FFFFFF"],
+        358: ["#002D62", "#F58220", "#F58220", "#002D62"],
+        362: ["#FFFFFF", "#D71920", "#D71920", "#FFFFFF"],
+        364: ["#00529B", "#FFFFFF", "#FFFFFF", "#00529B"],
+        366: ["#0057B8", "#FFFFFF", "#0057B8", "#D5D5DE"],
+        369: ["#F4D21F", "#004B87", "#F4D21F", "#293131"],
+        371: ["#00529B", "#D71920", "#204162", "#FFFFFF"],
       };
       const legacy = legacyColors[team.id];
       if (
