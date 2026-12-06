@@ -2046,5 +2046,701 @@ export const TEAMS: TeamSeed[] = [{
       "nationality": "SYR"
     }
   ]
+},
+{
+  "id": 364,
+  "name": "U Craiova 1948 CS",
+  "country": "ROU",
+  "stadium": "Ion Oblemenco",
+  "city": "Craiova",
+  "rating": 64,
+  "capacity": 30983,
+  "founded": 1948,
+  "badge": "/assets/badges/club_364.png",
+  "primaryColor": "#00529B",
+  "secondaryColor": "#FFFFFF",
+  "stadiumImage": "/assets/stadiums/u-craiova-1948-cs.jpg",
+  "players": [
+    {
+      "name": "Laurenţiu Popescu",
+      "position": "GR",
+      "nationality": "ROU"
+    },
+    {
+      "name": "Răzvan Sava",
+      "position": "GR",
+      "nationality": "ROU"
+    },
+    {
+      "name": "Carlos Mora",
+      "position": "DEF",
+      "nationality": "CRC"
+    },
+    {
+      "name": "Nicuşor Bancu",
+      "position": "DEF",
+      "nationality": "ROU"
+    },
+    {
+      "name": "Vladimir Screciu",
+      "position": "DEF",
+      "nationality": "ROU"
+    },
+    {
+      "name": "Oleksandr Romanchuk",
+      "position": "DEF",
+      "nationality": "UKR"
+    },
+    {
+      "name": "Adrian Rus",
+      "position": "DEF",
+      "nationality": "ROU"
+    },
+    {
+      "name": "Samuel Teles",
+      "position": "DEF",
+      "nationality": "POR"
+    },
+    {
+      "name": "Alexandru Cicâldău",
+      "position": "MED",
+      "nationality": "ROU"
+    },
+    {
+      "name": "Tudor Băluţă",
+      "position": "MED",
+      "nationality": "ROU"
+    },
+    {
+      "name": "João Lameira",
+      "position": "MED",
+      "nationality": "POR"
+    },
+    {
+      "name": "David Matei",
+      "position": "MED",
+      "nationality": "ROU"
+    },
+    {
+      "name": "Alexandru Creţu",
+      "position": "MED",
+      "nationality": "ROU"
+    },
+    {
+      "name": "Baptiste Roux",
+      "position": "MED",
+      "nationality": "FRA"
+    },
+    {
+      "name": "Ştefan Baiaram",
+      "position": "AV",
+      "nationality": "ROU"
+    },
+    {
+      "name": "Assad Al Hamlawi",
+      "position": "AV",
+      "nationality": "PLE"
+    },
+    {
+      "name": "Steven Nsimba",
+      "position": "AV",
+      "nationality": "FRA"
+    },
+    {
+      "name": "Simon Elisor",
+      "position": "AV",
+      "nationality": "FRA"
+    },
+    {
+      "name": "Heriberto Tavares",
+      "position": "AV",
+      "nationality": "CPV"
+    },
+    {
+      "name": "Monday Etim",
+      "position": "AV",
+      "nationality": "NGA"
+    }
+  ]
+},
+{
+  "id": 365,
+  "name": "Al-Nassr",
+  "country": "KSA",
+  "stadium": "King Saud University Stadium",
+  "city": "Riyadh",
+  "rating": 82,
+  "capacity": 26004,
+  "founded": 1955,
+  "badge": "/assets/badges/club_365.png",
+  "primaryColor": "#F6D900",
+  "secondaryColor": "#1B3A70",
+  "stadiumImage": "/assets/stadiums/al-nassr.jpg",
+  "players": [
+    {
+      "name": "Bento",
+      "position": "GR",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Nawaf Al-Aqidi",
+      "position": "GR",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Íñigo Martínez",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Mohamed Simakan",
+      "position": "DEF",
+      "nationality": "FRA"
+    },
+    {
+      "name": "Abdulelah Al-Amri",
+      "position": "DEF",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Nawaf Boushal",
+      "position": "DEF",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Sultan Al-Ghannam",
+      "position": "DEF",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Ayman Yahya",
+      "position": "DEF",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Kingsley Coman",
+      "position": "MED",
+      "nationality": "FRA"
+    },
+    {
+      "name": "Samú",
+      "position": "MED",
+      "nationality": "POR"
+    },
+    {
+      "name": "Ângelo",
+      "position": "MED",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Abdullah Al-Khaibari",
+      "position": "MED",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Abdulrahman Ghareeb",
+      "position": "MED",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Saad Al-Nasser",
+      "position": "MED",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Sadio Mané",
+      "position": "AV",
+      "nationality": "SEN"
+    },
+    {
+      "name": "João Félix",
+      "position": "AV",
+      "nationality": "POR"
+    },
+    {
+      "name": "Cristiano Ronaldo",
+      "position": "AV",
+      "nationality": "POR"
+    },
+    {
+      "name": "Abdullah Al-Hamddan",
+      "position": "AV",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Mohammed Marran",
+      "position": "AV",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Rakan Al-Ghamdi",
+      "position": "AV",
+      "nationality": "KSA"
+    }
+  ]
+},
+{
+  "id": 366,
+  "name": "Al-Hilal",
+  "country": "KSA",
+  "stadium": "Kingdom Arena",
+  "city": "Riyadh",
+  "rating": 84,
+  "capacity": 26090,
+  "founded": 1957,
+  "badge": "/assets/badges/club_366.png",
+  "primaryColor": "#0057B8",
+  "secondaryColor": "#FFFFFF",
+  "stadiumImage": "/assets/stadiums/al-hilal.jpg",
+  "players": [
+    {
+      "name": "Yassine Bounou",
+      "position": "GR",
+      "nationality": "MAR"
+    },
+    {
+      "name": "Mohammed Al-Owais",
+      "position": "GR",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Théo Hernández",
+      "position": "DEF",
+      "nationality": "FRA"
+    },
+    {
+      "name": "Kalidou Koulibaly",
+      "position": "DEF",
+      "nationality": "SEN"
+    },
+    {
+      "name": "Hassan Tambakti",
+      "position": "DEF",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Yusuf Akçiçek",
+      "position": "DEF",
+      "nationality": "TUR"
+    },
+    {
+      "name": "Moteb Al-Harbi",
+      "position": "DEF",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Mohammed Mahzari",
+      "position": "DEF",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Sergej Milinković-Savić",
+      "position": "MED",
+      "nationality": "SRB"
+    },
+    {
+      "name": "Rúben Neves",
+      "position": "MED",
+      "nationality": "POR"
+    },
+    {
+      "name": "Salem Al-Dawsari",
+      "position": "MED",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Mohammed Kanno",
+      "position": "MED",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Saïmon Bouabré",
+      "position": "MED",
+      "nationality": "FRA"
+    },
+    {
+      "name": "Nasser Al-Dawsari",
+      "position": "MED",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Gabriel Martinelli",
+      "position": "AV",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Ollie Watkins",
+      "position": "AV",
+      "nationality": "ENG"
+    },
+    {
+      "name": "Crysencio Summerville",
+      "position": "AV",
+      "nationality": "NED"
+    },
+    {
+      "name": "Sultan Mandash",
+      "position": "AV",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Mohamed Meïté",
+      "position": "AV",
+      "nationality": "FRA"
+    },
+    {
+      "name": "Abdullah Al-Enezi",
+      "position": "AV",
+      "nationality": "KSA"
+    }
+  ]
+},
+{
+  "id": 367,
+  "name": "Al-Ittihad",
+  "country": "KSA",
+  "stadium": "King Abdullah Sports City",
+  "city": "Jeddah",
+  "rating": 80,
+  "capacity": 66345,
+  "founded": 1927,
+  "badge": "/assets/badges/club_367.png",
+  "primaryColor": "#F5C400",
+  "secondaryColor": "#111111",
+  "stadiumImage": "/assets/stadiums/al-ittihad.jpg",
+  "players": [
+    {
+      "name": "Predrag Rajković",
+      "position": "GR",
+      "nationality": "SRB"
+    },
+    {
+      "name": "Mohammed Al-Absi",
+      "position": "GR",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Danilo Pereira",
+      "position": "DEF",
+      "nationality": "POR"
+    },
+    {
+      "name": "Muhannad Al-Shanqiti",
+      "position": "DEF",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Faris Abdi",
+      "position": "DEF",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Hassan Kadesh",
+      "position": "DEF",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Jan-Carlo Simić",
+      "position": "DEF",
+      "nationality": "SRB"
+    },
+    {
+      "name": "Ahmed Sharahili",
+      "position": "DEF",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Houssem Aouar",
+      "position": "MED",
+      "nationality": "ALG"
+    },
+    {
+      "name": "Richard Ríos",
+      "position": "MED",
+      "nationality": "COL"
+    },
+    {
+      "name": "Mahamadou Doumbia",
+      "position": "MED",
+      "nationality": "MLI"
+    },
+    {
+      "name": "Dion Lopy",
+      "position": "MED",
+      "nationality": "SEN"
+    },
+    {
+      "name": "Mukhtar Ali",
+      "position": "MED",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Ahmed Al-Ghamdi",
+      "position": "MED",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Steven Bergwijn",
+      "position": "AV",
+      "nationality": "NED"
+    },
+    {
+      "name": "Georginio Wijnaldum",
+      "position": "AV",
+      "nationality": "NED"
+    },
+    {
+      "name": "Youssef En-Nesyri",
+      "position": "AV",
+      "nationality": "MAR"
+    },
+    {
+      "name": "Roger Fernandes",
+      "position": "AV",
+      "nationality": "POR"
+    },
+    {
+      "name": "George Ilenikhena",
+      "position": "AV",
+      "nationality": "NGA"
+    },
+    {
+      "name": "Marwan Al-Sahafi",
+      "position": "AV",
+      "nationality": "KSA"
+    }
+  ]
+},
+{
+  "id": 368,
+  "name": "Al-Qadsiah",
+  "country": "KSA",
+  "stadium": "Prince Mohammed bin Fahd Stadium",
+  "city": "Khobar",
+  "rating": 76,
+  "capacity": 26000,
+  "founded": 1967,
+  "badge": "/assets/badges/club_368.png",
+  "primaryColor": "#B51F35",
+  "secondaryColor": "#FFFFFF",
+  "stadiumImage": "/assets/stadiums/al-qadsiah.jpg",
+  "players": [
+    {
+      "name": "Koen Casteels",
+      "position": "GR",
+      "nationality": "BEL"
+    },
+    {
+      "name": "Ahmed Al-Kassar",
+      "position": "GR",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Nacho",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Nahitan Nández",
+      "position": "DEF",
+      "nationality": "URU"
+    },
+    {
+      "name": "Gastón Álvarez",
+      "position": "DEF",
+      "nationality": "URU"
+    },
+    {
+      "name": "Mohammed Abu Al-Shamat",
+      "position": "DEF",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Yasser Al-Shahrani",
+      "position": "DEF",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Jehad Thikri",
+      "position": "DEF",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Tijjani Reijnders",
+      "position": "MED",
+      "nationality": "NED"
+    },
+    {
+      "name": "Julian Weigl",
+      "position": "MED",
+      "nationality": "GER"
+    },
+    {
+      "name": "Christopher Bonsu Baah",
+      "position": "MED",
+      "nationality": "GHA"
+    },
+    {
+      "name": "Musab Al-Juwayr",
+      "position": "MED",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Suleman Sani",
+      "position": "MED",
+      "nationality": "NGA"
+    },
+    {
+      "name": "Turki Al-Ammar",
+      "position": "MED",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Mateo Retegui",
+      "position": "AV",
+      "nationality": "ITA"
+    },
+    {
+      "name": "Julián Quiñones",
+      "position": "AV",
+      "nationality": "MEX"
+    },
+    {
+      "name": "Mohammed Al-Qahtani",
+      "position": "AV",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Abdullah Al-Salem",
+      "position": "AV",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Haitham Asiri",
+      "position": "AV",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Guga",
+      "position": "AV",
+      "nationality": "BRA"
+    }
+  ]
+},
+{
+  "id": 369,
+  "name": "Al-Taawoun",
+  "country": "KSA",
+  "stadium": "King Abdullah Sport City Stadium",
+  "city": "Buraidah",
+  "rating": 67,
+  "capacity": 25000,
+  "founded": 1956,
+  "badge": "/assets/badges/club_369.png",
+  "primaryColor": "#F4D21F",
+  "secondaryColor": "#004B87",
+  "stadiumImage": "/assets/stadiums/al-taawoun.jpg",
+  "players": [
+    {
+      "name": "Maílson",
+      "position": "GR",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Abdullah Al-Jadani",
+      "position": "GR",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Zineddine Belaïd",
+      "position": "DEF",
+      "nationality": "ALG"
+    },
+    {
+      "name": "Awn Al-Saluli",
+      "position": "DEF",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Bassam Al-Hurayji",
+      "position": "DEF",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Muteb Al-Mufarrij",
+      "position": "DEF",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Abdulrahman Hindi",
+      "position": "DEF",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Nasser Al-Haleel",
+      "position": "DEF",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Oscar",
+      "position": "MED",
+      "nationality": "LBR"
+    },
+    {
+      "name": "Aschraf El Mahdioui",
+      "position": "MED",
+      "nationality": "MAR"
+    },
+    {
+      "name": "Marin Petkov",
+      "position": "MED",
+      "nationality": "BUL"
+    },
+    {
+      "name": "Parfait Guiagon",
+      "position": "MED",
+      "nationality": "CIV"
+    },
+    {
+      "name": "Mohammed Al-Kuwaykibi",
+      "position": "MED",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Rakan Al-Tulayhi",
+      "position": "MED",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Abderrazak Hamdallah",
+      "position": "AV",
+      "nationality": "MAR"
+    },
+    {
+      "name": "Nedim Bajrami",
+      "position": "AV",
+      "nationality": "ALB"
+    },
+    {
+      "name": "Younes El Bahraoui",
+      "position": "AV",
+      "nationality": "MAR"
+    },
+    {
+      "name": "Mohammed Al-Aqel",
+      "position": "AV",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Saif Rajab",
+      "position": "AV",
+      "nationality": "KSA"
+    },
+    {
+      "name": "Bassem Al-Oraini",
+      "position": "AV",
+      "nationality": "KSA"
+    }
+  ]
 }
 ];
