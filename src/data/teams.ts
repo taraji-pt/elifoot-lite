@@ -653,4 +653,353 @@ export const TEAMS: TeamSeed[] = [{
     { "name": "Naby Soumah", "position": "AV", "nationality": "GUI" },
     { "name": "Sekou Keita", "position": "AV", "nationality": "GUI" }
   ]
-}];
+},
+{
+  "id": 352,
+  "name": "Espérance Sportive de Tunis",
+  "country": "TUN",
+  "stadium": "Stade Olympique Hammadi Agrebi",
+  "city": "Tunis",
+  "rating": 66,
+  "capacity": 60000,
+  "founded": 1919,
+  "badge": "/assets/badges/club_352.png",
+  "stadiumImage": "/assets/stadiums/esperance-tunis.jpg",
+  "primaryColor": "#E30613",
+  "secondaryColor": "#F7C600",
+  "players": [
+    {
+      "name": "Béchir Ben Saïd",
+      "position": "GR",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Montassar Essid",
+      "position": "GR",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Hamza Jelassi",
+      "position": "DEF",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Mohamed Ben Ali",
+      "position": "DEF",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Marouane Sahraoui",
+      "position": "DEF",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Mohamed Dräger",
+      "position": "DEF",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Adem Alilet",
+      "position": "DEF",
+      "nationality": "ALG"
+    },
+    {
+      "name": "Raed Chikhaoui",
+      "position": "DEF",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Hadj Mahmoud",
+      "position": "MED",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Hamza Rafia",
+      "position": "MED",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Jesús Castillo",
+      "position": "MED",
+      "nationality": "PER"
+    },
+    {
+      "name": "Moez Ben Haj Ali",
+      "position": "MED",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Abdramane Konaté",
+      "position": "MED",
+      "nationality": "CIV"
+    },
+    {
+      "name": "Chiheb Jebali",
+      "position": "MED",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Youcef Belaïli",
+      "position": "AV",
+      "nationality": "ALG"
+    },
+    {
+      "name": "Lucas Ribeiro",
+      "position": "AV",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Imad Faraj",
+      "position": "AV",
+      "nationality": "FRA"
+    },
+    {
+      "name": "Florian Danho",
+      "position": "AV",
+      "nationality": "FRA"
+    },
+    {
+      "name": "Hazem Mastouri",
+      "position": "AV",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Achref Jabri",
+      "position": "AV",
+      "nationality": "TUN"
+    }
+  ]
+},
+{
+  "id": 353,
+  "name": "Club Africain",
+  "country": "TUN",
+  "stadium": "Stade Olympique Hammadi Agrebi",
+  "city": "Tunis",
+  "rating": 61,
+  "capacity": 60000,
+  "founded": 1920,
+  "badge": "/assets/badges/club_353.png",
+  "stadiumImage": "/assets/stadiums/club-africain.jpg",
+  "primaryColor": "#D71920",
+  "secondaryColor": "#FFFFFF",
+  "players": [
+    {
+      "name": "Abdelmouhib Chamakh",
+      "position": "GR",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Ghaith Yeferni",
+      "position": "GR",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Ghaith Zaalouni",
+      "position": "DEF",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Ismaïla Simpara",
+      "position": "DEF",
+      "nationality": "MLI"
+    },
+    {
+      "name": "Houssem Ben Ali",
+      "position": "DEF",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Yassine Bouabid",
+      "position": "DEF",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Houssem Hassen Romdhane",
+      "position": "DEF",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Ghassen Mahersi",
+      "position": "DEF",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Aymen Harzi",
+      "position": "MED",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Bilel Ait-Malek",
+      "position": "MED",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Saidou Khan",
+      "position": "MED",
+      "nationality": "GAM"
+    },
+    {
+      "name": "Mootez Zaddem",
+      "position": "MED",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Osama Al Shreimy",
+      "position": "MED",
+      "nationality": "LBY"
+    },
+    {
+      "name": "Mohamed Sadok Mahmoud",
+      "position": "MED",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Haykeul Chikhaoui",
+      "position": "AV",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Hamza Khadhraoui",
+      "position": "AV",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Philippe Kinzumbi",
+      "position": "AV",
+      "nationality": "COD"
+    },
+    {
+      "name": "Bassem Srarfi",
+      "position": "AV",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Oussema Bouguerra",
+      "position": "AV",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Taddeus Nkeng",
+      "position": "AV",
+      "nationality": "CMR"
+    }
+  ]
+},
+{
+  "id": 354,
+  "name": "Club Sportif Sfaxien",
+  "country": "TUN",
+  "stadium": "Stade Taïeb Mhiri",
+  "city": "Sfax",
+  "rating": 62,
+  "capacity": 18000,
+  "founded": 1928,
+  "badge": "/assets/badges/club_354.png",
+  "stadiumImage": "/assets/stadiums/cs-sfaxien.jpg",
+  "primaryColor": "#000000",
+  "secondaryColor": "#FFFFFF",
+  "players": [
+    {
+      "name": "Aymen Dahmen",
+      "position": "GR",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Abdessalem Hallaoui",
+      "position": "GR",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Ali Maâloul",
+      "position": "DEF",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Hamza Mathlouthi",
+      "position": "DEF",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Kévin Mondeko",
+      "position": "DEF",
+      "nationality": "COD"
+    },
+    {
+      "name": "Hichem Baccar",
+      "position": "DEF",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Rayen Derbali",
+      "position": "DEF",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Youssef Habchia",
+      "position": "DEF",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Jacques Mbé",
+      "position": "MED",
+      "nationality": "CMR"
+    },
+    {
+      "name": "Hasamadou Ouédraogo",
+      "position": "MED",
+      "nationality": "BFA"
+    },
+    {
+      "name": "Mohamed Trabelsi",
+      "position": "MED",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Ghaith Sghaier",
+      "position": "MED",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Mohamed Absi",
+      "position": "MED",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Mohamed Amine Ben Ncir",
+      "position": "MED",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Iyed Belwafi",
+      "position": "AV",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Moemen Rahmani",
+      "position": "AV",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Travis Mutyaba",
+      "position": "AV",
+      "nationality": "UGA"
+    },
+    {
+      "name": "Emmanuel Ogbole",
+      "position": "AV",
+      "nationality": "NGA"
+    },
+    {
+      "name": "Walid Dhouib",
+      "position": "AV",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Boua Diarra",
+      "position": "AV",
+      "nationality": "MLI"
+    }
+  ]
+}
+];
