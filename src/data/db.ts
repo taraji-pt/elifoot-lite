@@ -43,6 +43,22 @@ export function loadDatabase(): TeamSeed[] {
       if (!Object.prototype.hasOwnProperty.call(team, "stadiumImage") && source.stadiumImage) {
         migrated.stadiumImage = source.stadiumImage;
       }
+
+      // Atualiza cores antigas da base guardada apenas quando ainda correspondem
+      // aos valores predefinidos anteriores; preserva cores personalizadas no Editor.
+      const legacyColors: Record<number, [string, string, string, string]> = {
+        374: ["#F58220", "#111111", "#F68300", "#0031A4"],
+        375: ["#D71920", "#FFFFFF", "#000000", "#FFFFFF"],
+      };
+      const legacy = legacyColors[team.id];
+      if (
+        legacy &&
+        team.primaryColor.toUpperCase() === legacy[0] &&
+        team.secondaryColor.toUpperCase() === legacy[1]
+      ) {
+        migrated.primaryColor = legacy[2];
+        migrated.secondaryColor = legacy[3];
+      }
       return migrated;
     });
   } catch {
