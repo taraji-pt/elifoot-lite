@@ -5181,7 +5181,6 @@ export const TEAMS: TeamSeed[] = [{
     }
   ]
 },
-[
   {
     "id": 391,
     "name": "Vanuatu United FC",
@@ -5636,5 +5635,4 @@ export const TEAMS: TeamSeed[] = [{
       }
     ]
   }
-]
 ];
