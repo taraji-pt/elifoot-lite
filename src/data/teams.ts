@@ -2743,4 +2743,469 @@ export const TEAMS: TeamSeed[] = [{
     }
   ]
 }
+,
+{
+  "id": 370,
+  "name": "Club Deportivo Recoleta",
+  "country": "PAR",
+  "stadium": "Roque F. Battilana",
+  "city": "Asunción",
+  "rating": 53,
+  "capacity": 6000,
+  "founded": 1912,
+  "badge": "/assets/badges/club_370.png",
+  "primaryColor": "#111111",
+  "secondaryColor": "#FFFFFF",
+  "stadiumImage": "/assets/stadiums/deportivo-recoleta.jpg",
+  "players": [
+    {
+      "name": "Nelson Ferreira",
+      "position": "GR",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Oscar Toledo",
+      "position": "GR",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Dairon Mosquera",
+      "position": "DEF",
+      "nationality": "COL"
+    },
+    {
+      "name": "Lucas Monzón",
+      "position": "DEF",
+      "nationality": "ARG"
+    },
+    {
+      "name": "Nicolás Marotta",
+      "position": "DEF",
+      "nationality": "ARG"
+    },
+    {
+      "name": "Luis Cardozo",
+      "position": "DEF",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Iván Piris",
+      "position": "DEF",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Julio Domínguez",
+      "position": "DEF",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Alejandro Silva",
+      "position": "MED",
+      "nationality": "URU"
+    },
+    {
+      "name": "Juan Franco",
+      "position": "MED",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Marcelo Cañete",
+      "position": "MED",
+      "nationality": "ARG"
+    },
+    {
+      "name": "José Espínola",
+      "position": "MED",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Ronal Domínguez",
+      "position": "MED",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Fernando Galeano",
+      "position": "MED",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Paul Charpentier",
+      "position": "AV",
+      "nationality": "ARG"
+    },
+    {
+      "name": "Wilfrido Báez",
+      "position": "AV",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Aldo González",
+      "position": "AV",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Richart Ortiz",
+      "position": "AV",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Kevin Parzajuk",
+      "position": "AV",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Briahan Ferreira",
+      "position": "AV",
+      "nationality": "PAR"
+    }
+  ]
+},
+{
+  "id": 371,
+  "name": "Club Cerro Porteño",
+  "country": "PAR",
+  "stadium": "General Pablo Rojas",
+  "city": "Asunción",
+  "rating": 76,
+  "capacity": 44000,
+  "founded": 1912,
+  "badge": "/assets/badges/club_371.png",
+  "primaryColor": "#00529B",
+  "secondaryColor": "#D71920",
+  "stadiumImage": "/assets/stadiums/cerro-porteno.jpg",
+  "players": [
+    {
+      "name": "Manuel Roffo",
+      "position": "GR",
+      "nationality": "ARG"
+    },
+    {
+      "name": "Gatito Fernández",
+      "position": "GR",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Gustavo Velázquez",
+      "position": "DEF",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Fabricio Domínguez",
+      "position": "DEF",
+      "nationality": "URU"
+    },
+    {
+      "name": "Lucas Merolla",
+      "position": "DEF",
+      "nationality": "ARG"
+    },
+    {
+      "name": "Blás Riveros",
+      "position": "DEF",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Abel Luciatti",
+      "position": "DEF",
+      "nationality": "ARG"
+    },
+    {
+      "name": "Guillermo Benítez",
+      "position": "DEF",
+      "nationality": "ARG"
+    },
+    {
+      "name": "Agustín Almendra",
+      "position": "MED",
+      "nationality": "ARG"
+    },
+    {
+      "name": "Jorge Morel",
+      "position": "MED",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Gastón Giménez",
+      "position": "MED",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Robert Piris Da Motta",
+      "position": "MED",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Ariel Gamarra",
+      "position": "MED",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Cristhian Paredes",
+      "position": "MED",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Pablo Vegetti",
+      "position": "AV",
+      "nationality": "ARG"
+    },
+    {
+      "name": "Jonatan Torres",
+      "position": "AV",
+      "nationality": "ARG"
+    },
+    {
+      "name": "Cecilio Domínguez",
+      "position": "AV",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Ignacio Aliseda",
+      "position": "AV",
+      "nationality": "ARG"
+    },
+    {
+      "name": "Juan Iturbe",
+      "position": "AV",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Sergio Araujo",
+      "position": "AV",
+      "nationality": "ARG"
+    }
+  ]
+},
+{
+  "id": 372,
+  "name": "Club Olimpia",
+  "country": "PAR",
+  "stadium": "Manuel Ferreira",
+  "city": "Asunción",
+  "rating": 75,
+  "capacity": 25820,
+  "founded": 1902,
+  "badge": "/assets/badges/club_372.png",
+  "primaryColor": "#FFFFFF",
+  "secondaryColor": "#111111",
+  "stadiumImage": "/assets/stadiums/olimpia.jpg",
+  "players": [
+    {
+      "name": "Gastón Olveira",
+      "position": "GR",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Lucas Verza",
+      "position": "GR",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Mateo Gamarra",
+      "position": "DEF",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Aníbal Chalá",
+      "position": "DEF",
+      "nationality": "ECU"
+    },
+    {
+      "name": "Gustavo Vargas",
+      "position": "DEF",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Bryan Bentaberry",
+      "position": "DEF",
+      "nationality": "URU"
+    },
+    {
+      "name": "Raúl Cáceres",
+      "position": "DEF",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Juan Ángel Vera",
+      "position": "DEF",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Richard Sánchez",
+      "position": "MED",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Richard Ortiz",
+      "position": "MED",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Javier Domínguez",
+      "position": "MED",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Juan Fernando Alfaro",
+      "position": "MED",
+      "nationality": "ARG"
+    },
+    {
+      "name": "Fernando Cardozo",
+      "position": "MED",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Alex Franco",
+      "position": "MED",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Gabriel Ávalos",
+      "position": "AV",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Sebastián Ferreira",
+      "position": "AV",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Rodney Redes",
+      "position": "AV",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Iván Leguizamón",
+      "position": "AV",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Braian Romero",
+      "position": "AV",
+      "nationality": "ARG"
+    },
+    {
+      "name": "Derlis Gonzalez",
+      "position": "AV",
+      "nationality": "PAR"
+    }
+  ]
+},
+{
+  "id": 373,
+  "name": "Club Libertad",
+  "country": "PAR",
+  "stadium": "La Huerta",
+  "city": "Asunción",
+  "rating": 73,
+  "capacity": 9000,
+  "founded": 1905,
+  "badge": "/assets/badges/club_373.png",
+  "primaryColor": "#111111",
+  "secondaryColor": "#FFFFFF",
+  "stadiumImage": "/assets/stadiums/libertad.jpg",
+  "players": [
+    {
+      "name": "Rodrigo Morínigo",
+      "position": "GR",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Ángel González",
+      "position": "GR",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Alan Benítez",
+      "position": "DEF",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Nicolás Freire",
+      "position": "DEF",
+      "nationality": "ARG"
+    },
+    {
+      "name": "Robert Rojas",
+      "position": "DEF",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Matías Espinoza",
+      "position": "DEF",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Néstor Giménez",
+      "position": "DEF",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Gilberto Flores",
+      "position": "DEF",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Álvaro Campuzano",
+      "position": "MED",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Agustín Manzur",
+      "position": "MED",
+      "nationality": "PLE"
+    },
+    {
+      "name": "Lucas Sanabria",
+      "position": "MED",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Hernesto Caballero",
+      "position": "MED",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Christian Martínez",
+      "position": "MED",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Amín Molinas",
+      "position": "MED",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Matías Rojas",
+      "position": "AV",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Lorenzo Melgarejo",
+      "position": "AV",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Federico Carrizo",
+      "position": "AV",
+      "nationality": "ARG"
+    },
+    {
+      "name": "Hugo Fernández",
+      "position": "AV",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Iván Franco",
+      "position": "AV",
+      "nationality": "PAR"
+    },
+    {
+      "name": "Marcelo Fernández",
+      "position": "AV",
+      "nationality": "PAR"
+    }
+  ]
+}
 ];
