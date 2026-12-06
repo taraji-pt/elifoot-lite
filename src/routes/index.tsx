@@ -392,10 +392,10 @@ function MatchStadium({ team, imageSrc, onClick }: { team: Team; imageSrc: strin
   return (
     <>
       {imageSrc && (
-        <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-lg" aria-hidden="true">
-          <img src={imageSrc} alt="" className="absolute inset-0 h-full w-full object-cover object-center opacity-[0.16]" onError={(e) => { e.currentTarget.style.display = "none"; }} />
-          <div className="absolute inset-0 bg-gradient-to-r from-card/95 via-card/85 to-card/75" />
-          <div className="absolute inset-0 bg-black/10" />
+        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-lg" aria-hidden="true">
+          <img src={imageSrc} alt="" className="absolute inset-0 h-full w-full object-cover object-center opacity-[0.13]" onError={(e) => { e.currentTarget.style.display = "none"; }} />
+          <div className="absolute inset-0 bg-gradient-to-r from-card/90 via-card/82 to-card/72" />
+          <div className="absolute inset-0 bg-black/20" />
         </div>
       )}
       <div className="relative z-10">
