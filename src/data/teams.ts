@@ -1582,5 +1582,469 @@ export const TEAMS: TeamSeed[] = [{
       "nationality": "BRA"
     }
   ]
+},
+{
+  "id": 360,
+  "name": "FC Lugano",
+  "country": "SUI",
+  "stadium": "Lugano Arena",
+  "city": "Lugano",
+  "rating": 68,
+  "capacity": 8793,
+  "founded": 2003,
+  "badge": "/assets/badges/club_360.png",
+  "primaryColor": "#000000",
+  "secondaryColor": "#FFFFFF",
+  "stadiumImage": "/assets/stadiums/fc-lugano.jpg",
+  "players": [
+    {
+      "name": "David Von Ballmoos",
+      "position": "GR",
+      "nationality": "SUI"
+    },
+    {
+      "name": "Felix Gebhardt",
+      "position": "GR",
+      "nationality": "GER"
+    },
+    {
+      "name": "Mattia Zanotti",
+      "position": "DEF",
+      "nationality": "ITA"
+    },
+    {
+      "name": "Antonios Papadopoulos",
+      "position": "DEF",
+      "nationality": "GER"
+    },
+    {
+      "name": "Hannes Delcroix",
+      "position": "DEF",
+      "nationality": "HAI"
+    },
+    {
+      "name": "Lukas Mai",
+      "position": "DEF",
+      "nationality": "GER"
+    },
+    {
+      "name": "Ezgjan Alioski",
+      "position": "DEF",
+      "nationality": "MKD"
+    },
+    {
+      "name": "Martim Marques",
+      "position": "DEF",
+      "nationality": "POR"
+    },
+    {
+      "name": "Anto Grgic",
+      "position": "MED",
+      "nationality": "SUI"
+    },
+    {
+      "name": "Uran Bislimi",
+      "position": "MED",
+      "nationality": "SUI"
+    },
+    {
+      "name": "Yanis Cimignani",
+      "position": "MED",
+      "nationality": "FRA"
+    },
+    {
+      "name": "Daniel Dos Santos",
+      "position": "MED",
+      "nationality": "SUI"
+    },
+    {
+      "name": "Elias Pihlström",
+      "position": "MED",
+      "nationality": "SWE"
+    },
+    {
+      "name": "Ahmed Kendouci",
+      "position": "MED",
+      "nationality": "ALG"
+    },
+    {
+      "name": "Renato Steffen",
+      "position": "AV",
+      "nationality": "SUI"
+    },
+    {
+      "name": "Kevin Behrens",
+      "position": "AV",
+      "nationality": "GER"
+    },
+    {
+      "name": "Beckham Castro",
+      "position": "AV",
+      "nationality": "COL"
+    },
+    {
+      "name": "Dereck Moncada",
+      "position": "AV",
+      "nationality": "HON"
+    },
+    {
+      "name": "Albian Ajeti",
+      "position": "AV",
+      "nationality": "SUI"
+    },
+    {
+      "name": "Claudio Cassano",
+      "position": "AV",
+      "nationality": "ITA"
+    }
+  ]
+},
+{
+  "id": 361,
+  "name": "FC Thun Berner Oberland",
+  "country": "SUI",
+  "stadium": "Stockhorn Arena",
+  "city": "Thun",
+  "rating": 63,
+  "capacity": 10014,
+  "founded": 1898,
+  "badge": "/assets/badges/club_361.png",
+  "primaryColor": "#E2001A",
+  "secondaryColor": "#FFFFFF",
+  "stadiumImage": "/assets/stadiums/fc-thun.jpg",
+  "players": [
+    {
+      "name": "Niklas Steffen",
+      "position": "GR",
+      "nationality": "SUI"
+    },
+    {
+      "name": "Tim Spycher",
+      "position": "GR",
+      "nationality": "SUI"
+    },
+    {
+      "name": "Fabio Fehr",
+      "position": "DEF",
+      "nationality": "SUI"
+    },
+    {
+      "name": "Nicolas Bürgy",
+      "position": "DEF",
+      "nationality": "SUI"
+    },
+    {
+      "name": "Genís Montolio",
+      "position": "DEF",
+      "nationality": "ESP"
+    },
+    {
+      "name": "Marco Bürki",
+      "position": "DEF",
+      "nationality": "SUI"
+    },
+    {
+      "name": "Jan Bamert",
+      "position": "DEF",
+      "nationality": "SUI"
+    },
+    {
+      "name": "Nassim Zoukit",
+      "position": "DEF",
+      "nationality": "SUI"
+    },
+    {
+      "name": "Mattias Käit",
+      "position": "MED",
+      "nationality": "EST"
+    },
+    {
+      "name": "Nils Reichmuth",
+      "position": "MED",
+      "nationality": "CHI"
+    },
+    {
+      "name": "Tom Strannegård",
+      "position": "MED",
+      "nationality": "SWE"
+    },
+    {
+      "name": "Justin Roth",
+      "position": "MED",
+      "nationality": "SUI"
+    },
+    {
+      "name": "Fabio Saiz",
+      "position": "MED",
+      "nationality": "SUI"
+    },
+    {
+      "name": "Nico Maier",
+      "position": "MED",
+      "nationality": "SUI"
+    },
+    {
+      "name": "Brighton Labeau",
+      "position": "AV",
+      "nationality": "MTQ"
+    },
+    {
+      "name": "Furkan Dursun",
+      "position": "AV",
+      "nationality": "AUT"
+    },
+    {
+      "name": "Noah Christoffersson",
+      "position": "AV",
+      "nationality": "SWE"
+    },
+    {
+      "name": "Marc Gutbub",
+      "position": "AV",
+      "nationality": "SUI"
+    },
+    {
+      "name": "Riccardo Braschi",
+      "position": "AV",
+      "nationality": "ITA"
+    },
+    {
+      "name": "Simon Lengen",
+      "position": "AV",
+      "nationality": "SUI"
+    }
+  ]
+},
+{
+  "id": 362,
+  "name": "Homs Al-Fidaa Sports Club",
+  "country": "SYR",
+  "stadium": "Khalid bin Al-Walid Stadium",
+  "city": "Homs",
+  "rating": 49,
+  "capacity": 38000,
+  "founded": 1937,
+  "badge": "/assets/badges/club_362.png",
+  "primaryColor": "#D71920",
+  "secondaryColor": "#FFFFFF",
+  "stadiumImage": "/assets/stadiums/homs-al-fidaa.jpg",
+  "players": [
+    {
+      "name": "Mahdi Assi",
+      "position": "GR",
+      "nationality": "PLE"
+    },
+    {
+      "name": "Khaled Ibrahim",
+      "position": "GR",
+      "nationality": "SYR"
+    },
+    {
+      "name": "Franck Atsama",
+      "position": "DEF",
+      "nationality": "CMR"
+    },
+    {
+      "name": "Youssef Al-Hamwi",
+      "position": "DEF",
+      "nationality": "SYR"
+    },
+    {
+      "name": "Khattab Mishleb",
+      "position": "DEF",
+      "nationality": "SYR"
+    },
+    {
+      "name": "Moussa Farawi",
+      "position": "DEF",
+      "nationality": "PLE"
+    },
+    {
+      "name": "Moutasem Shofan",
+      "position": "DEF",
+      "nationality": "SYR"
+    },
+    {
+      "name": "Feras Al-Kurdi",
+      "position": "DEF",
+      "nationality": "SYR"
+    },
+    {
+      "name": "Edwin Laszo",
+      "position": "MED",
+      "nationality": "COL"
+    },
+    {
+      "name": "Kamel Hmeisha",
+      "position": "MED",
+      "nationality": "SYR"
+    },
+    {
+      "name": "Ahmed Kollab",
+      "position": "MED",
+      "nationality": "PLE"
+    },
+    {
+      "name": "Sobhi Shofan",
+      "position": "MED",
+      "nationality": "SYR"
+    },
+    {
+      "name": "Mahmoud Mhanna",
+      "position": "MED",
+      "nationality": "SYR"
+    },
+    {
+      "name": "Ibrahim Khalil",
+      "position": "MED",
+      "nationality": "SYR"
+    },
+    {
+      "name": "Will Viana",
+      "position": "AV",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Francisco Politino",
+      "position": "AV",
+      "nationality": "PLE"
+    },
+    {
+      "name": "Muhamed Alghoul",
+      "position": "AV",
+      "nationality": "CRO"
+    },
+    {
+      "name": "Horso Muaku",
+      "position": "AV",
+      "nationality": "COD"
+    },
+    {
+      "name": "Abdulrahman Barakat",
+      "position": "AV",
+      "nationality": "SYR"
+    },
+    {
+      "name": "Blaise Fuh Ndiforchu",
+      "position": "AV",
+      "nationality": "CMR"
+    }
+  ]
+},
+{
+  "id": 363,
+  "name": "Al-Ahli Sports Club of Aleppo",
+  "country": "SYR",
+  "stadium": "Aleppo International Stadium",
+  "city": "Aleppo",
+  "rating": 52,
+  "capacity": 75000,
+  "founded": 1949,
+  "badge": "/assets/badges/club_363.png",
+  "primaryColor": "#C8102E",
+  "secondaryColor": "#FFFFFF",
+  "stadiumImage": "/assets/stadiums/al-ahli-aleppo.jpg",
+  "players": [
+    {
+      "name": "Shaher Al-Shakir",
+      "position": "GR",
+      "nationality": "SYR"
+    },
+    {
+      "name": "Khaled Haj Othman",
+      "position": "GR",
+      "nationality": "SYR"
+    },
+    {
+      "name": "Sori Mané",
+      "position": "DEF",
+      "nationality": "GNB"
+    },
+    {
+      "name": "Zakaria Hannan",
+      "position": "DEF",
+      "nationality": "SYR"
+    },
+    {
+      "name": "Jordan",
+      "position": "DEF",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Abdallah Al-Shami",
+      "position": "DEF",
+      "nationality": "SYR"
+    },
+    {
+      "name": "Ali Al-Rina",
+      "position": "DEF",
+      "nationality": "SYR"
+    },
+    {
+      "name": "Hamza Al-Kurdi",
+      "position": "DEF",
+      "nationality": "SYR"
+    },
+    {
+      "name": "Anas Dahhan",
+      "position": "MED",
+      "nationality": "SYR"
+    },
+    {
+      "name": "Mohamad Rihanieh",
+      "position": "MED",
+      "nationality": "SYR"
+    },
+    {
+      "name": "Ahmad Al-Sebaie",
+      "position": "MED",
+      "nationality": "QAT"
+    },
+    {
+      "name": "Ahmad Ashkar",
+      "position": "MED",
+      "nationality": "SYR"
+    },
+    {
+      "name": "Hasan Dahhan",
+      "position": "MED",
+      "nationality": "SYR"
+    },
+    {
+      "name": "Mazen Al-Shalat",
+      "position": "MED",
+      "nationality": "SYR"
+    },
+    {
+      "name": "Alef Firmino",
+      "position": "AV",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Ahmad Al-Ahmad",
+      "position": "AV",
+      "nationality": "SYR"
+    },
+    {
+      "name": "Maicon Silva",
+      "position": "AV",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Abdulrahman Al-Hussein",
+      "position": "AV",
+      "nationality": "SYR"
+    },
+    {
+      "name": "Ahmad Saqan",
+      "position": "AV",
+      "nationality": "SYR"
+    },
+    {
+      "name": "Mohamad Darweesh",
+      "position": "AV",
+      "nationality": "SYR"
+    }
+  ]
 }
 ];
