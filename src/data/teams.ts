@@ -3219,8 +3219,8 @@ export const TEAMS: TeamSeed[] = [{
   "capacity": 1000,
   "founded": 1999,
   "badge": "/assets/badges/club_374.png",
-  "primaryColor": "#F58220",
-  "secondaryColor": "#111111",
+  "primaryColor": "#F68300",
+  "secondaryColor": "#0031A4",
   "stadiumImage": "/assets/stadiums/fc-nouadhibou.jpg",
   "players": [
     [
