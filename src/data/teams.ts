@@ -1002,4 +1002,121 @@ export const TEAMS: TeamSeed[] = [{
     }
   ]
 }
+,
+{
+  "id": 355,
+  "name": "ASC Kara",
+  "country": "TGO",
+  "stadium": "Stade Municipal de Kara",
+  "city": "Kara",
+  "rating": 52,
+  "capacity": 10000,
+  "founded": 1997,
+  "badge": "/assets/badges/club_355.png",
+  "stadiumImage": "/assets/stadiums/asc-kara.jpg",
+  "primaryColor": "#164B9B",
+  "secondaryColor": "#FFFFFF",
+  "players": [
+    {
+      "name": "Abdoul Essowavana",
+      "position": "GR",
+      "nationality": "TGO"
+    },
+    {
+      "name": "Mensah Ekoué",
+      "position": "GR",
+      "nationality": "TGO"
+    },
+    {
+      "name": "Amoudane Ouro-Ayeva",
+      "position": "DEF",
+      "nationality": "TGO"
+    },
+    {
+      "name": "Mèche Coulibaly",
+      "position": "DEF",
+      "nationality": "CIV"
+    },
+    {
+      "name": "Jean-Paul Sonhaye",
+      "position": "DEF",
+      "nationality": "TGO"
+    },
+    {
+      "name": "Asbate Harouna",
+      "position": "DEF",
+      "nationality": "TGO"
+    },
+    {
+      "name": "Benoît Amédomé",
+      "position": "DEF",
+      "nationality": "TGO"
+    },
+    {
+      "name": "Lucien Djassayo",
+      "position": "DEF",
+      "nationality": "TGO"
+    },
+    {
+      "name": "Moussa Marone",
+      "position": "MED",
+      "nationality": "SEN"
+    },
+    {
+      "name": "Kokouvi Amékoudji",
+      "position": "MED",
+      "nationality": "TGO"
+    },
+    {
+      "name": "Jules Aziamale",
+      "position": "MED",
+      "nationality": "TGO"
+    },
+    {
+      "name": "Marouf Ouro-Tagba",
+      "position": "MED",
+      "nationality": "TGO"
+    },
+    {
+      "name": "Essotolom Abalo",
+      "position": "MED",
+      "nationality": "TGO"
+    },
+    {
+      "name": "César Sohoumé",
+      "position": "MED",
+      "nationality": "TGO"
+    },
+    {
+      "name": "Bilali Akoro",
+      "position": "AV",
+      "nationality": "TGO"
+    },
+    {
+      "name": "Abdoul Razak Coulibaly",
+      "position": "AV",
+      "nationality": "MLI"
+    },
+    {
+      "name": "Napo Sonhaye",
+      "position": "AV",
+      "nationality": "TGO"
+    },
+    {
+      "name": "Savant De Souza",
+      "position": "AV",
+      "nationality": "TGO"
+    },
+    {
+      "name": "Enock Assigno",
+      "position": "AV",
+      "nationality": "TGO"
+    },
+    {
+      "name": "Ezéchiel Okotou",
+      "position": "AV",
+      "nationality": "BEN"
+    }
+  ]
+}
 ];
