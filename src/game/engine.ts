@@ -377,6 +377,33 @@ export function acceptBid(state: GameState, playerId: number): string {
   return `${player.name} vendido ao ${buyer.name} por €${bid.amount.toLocaleString("pt-PT")}.`;
 }
 
+
+export function counterBid(state: GameState, playerId: number, amount: number): string {
+  const bid = state.bids?.find((item) => item.playerId === playerId);
+  const seller = userTeam(state);
+  const buyer = bid ? state.teams[bid.teamId] : undefined;
+  const player = state.players[playerId];
+  if (!bid || !buyer || !player || !seller.playerIds.includes(playerId)) return "A proposta já não está disponível.";
+  if (!Number.isFinite(amount) || amount <= bid.amount || amount <= 0) return "A contraproposta tem de ser superior à oferta inicial.";
+  if (buyer.budget < amount) return "O clube comprador não tem orçamento para esse valor.";
+  if (amount > Math.round(bid.amount * 1.2)) {
+    state.bids = (state.bids ?? []).filter((item) => item.playerId !== playerId);
+    return buyer.name + " recusou a tua contraproposta.";
+  }
+  if (seller.playerIds.length <= 12) return "Plantel demasiado pequeno para vender.";
+  seller.playerIds = seller.playerIds.filter((id) => id !== playerId);
+  seller.lineup = seller.lineup.filter((id) => id !== playerId);
+  if (seller.lineup.length < 11) seller.lineup = bestLineup(seller.playerIds, state.players);
+  buyer.playerIds = [...buyer.playerIds, playerId];
+  buyer.lineup = bestLineup(buyer.playerIds, state.players);
+  seller.budget += amount;
+  buyer.budget -= amount;
+  state.bids = (state.bids ?? []).filter((item) => item.playerId !== playerId);
+  state.transferHistory ??= [];
+  state.transferHistory.push({ round: state.round, seasonYear: state.seasonYear, playerId, playerName: player.name, fromTeamId: seller.id, toTeamId: buyer.id, amount, counteroffered: true });
+  return buyer.name + " aceitou a contraproposta. " + player.name + " vendido por €" + amount.toLocaleString("pt-PT") + ".";
+}
+
 export function rejectBid(state: GameState, playerId: number): string {
   state.bids = (state.bids ?? []).filter((b) => b.playerId !== playerId);
   return "Proposta recusada.";
