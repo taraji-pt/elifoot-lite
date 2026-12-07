@@ -7,7 +7,7 @@ import { penaltyShootout, simulateMatch } from "./simulation";
 import { transferValueFor } from "./players";
 import { computeStandings } from "./standings";
 import { calculateSeasonPrizes } from "./prizes";
-import { processAiTransfers, TRANSFER_WINDOWS, validateTransfer } from "./transfers";
+import { expireTransferNegotiations, processAiTransfers, TRANSFER_WINDOWS, validateTransfer } from "./transfers";
 import type { Fixture, GameState, GoalStats, Player, Team } from "./types";
 
 export function divisionTeamIds(state: GameState, division: number): number[] {
@@ -271,10 +271,7 @@ export function advanceRound(state: GameState) {
   processAiTransfers(state, state.round);
 
   // As negociações da janela deixam de ser válidas depois da jornada 4 ou 11.
-  if (state.round === 4 || state.round === 11) {
-    state.transferProposals = [];
-    state.bids = [];
-  }
+  expireTransferNegotiations(state, state.round);
 
   if (state.round >= totalRounds(state)) {
     endSeason(state);
