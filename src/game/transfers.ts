@@ -28,6 +28,43 @@ function positionCounts(team: Team, players: Record<number, Player>): Record<Pos
   return counts;
 }
 
+
+/** Validação única das regras estruturais e financeiras de qualquer transferência. */
+export function validateTransfer(
+  state: GameState,
+  playerId: number,
+  buyerTeamId: number | null,
+  sellerTeamId: number | null,
+  amount: number,
+): string | null {
+  if (!(TRANSFER_WINDOWS as readonly number[]).includes(state.round)) return "O mercado está fechado.";
+  const player = state.players[playerId];
+  if (!player) return "Jogador não encontrado.";
+  if (!Number.isFinite(amount) || amount <= 0) return "Indica um valor válido para a transferência.";
+
+  const buyer = buyerTeamId === null ? null : state.teams[buyerTeamId];
+  const seller = sellerTeamId === null ? null : state.teams[sellerTeamId];
+  if (buyerTeamId !== null && !buyer) return "Clube comprador não encontrado.";
+  if (sellerTeamId !== null && !seller) return "Clube vendedor não encontrado.";
+  if (buyer && seller && buyer.id === seller.id) return "O jogador já pertence a esse clube.";
+  if (buyer?.playerIds.includes(playerId)) return "O jogador já pertence ao clube comprador.";
+  if (seller && !seller.playerIds.includes(playerId)) return "O jogador já não pertence ao clube vendedor.";
+  if (!seller && !state.freeAgents.includes(playerId)) return "O jogador não está disponível no mercado livre.";
+  if (!buyer && !seller) return "A transferência não tem clubes associados.";
+
+  if (buyer) {
+    if (buyer.playerIds.length >= MAX_SQUAD_SIZE) return "O plantel comprador já atingiu o limite de 25 jogadores.";
+    if (buyer.budget < amount) return "O orçamento do clube comprador é insuficiente.";
+  }
+  if (seller) {
+    const counts = positionCounts(seller, state.players);
+    if (counts[player.position] - 1 < MINIMUM_SQUAD[player.position]) {
+      return `${seller.name} não pode vender mais jogadores desta posição.`;
+    }
+  }
+  return null;
+}
+
 function averageRating(team: Team, players: Record<number, Player>): number {
   const ratings = team.playerIds.map((id) => players[id]?.rating).filter((rating): rating is number => rating !== undefined);
   return ratings.length ? ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length : team.rating;
@@ -116,7 +153,7 @@ export function processAiTransfers(state: GameState, round = state.round, random
       const counter = Math.min(buyerMax, Math.round((Math.max(openingOffer, sellerMinimum) * 1.04) / 1000) * 1000);
       if (counter >= sellerMinimum && counter <= buyerMax) agreedAmount = counter;
     }
-    if (!agreedAmount || buyer.budget < agreedAmount) continue;
+    if (!agreedAmount || validateTransfer(state, player.id, buyer.id, seller.id, agreedAmount)) continue;
 
     transferPlayer(state, seller, buyer, player, agreedAmount, round, counteroffered);
     completed.push({
