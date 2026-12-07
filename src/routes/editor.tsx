@@ -41,6 +41,15 @@ const input =
 
 const COUNTRY_CODES = Object.keys(COUNTRIES);
 
+function editorAssetPath(value: string | undefined, folder: "badges" | "stadiums") {
+  const path = value?.trim();
+  if (!path) return "";
+  if (/^(https?:|data:|blob:)/i.test(path)) return path;
+  if (path.startsWith("/")) return `${import.meta.env.BASE_URL}${path.replace(/^\\/+/, "")}`;
+  if (path.startsWith("assets/")) return `${import.meta.env.BASE_URL}${path}`;
+  return `${import.meta.env.BASE_URL}assets/${folder}/${path.replace(/^\\/+/, "")}`;
+}
+
 function Editor() {
   const [teams, setTeams] = useState<TeamSeed[]>([]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
@@ -120,6 +129,9 @@ function Editor() {
   };
 
   const countries = countryList(teams);
+  const stadiumPreview = editorAssetPath(selected?.stadiumImage, "stadiums");
+  const badgePreview = editorAssetPath(selected?.badge, "badges");
+  const positionCounts = POSITIONS.map((position) => ({ position, count: selected?.players?.filter((p) => p.position === position).length ?? 0 }));
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -190,7 +202,8 @@ function Editor() {
               <div className={card}>
                 <div className="mb-4 flex items-center gap-3">
                   <TeamBadge team={{ ...selected, division: 0, budget: 0, playerIds: [], lineup: [] }} size={48} />
-                  <div className="text-lg font-bold">{selected.name}</div>
+                  <div className="min-w-0 flex-1 text-lg font-bold">{selected.name}<div className="text-xs font-normal text-muted-foreground">ID {selected.id} · {selected.players?.length ?? 0} jogadores</div></div>
+                <button className={btn2} onClick={() => update({ badge: "" })}>Badge automático</button>
                 </div>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <label className="text-sm">
@@ -206,6 +219,11 @@ function Editor() {
                         </option>
                       ))}
                     </select>
+                  </label>
+                  <label className="text-sm">
+                    Caminho do badge
+                    <input className={input} value={selected.badge} placeholder="Ex.: assets/badges/club_343.png" onChange={(e) => update({ badge: e.target.value })} />
+                    <span className="mt-1 block text-xs text-muted-foreground">Vazio = badge gerado automaticamente.</span>
                   </label>
                   <label className="text-sm">
                     Estádio
