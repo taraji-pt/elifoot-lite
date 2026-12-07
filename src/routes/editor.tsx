@@ -129,6 +129,7 @@ function Editor() {
   };
 
   const countries = countryList(teams);
+  const positionCounts = POSITIONS.map((position) => ({ position, count: selected?.players?.filter((p) => p.position === position).length ?? 0 }));
   const stadiumPreview = editorAssetPath(selected?.stadiumImage, "stadiums");
   const badgePreview = editorAssetPath(selected?.badge, "badges");
   const positionCounts = POSITIONS.map((position) => ({ position, count: selected?.players?.filter((p) => p.position === position).length ?? 0 }));
@@ -326,6 +327,9 @@ function Editor() {
                     Adicionar jogador
                   </button>
                 </div>
+                <div className="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  {positionCounts.map(({ position, count }) => <div key={position} className="rounded-md border border-border bg-background/40 px-3 py-2"><div className="text-xs text-muted-foreground">{position}</div><div className="font-mono-num text-lg font-bold">{count}</div></div>)}
+                </div>
                 <div className="space-y-2">
                   {(selected.players ?? []).map((p, i) => (
                     <div key={i} className="flex flex-wrap items-center gap-2">
@@ -369,6 +373,14 @@ function Editor() {
                         ))}
                       </select>
                       <Flag code={p.nationality} />
+                      <label className="flex items-center gap-1 text-xs text-muted-foreground">Rating
+                        <input className={input + " w-20"} type="number" min={1} max={100} placeholder="Auto" value={p.rating ?? ""} onChange={(e) => {
+                          const next = [...(selected.players ?? [])];
+                          const value = e.target.value === "" ? undefined : Math.max(1, Math.min(100, Math.round(Number(e.target.value))));
+                          next[i] = { ...p, rating: value };
+                          updatePlayers(next);
+                        }} />
+                      </label>
                       <button
                         className={btn2}
                         onClick={() => updatePlayers((selected.players ?? []).filter((_, j) => j !== i))}
