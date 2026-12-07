@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { recordMatchDiscipline, recordUserCupResult, recordUserResult } from "./engine";
+import { orderPlayerClubIdsByTransferHistory, recordMatchDiscipline, recordUserCupResult, recordUserResult } from "./engine";
 import type { GameState, Player, Team } from "./types";
 
 function makeTeam(id: number, playerIds: number[]): Team {
@@ -66,6 +66,54 @@ function makeState(): GameState {
     nextPlayerId: 8,
   };
 }
+
+describe("ordenação cronológica do histórico por clube", () => {
+  test("respeita a sequência das transferências e não a ordem numérica dos IDs", () => {
+    const state = makeState();
+    state.transferHistory = [
+      {
+        round: 2,
+        seasonYear: 2027,
+        playerId: 7,
+        playerName: "Jogador 7",
+        fromTeamId: 20,
+        toTeamId: 10,
+        amount: 100_000,
+        counteroffered: false,
+      },
+    ];
+
+    expect(orderPlayerClubIdsByTransferHistory(state, 7, 2027, [10, 20])).toEqual([20, 10]);
+  });
+
+  test("mantém a sequência de várias transferências na mesma época", () => {
+    const state = makeState();
+    state.transferHistory = [
+      {
+        round: 2,
+        seasonYear: 2027,
+        playerId: 7,
+        playerName: "Jogador 7",
+        fromTeamId: 30,
+        toTeamId: 10,
+        amount: 100_000,
+        counteroffered: false,
+      },
+      {
+        round: 5,
+        seasonYear: 2027,
+        playerId: 7,
+        playerName: "Jogador 7",
+        fromTeamId: 10,
+        toTeamId: 20,
+        amount: 120_000,
+        counteroffered: true,
+      },
+    ];
+
+    expect(orderPlayerClubIdsByTransferHistory(state, 7, 2027, [20, 30, 10])).toEqual([30, 10, 20]);
+  });
+});
 
 describe("estatísticas por clube após transferência", () => {
   test("preserva o histórico no clube anterior e atribui o jogo e o golo ao novo clube", () => {
