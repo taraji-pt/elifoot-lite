@@ -194,7 +194,7 @@ export function recordUserResult(state: GameState, homeGoals: number, awayGoals:
     fixture.awayGoals = awayGoals;
     fixture.scorerIds = [...scorerIds];
     fixture.appearanceIds = [...new Set(appearanceIds)];
-    addAppearances(state, [...fixture.appearanceIds, ...scorerIds], playerTeamIds);
+    addAppearances(state, fixture.appearanceIds, playerTeamIds);
     addScorerGoals(state, scorerIds, "league", playerTeamIds);
   }
 }
@@ -214,7 +214,7 @@ export function recordUserCupResult(
   tie.awayGoals = awayGoals;
   tie.scorerIds = [...scorerIds];
   tie.appearanceIds = [...new Set(appearanceIds)];
-  addAppearances(state, [...tie.appearanceIds, ...scorerIds], playerTeamIds);
+  addAppearances(state, tie.appearanceIds, playerTeamIds);
   addScorerGoals(state, scorerIds, "cup", playerTeamIds);
 
   if (homeGoals > awayGoals) {
