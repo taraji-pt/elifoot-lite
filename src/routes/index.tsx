@@ -2299,8 +2299,8 @@ function CupView({ state }: { state: GameState }) {
       {[...cup.rounds].reverse().map((round, i) => (
         <div key={i} className={card}>
           <div className="mb-2 font-semibold">{round.name}</div>
-          <div className="grid gap-3 sm:grid-cols-2 sm:gap-5">
-            {[0, 1].map((half) => {
+          <div className={round.ties.length === 1 ? "mx-auto grid w-full max-w-2xl gap-3" : "grid gap-3 sm:grid-cols-2 sm:gap-5"}>
+            {(round.ties.length === 1 ? [0] : [0, 1]).map((half) => {
               const start = Math.floor(round.ties.length / 2) * half;
               const end = half === 0 ? Math.ceil(round.ties.length / 2) : round.ties.length;
               const ties = round.ties.slice(start, end);
