@@ -108,7 +108,7 @@ describe("validação central e validade das negociações", () => {
     const seller = state.teams[1];
     const buyer = state.teams[2];
     const defenders = seller.playerIds.filter((id) => state.players[id].position === "DEF");
-    const playerId = defenders[1];
+    const playerId = defenders[1]!;
     expect(validateTransfer(state, playerId, buyer.id, seller.id, 1_000_000)).toBeNull();
 
     buyer.budget = 0;
