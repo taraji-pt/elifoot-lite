@@ -146,6 +146,12 @@ export interface PlayerDevelopment {
   goals: number;
 }
 
+export interface SeasonPrize {
+  teamId: number;
+  amount: number;
+  awards: string[];
+}
+
 export interface SeasonReview {
   season: string;
   userDivision: number;
@@ -159,6 +165,8 @@ export interface SeasonReview {
   outcome: "promoted" | "stayed" | "relegated" | "out";
   scorers: Record<number, GoalStats>;
   playerDevelopment: PlayerDevelopment[];
+  /** Prémios pagos aos clubes no fecho desta época. */
+  prizes?: SeasonPrize[];
 }
 
 export interface Celebration {
