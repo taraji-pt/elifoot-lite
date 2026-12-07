@@ -2077,7 +2077,7 @@ function Calendar({ state }: { state: GameState }) {
 }
 
 function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: (playerId: number) => void }) {
-  const { buy, sell } = useGame();
+  const { buy, sell, propose, acceptCounter, rejectCounter } = useGame();
   const [pos, setPos] = useState<Position | "ALL">("ALL");
   const [search, setSearch] = useState("");
   const [minRating, setMinRating] = useState("");
@@ -2087,6 +2087,9 @@ function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: 
   const [marketPage, setMarketPage] = useState(0);
   useEffect(() => setMarketPage(0), [pos, search, minRating, maxValue, maxPrice]);
   const team = userTeam(state);
+  const marketOpen = [1, 2, 3, 4, 10, 11].includes(state.round);
+  const proposals = state.transferProposals ?? [];
+  const transferRecords = [...(state.transferHistory ?? [])].reverse();
 
   const market = useMemo(() => {
     const query = search.trim().toLocaleLowerCase("pt");
@@ -2127,8 +2130,24 @@ function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: 
   const currentPage = Math.min(marketPage, totalPages - 1);
   const pagePlayers = market.slice(currentPage * pageSize, (currentPage + 1) * pageSize);
   return (
-    <div className="grid items-stretch gap-4 lg:grid-cols-2">
-      <div className={`${card} flex flex-col`}>        <div className="mb-2 font-semibold">Mercado</div>
+    <>
+      {proposals.map((proposal) => {
+        const player = state.players[proposal.playerId];
+        const seller = state.teams[proposal.sellerTeamId];
+        if (!player || !seller || proposal.counterAmount === undefined) return null;
+        return (
+          <div key={proposal.playerId} className={`${card} mb-3 flex flex-wrap items-center justify-between gap-3`}>
+            <div className="text-sm"><b>{seller.name}</b> contrapõe <b className="text-primary">{formatMoney(proposal.counterAmount)}</b> por {player.name} (proposta inicial: {formatMoney(proposal.amount)})</div>
+            <div className="flex gap-2"><button className={btn} onClick={() => acceptCounter(player.id)}>Aceitar</button><button className={btn2} onClick={() => rejectCounter(player.id)}>Recusar</button></div>
+          </div>
+        );
+      })}
+      <div className={`${card} mb-4`}>
+        <div className="mb-2 font-semibold">Histórico de transferências</div>
+        {transferRecords.length ? <div className="space-y-2 text-sm">{transferRecords.slice(0, 20).map((record, i) => <div key={`${record.seasonYear}-${record.round}-${record.playerId}-${i}`} className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-2"><span>{record.playerName} · {state.teams[record.fromTeamId]?.name ?? "Clube"} → {state.teams[record.toTeamId]?.name ?? "Clube"}</span><span className="font-mono-num">{formatMoney(record.amount)}{record.counteroffered ? " · contraproposta" : ""}</span></div>)}</div> : <p className="text-xs text-muted-foreground">Ainda não há transferências registadas nesta carreira.</p>}
+      </div>
+      <div className="grid items-stretch gap-4 lg:grid-cols-2">
+      <div className={`${card} flex flex-col`}>        <div className="mb-2 flex flex-wrap items-center justify-between gap-2"><span className="font-semibold">Mercado</span><span className={`text-xs ${marketOpen ? "text-green-600" : "text-muted-foreground"}`}>{marketOpen ? "Janela aberta" : "Mercado fechado"}</span></div>
         <div className="mb-3 space-y-2">
           <input
             className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
@@ -2217,7 +2236,7 @@ function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: 
                 <td className="text-left font-mono-num">{player.rating}</td>
                 <td className="text-right font-mono-num text-xs">{formatMoney(player.transferValue)}</td>
                 <td className="pl-2 text-right">
-                  <button className={btn2} onClick={() => buy(player.id)}>Comprar</button>
+                  {teamId ? <button className={btn2} disabled={!marketOpen} onClick={() => { const raw = window.prompt(`Proposta por ${player.name} (referência: ${formatMoney(player.transferValue)})`, String(player.transferValue)); if (raw !== null) { const amount = Number(raw.replace(/[^0-9]/g, "")); if (amount > 0) propose(player.id, amount); } }}>Propor</button> : <button className={btn2} disabled={!marketOpen} onClick={() => buy(player.id)}>Comprar</button>}
                 </td>
               </tr>
             ))}
@@ -2258,7 +2277,8 @@ function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: 
           </tbody>
         </table>
       </div>
-    </div>
+      </div>
+    </>
   );
 }
 
