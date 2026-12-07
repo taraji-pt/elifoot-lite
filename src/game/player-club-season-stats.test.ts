@@ -121,6 +121,16 @@ describe("estatísticas por clube após transferência", () => {
     });
   });
 
+  test("um marcador da Taça não substitui a lista explícita de participantes", () => {
+    const state = makeState();
+    const playerId = 7;
+
+    recordUserCupResult(state, 0, 1, undefined, [playerId], [], { [playerId]: 2 });
+
+    expect(state.playerClubSeasonStats?.[playerId]?.[2]?.goalsCup).toBe(1);
+    expect(state.playerClubSeasonStats?.[playerId]?.[2]?.appearances).toBe(0);
+  });
+
   test("um cartão regista disciplina no clube do snapshot, mas nunca cria uma presença", () => {
     const state = makeState();
     const playerId = 7;
