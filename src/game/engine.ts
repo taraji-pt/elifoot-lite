@@ -6,6 +6,7 @@ import { shuffle } from "./rng";
 import { penaltyShootout, simulateMatch } from "./simulation";
 import { transferValueFor } from "./players";
 import { computeStandings } from "./standings";
+import { calculateSeasonPrizes } from "./prizes";
 import type { Fixture, GameState, GoalStats, Player, Team } from "./types";
 
 export function divisionTeamIds(state: GameState, division: number): number[] {
@@ -342,6 +343,7 @@ function generateOffers(state: GameState, userDivision: number, outcome: Outcome
 }
 
 function endSeason(state: GameState) {
+  if (state.seasonReview) return;
   const { numberOfDivisions: N, promotionSpots, relegationSpots } = GAME_CONFIG;
 
   // Garante que a Taça está concluída antes de apresentar o balanço final.
@@ -376,6 +378,12 @@ function endSeason(state: GameState) {
   const info = userInfo as { division: number; position: number; points: number; up: boolean; down: boolean } | null;
   if (!info) return;
 
+  const seasonPrizes = calculateSeasonPrizes(state, promoted, climbers.slice(0, droppedOut.length).map((team) => team.id));
+  for (const prize of seasonPrizes) {
+    const team = state.teams[prize.teamId];
+    if (team) team.budget += prize.amount;
+  }
+
   let outcome: Outcome = "stayed";
   if (info.up) outcome = "promoted";
   else if (info.down && info.division < N) outcome = "relegated";
@@ -406,6 +414,7 @@ function endSeason(state: GameState) {
       Object.entries(state.scorerStats ?? {}).map(([id, stats]) => [id, { ...stats }]),
     ),
     playerDevelopment: [],
+    prizes: seasonPrizes,
   };
 
   const teamByPlayer = new Map<number, Team>();
