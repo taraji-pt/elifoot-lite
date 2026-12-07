@@ -6183,8 +6183,8 @@ export const TEAMS: TeamSeed[] = [{
     "founded": 2017,
     "badge": "/assets/badges/club_401.png",
     "stadiumImage": "/assets/stadiums/ararat-armenia-yerevan.jpg",
-    "primaryColor": "#080808",
-    "secondaryColor": "#FFFFFF",
+    "primaryColor": "#FFFFFF",
+    "secondaryColor": "#080808",
     "players": [
       { "name": "João Bravim", "position": "GR", "nationality": "BRA" },
       { "name": "Arman Nersesyan", "position": "GR", "nationality": "ARM" },
