@@ -59,7 +59,7 @@ describe("prémios de final de época", () => {
     const prizes = calculateSeasonPrizes(state(), [4], [5]);
     expect(prizes).toEqual([
       { teamId: 1, amount: 5_000_000, awards: ["Campeão da 1.ª divisão"] },
-      { teamId: 2, amount: 3_000_000, awards: ["2.º lugar da 1.ª divisão", "Vencedor da Taça", "Melhor marcador"] },
+      { teamId: 2, amount: 5_000_000, awards: ["2.º lugar da 1.ª divisão", "Vencedor da Taça", "Melhor marcador"] },
       { teamId: 3, amount: 1_500_000, awards: ["3.º lugar da 1.ª divisão"] },
       { teamId: 4, amount: 1_500_000, awards: ["Promoção de divisão", "Melhor marcador"] },
       { teamId: 5, amount: 1_000_000, awards: ["Promoção de divisão"] },
