@@ -936,6 +936,26 @@ function SeasonReviewBanner({ state }: { state: GameState }) {
           <TopScorers state={state} division={review.userDivision} stats={review.scorers} />
 
           {(() => {
+            const clubPrize = (review.prizes ?? []).find((prize) => prize.teamId === state.userTeamId);
+            return (
+              <div className="mt-4 rounded-md border border-border bg-card p-3">
+                <div className="mb-1 font-semibold">Prémios financeiros da época</div>
+                {clubPrize ? (
+                  <>
+                    <div className="mb-2 text-2xl font-black text-green-600 dark:text-green-400">+{formatMoney(clubPrize.amount)}</div>
+                    <ul className="space-y-1 text-sm text-muted-foreground">
+                      {clubPrize.awards.map((award) => <li key={award}>✓ {award}</li>)}
+                    </ul>
+                    <p className="mt-2 text-xs text-muted-foreground">O valor já foi creditado no orçamento do clube.</p>
+                  </>
+                ) : (
+                  <div className="text-sm text-muted-foreground">O clube não recebeu prémios financeiros esta época.</div>
+                )}
+              </div>
+            );
+          })()}
+
+          {(() => {
             const changes = (review.playerDevelopment ?? [])
               .filter((item) => state.teams[state.userTeamId]?.playerIds.includes(item.playerId))
               .sort((a, b) => b.change - a.change || b.appearances - a.appearances);
