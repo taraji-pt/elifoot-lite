@@ -9,7 +9,7 @@ import type { PlayerSeed, TeamSeed } from "./schema";
 import { TEAMS } from "./teams";
 
 const KEY = "elifoot-db-v1";
-type RawRec = { [K in "id" | "name" | "country" | "stadium" | "city" | "stadiumImage" | "rating" | "badge" | "primaryColor" | "secondaryColor" | "players" | "position" | "nationality" | "capacity" | "founded" | "badge" | "rating"]?: unknown };
+type RawRec = { [K in "id" | "name" | "country" | "stadium" | "city" | "stadiumImage" | "rating" | "badge" | "primaryColor" | "secondaryColor" | "players" | "position" | "nationality" | "capacity" | "founded"]?: unknown };
 
 const deepClone = <T,>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
 
