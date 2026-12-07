@@ -282,6 +282,7 @@ export function advanceRound(state: GameState) {
 /* ------------------ PROPOSTAS PELOS TEUS JOGADORES ------------------ */
 
 function generateBids(state: GameState) {
+  if (!(TRANSFER_WINDOWS as readonly number[]).includes(state.round)) return [];
   const team = userTeam(state);
   if (team.playerIds.length <= 12 || Math.random() > 0.4) return [];
   const pid = shuffle(team.playerIds)[0] as number;
@@ -336,6 +337,7 @@ export function proposeTransfer(state: GameState, playerId: number, amount: numb
 }
 
 export function acceptTransferCounter(state: GameState, playerId: number): string {
+  if (!(TRANSFER_WINDOWS as readonly number[]).includes(state.round)) return "O mercado está fechado.";
   const proposal = state.transferProposals?.find((item) => item.playerId === playerId);
   const buyer = userTeam(state);
   const seller = proposal ? state.teams[proposal.sellerTeamId] : undefined;
@@ -360,6 +362,7 @@ export function rejectTransferCounter(state: GameState, playerId: number): strin
 }
 
 export function acceptBid(state: GameState, playerId: number): string {
+  if (!(TRANSFER_WINDOWS as readonly number[]).includes(state.round)) return "O mercado está fechado.";
   const bid = state.bids?.find((b) => b.playerId === playerId);
   const team = userTeam(state);
   const buyer = bid ? state.teams[bid.teamId] : undefined;
@@ -379,6 +382,7 @@ export function acceptBid(state: GameState, playerId: number): string {
 
 
 export function counterBid(state: GameState, playerId: number, amount: number): string {
+  if (!(TRANSFER_WINDOWS as readonly number[]).includes(state.round)) return "O mercado está fechado.";
   const bid = state.bids?.find((item) => item.playerId === playerId);
   const seller = userTeam(state);
   const buyer = bid ? state.teams[bid.teamId] : undefined;
@@ -691,6 +695,7 @@ export function marketPlayers(state: GameState): { player: Player; teamId: numbe
 }
 
 export function buyPlayer(state: GameState, playerId: number): string {
+  if (!(TRANSFER_WINDOWS as readonly number[]).includes(state.round)) return "O mercado está fechado.";
   const team = userTeam(state);
   const player = state.players[playerId];
   if (!player) return "Jogador não encontrado.";
@@ -712,6 +717,7 @@ export function buyPlayer(state: GameState, playerId: number): string {
 }
 
 export function sellPlayer(state: GameState, playerId: number): string {
+  if (!(TRANSFER_WINDOWS as readonly number[]).includes(state.round)) return "O mercado está fechado.";
   const team = userTeam(state);
   const player = state.players[playerId];
   if (!player) return "Jogador não encontrado.";
