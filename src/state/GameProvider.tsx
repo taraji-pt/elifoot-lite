@@ -12,6 +12,9 @@ import { GAME_CONFIG } from "@/data/gameConfig";
 import type { TeamSeed } from "@/data/schema";
 import {
   acceptBid,
+  proposeTransfer,
+  acceptTransferCounter,
+  rejectTransferCounter,
   acceptOffer,
   rejectBid,
   advanceRound,
@@ -43,6 +46,9 @@ interface GameContextValue {
   takeOffer: (teamId: number) => void;
   rejectOffers: () => void;
   takeBid: (playerId: number) => void;
+  propose: (playerId: number, amount: number) => void;
+  acceptCounter: (playerId: number) => void;
+  rejectCounter: (playerId: number) => void;
   refuseBid: (playerId: number) => void;
   save: () => void;
   setCareerImage: (image: string | null) => void;
@@ -163,6 +169,9 @@ export function GameProvider({ children }: { children: ReactNode }) {
       takeOffer: (teamId: number) => mutate((draft) => acceptOffer(draft, teamId)),
       rejectOffers: () => mutate((draft) => declineOffers(draft)),
       takeBid: (id: number) => mutate((draft) => acceptBid(draft, id)),
+      propose: (id: number, amount: number) => mutate((draft) => proposeTransfer(draft, id, amount)),
+      acceptCounter: (id: number) => mutate((draft) => acceptTransferCounter(draft, id)),
+      rejectCounter: (id: number) => mutate((draft) => rejectTransferCounter(draft, id)),
       refuseBid: (id: number) => mutate((draft) => rejectBid(draft, id)),
       save: () => {
         if (state) {
