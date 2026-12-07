@@ -335,6 +335,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
             unavailablePlayerIds,
             tacticalIntent: 0,
             appearedPlayerIds: [...new Set([...homeLineup, ...awayLineup])],
+            playerTeamIds: Object.fromEntries([...home.playerIds.map((id) => [id, home.id] as const), ...away.playerIds.map((id) => [id, away.id] as const)]),
             subsUsed: 0,
             events: [
               ...half.scorers.map((s) => `1|${s.minute}|${s.teamId}|G|${draft.teams[s.teamId]?.name}: ${s.playerName}`),
@@ -456,14 +457,14 @@ export function GameProvider({ children }: { children: ReactNode }) {
             })
             .filter((message): message is string => Boolean(message));
 
-          recordMatchDiscipline(draft, disciplineCards);
+          recordMatchDiscipline(draft, disciplineCards, match.playerTeamIds);
 
           if (suspensionMessages.length > 0) {
             setMessage(`Suspensões: ${suspensionMessages.join(" ")}`);
           }
 
           if (match.competition === "cup") {
-            recordUserCupResult(draft, match.homeGoals, match.awayGoals, match.cupPenaltyWinnerId, match.scorerIds, match.appearedPlayerIds ?? match.userLineup);
+            recordUserCupResult(draft, match.homeGoals, match.awayGoals, match.cupPenaltyWinnerId, match.scorerIds, match.appearedPlayerIds ?? match.userLineup, match.playerTeamIds);
           } else {
             recordUserResult(draft, match.homeGoals, match.awayGoals, match.scorerIds, match.appearedPlayerIds ?? match.userLineup);
           }
