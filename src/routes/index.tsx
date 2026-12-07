@@ -531,7 +531,7 @@ function CoachOffers({ state }: { state: GameState }) {
 }
 
 function PlayerBids({ state }: { state: GameState }) {
-  const { takeBid, refuseBid } = useGame();
+  const { takeBid, refuseBid, counterBid } = useGame();
   const bids = state.bids ?? [];
   if (!bids.length || state.match) return null;
   return (
@@ -555,6 +555,7 @@ function PlayerBids({ state }: { state: GameState }) {
             </div>
             <div className="flex gap-2">
               <button className={btn} onClick={() => takeBid(b.playerId)}>Aceitar</button>
+              <button className={btn2} onClick={() => { const raw = window.prompt(`Contraproposta por ${p.name}`, String(Math.round(b.amount * 1.1))); if (raw !== null) { const amount = Number(raw.replace(/[^0-9]/g, "")); if (amount > 0) counterBid(b.playerId, amount); } }}>Contrapropor</button>
               <button className={btn2} onClick={() => refuseBid(b.playerId)}>Recusar</button>
             </div>
           </div>
