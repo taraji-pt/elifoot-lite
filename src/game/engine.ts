@@ -7,7 +7,7 @@ import { penaltyShootout, simulateMatch } from "./simulation";
 import { transferValueFor } from "./players";
 import { computeStandings } from "./standings";
 import { calculateSeasonPrizes } from "./prizes";
-import { processAiTransfers, TRANSFER_WINDOWS } from "./transfers";
+import { processAiTransfers, TRANSFER_WINDOWS, validateTransfer } from "./transfers";
 import type { Fixture, GameState, GoalStats, Player, Team } from "./types";
 
 export function divisionTeamIds(state: GameState, division: number): number[] {
@@ -270,6 +270,12 @@ export function advanceRound(state: GameState) {
 
   processAiTransfers(state, state.round);
 
+  // As negociações da janela deixam de ser válidas depois da jornada 4 ou 11.
+  if (state.round === 4 || state.round === 11) {
+    state.transferProposals = [];
+    state.bids = [];
+  }
+
   if (state.round >= totalRounds(state)) {
     endSeason(state);
   } else {
@@ -303,17 +309,14 @@ export function proposeTransfer(state: GameState, playerId: number, amount: numb
   const player = state.players[playerId];
   const seller = Object.values(state.teams).find((club) => club.playerIds.includes(playerId));
   if (!player || !seller || seller.id === buyer.id) return "Este jogador já não está disponível para negociação.";
-  if (!Number.isFinite(amount) || amount <= 0) return "Indica um valor válido para a proposta.";
-  if (buyer.playerIds.length >= 25) return "O teu plantel já atingiu o limite de 25 jogadores.";
-  if (buyer.budget < amount) return "O teu orçamento não permite apresentar essa proposta.";
-  if (seller.playerIds.length <= 12) return seller.name + " não pode vender mais jogadores.";
+  const validation = validateTransfer(state, playerId, buyer.id, seller.id, amount);
+  if (validation) return validation;
   if ((state.transferProposals ?? []).some((proposal) => proposal.playerId === playerId)) return "Já tens uma negociação pendente por este jogador.";
   const counts = { GR: 0, DEF: 0, MED: 0, AV: 0 };
   for (const id of seller.playerIds) {
     const position = state.players[id]?.position;
     if (position) counts[position]++;
   }
-  if (counts[player.position] <= ({ GR: 1, DEF: 5, MED: 5, AV: 5 } as const)[player.position]) return "O clube não pode vender mais jogadores desta posição.";
   const surplus = counts[player.position] > ({ GR: 2, DEF: 6, MED: 6, AV: 6 } as const)[player.position];
   const asking = Math.round(player.transferValue * (surplus ? 0.94 : 1.08));
   if (amount >= asking) {
@@ -343,7 +346,8 @@ export function acceptTransferCounter(state: GameState, playerId: number): strin
   const seller = proposal ? state.teams[proposal.sellerTeamId] : undefined;
   const player = state.players[playerId];
   if (!proposal || !seller || !player || proposal.counterAmount === undefined || !seller.playerIds.includes(playerId)) return "A contraproposta já não está disponível.";
-  if (buyer.budget < proposal.counterAmount || buyer.playerIds.length >= 25) return "Não tens orçamento ou espaço no plantel para aceitar.";
+  const validation = validateTransfer(state, playerId, buyer.id, seller.id, proposal.counterAmount);
+  if (validation) return validation;
   seller.playerIds = seller.playerIds.filter((id) => id !== playerId);
   seller.lineup = bestLineup(seller.playerIds, state.players);
   buyer.playerIds = [...buyer.playerIds, playerId];
@@ -368,7 +372,8 @@ export function acceptBid(state: GameState, playerId: number): string {
   const buyer = bid ? state.teams[bid.teamId] : undefined;
   const player = state.players[playerId];
   if (!bid || !buyer || !player) return "Proposta já não está disponível.";
-  if (team.playerIds.length <= 12) return "Plantel demasiado pequeno para vender.";
+  const validation = validateTransfer(state, playerId, buyer.id, team.id, bid.amount);
+  if (validation) return validation;
   team.playerIds = team.playerIds.filter((id) => id !== playerId);
   team.lineup = team.lineup.filter((id) => id !== playerId);
   if (team.lineup.length < 11) team.lineup = bestLineup(team.playerIds, state.players);
@@ -389,12 +394,12 @@ export function counterBid(state: GameState, playerId: number, amount: number): 
   const player = state.players[playerId];
   if (!bid || !buyer || !player || !seller.playerIds.includes(playerId)) return "A proposta já não está disponível.";
   if (!Number.isFinite(amount) || amount <= bid.amount || amount <= 0) return "A contraproposta tem de ser superior à oferta inicial.";
-  if (buyer.budget < amount) return "O clube comprador não tem orçamento para esse valor.";
+  const validation = validateTransfer(state, playerId, buyer.id, seller.id, amount);
+  if (validation) return validation;
   if (amount > Math.round(bid.amount * 1.2)) {
     state.bids = (state.bids ?? []).filter((item) => item.playerId !== playerId);
     return buyer.name + " recusou a tua contraproposta.";
   }
-  if (seller.playerIds.length <= 12) return "Plantel demasiado pequeno para vender.";
   seller.playerIds = seller.playerIds.filter((id) => id !== playerId);
   seller.lineup = seller.lineup.filter((id) => id !== playerId);
   if (seller.lineup.length < 11) seller.lineup = bestLineup(seller.playerIds, state.players);
@@ -527,7 +532,32 @@ function endSeason(state: GameState) {
     const cupMatches = state.cup.rounds.reduce((total, round) => total + round.ties.filter((tie) => (tie.homeId === team.id || tie.awayId === team.id) && tie.homeGoals !== null).length, 0);
     const matchesPlayed = leagueMatches + cupMatches;
     if (matchesPlayed === 0) return [];
-    const participation = appearances / matchesPlayed;
+    // A participação é calculada separadamente em cada clube representado
+    // no registo da época, evitando comparar presenças de vários clubes com
+    // os jogos disputados apenas pelo clube onde o jogador termina a época.
+    const clubStats = state.playerClubSeasonStats?.[playerId] ?? {};
+    const clubParticipation = Object.entries(clubStats).flatMap(([clubId, stats]) => {
+      const club = state.teams[Number(clubId)];
+      if (!club || stats.appearances <= 0) return [];
+      const clubLeagueMatches = Object.values(state.leagues).flat().filter((round) =>
+        round.some((fixture) =>
+          (fixture.homeId === club.id || fixture.awayId === club.id) &&
+          fixture.homeGoals !== null && fixture.awayGoals !== null
+        )
+      ).length;
+      const clubCupMatches = state.cup.rounds.reduce((total, round) =>
+        total + round.ties.filter((tie) =>
+          (tie.homeId === club.id || tie.awayId === club.id) &&
+          tie.homeGoals !== null && tie.awayGoals !== null
+        ).length, 0
+      );
+      const clubMatches = clubLeagueMatches + clubCupMatches;
+      return clubMatches > 0 ? [{ appearances: stats.appearances, matches: clubMatches }] : [];
+    });
+    const participation = clubParticipation.length
+      ? clubParticipation.reduce((sum, item) => sum + item.appearances, 0) /
+        clubParticipation.reduce((sum, item) => sum + item.matches, 0)
+      : appearances / matchesPlayed;
     const goals = (state.scorerStats?.[playerId]?.league ?? 0) + (state.scorerStats?.[playerId]?.cup ?? 0);
     // Presenças são relativas aos jogos efectivamente disputados pelo clube:
     // titular ou suplente utilizado conta uma presença, sem duplicar por jogo.
@@ -695,33 +725,41 @@ export function marketPlayers(state: GameState): { player: Player; teamId: numbe
 }
 
 export function buyPlayer(state: GameState, playerId: number): string {
-  if (!(TRANSFER_WINDOWS as readonly number[]).includes(state.round)) return "O mercado está fechado.";
   const team = userTeam(state);
   const player = state.players[playerId];
   if (!player) return "Jogador não encontrado.";
-  if (team.budget < player.transferValue) return "Orçamento insuficiente.";
+  const seller = Object.values(state.teams).find((club) => club.playerIds.includes(playerId));
+  const isFreeAgent = !seller && state.freeAgents.includes(playerId);
+  if (!seller && !isFreeAgent) return "Jogador não disponível.";
+  const amount = player.transferValue;
+  const validation = validateTransfer(state, playerId, team.id, seller?.id ?? null, amount);
+  if (validation) return validation;
 
-  const seller = Object.values(state.teams).find((t) => t.playerIds.includes(playerId));
   if (seller) {
-    if (seller.playerIds.length <= 12) return `${seller.name} não pode vender mais jogadores.`;
     seller.playerIds = seller.playerIds.filter((id) => id !== playerId);
     seller.lineup = bestLineup(seller.playerIds, state.players);
-    seller.budget += player.transferValue;
+    seller.budget += amount;
   } else {
     state.freeAgents = state.freeAgents.filter((id) => id !== playerId);
   }
 
-  team.budget -= player.transferValue;
+  team.budget -= amount;
   team.playerIds = [...team.playerIds, playerId];
-  return `${player.name} contratado por €${player.transferValue.toLocaleString("pt-PT")}.`;
+  team.lineup = bestLineup(team.playerIds, state.players);
+  state.transferHistory ??= [];
+  if (seller) state.transferHistory.push({
+    round: state.round, seasonYear: state.seasonYear, playerId, playerName: player.name,
+    fromTeamId: seller.id, toTeamId: team.id, amount, counteroffered: false,
+  });
+  return `${player.name} contratado por €${amount.toLocaleString("pt-PT")}.`;
 }
 
 export function sellPlayer(state: GameState, playerId: number): string {
-  if (!(TRANSFER_WINDOWS as readonly number[]).includes(state.round)) return "O mercado está fechado.";
   const team = userTeam(state);
   const player = state.players[playerId];
   if (!player) return "Jogador não encontrado.";
-  if (team.playerIds.length <= 12) return "Plantel demasiado pequeno para vender.";
+  const validation = validateTransfer(state, playerId, null, team.id, player.transferValue);
+  if (validation) return validation;
 
   team.playerIds = team.playerIds.filter((id) => id !== playerId);
   team.lineup = team.lineup.filter((id) => id !== playerId);
