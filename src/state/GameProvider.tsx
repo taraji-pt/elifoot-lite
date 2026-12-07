@@ -458,13 +458,15 @@ export function GameProvider({ children }: { children: ReactNode }) {
             .filter((message): message is string => Boolean(message));
 
           recordMatchDiscipline(draft, disciplineCards, match.playerTeamIds);
+          // Um jogador que recebeu cartão esteve necessariamente em campo; protege o registo de presenças mesmo em saves/jogos com listas incompletas.
+          const matchAppearanceIds = [...new Set([...(match.appearedPlayerIds ?? match.userLineup), ...disciplineCards.map((card) => card.playerId)])];
 
           if (suspensionMessages.length > 0) {
             setMessage(`Suspensões: ${suspensionMessages.join(" ")}`);
           }
 
           if (match.competition === "cup") {
-            recordUserCupResult(draft, match.homeGoals, match.awayGoals, match.cupPenaltyWinnerId, match.scorerIds, match.appearedPlayerIds ?? match.userLineup, match.playerTeamIds);
+            recordUserCupResult(draft, match.homeGoals, match.awayGoals, match.cupPenaltyWinnerId, match.scorerIds, matchAppearanceIds, match.playerTeamIds);
           } else {
             recordUserResult(draft, match.homeGoals, match.awayGoals, match.scorerIds, match.appearedPlayerIds ?? match.userLineup);
           }
