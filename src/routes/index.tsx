@@ -70,6 +70,8 @@ function Start() {
   const [careerImage, setCareerImage] = useState<string | null>(null);
   const [careerImageBusy, setCareerImageBusy] = useState(false);
   const [careerImageError, setCareerImageError] = useState<string | null>(null);
+  const [countrySearch, setCountrySearch] = useState("");
+  const [clubSearch, setClubSearch] = useState("");
   const [startingSeason, setStartingSeason] = useState(String(GAME_CONFIG.firstSeasonYear));
   const seasonYear = Number(startingSeason);
   const validSeason = /^\d{4}$/.test(startingSeason) && seasonYear >= 1800 && seasonYear <= 9998;
@@ -81,6 +83,7 @@ function Start() {
     [db],
   );
   const [selected, setSelected] = useState<string[]>(() => [countries[0]?.code ?? "POR"]);
+  const filteredCountries = useMemo(() => { const q = countrySearch.trim().toLowerCase(); return countries.filter((c) => !q || (COUNTRIES[c.code]?.name ?? c.code).toLowerCase().includes(q) || c.code.toLowerCase().includes(q)); }, [countries, countrySearch]);
   const [division, setDivision] = useState<number>(GAME_CONFIG.numberOfDivisions);
   const seeds = useMemo(() => seedsForCountries(db, selected), [db, selected]);
   const invalidTeams = useMemo(() => seeds.filter((t) => validateSquad(t.players)), [seeds]);
@@ -89,10 +92,10 @@ function Start() {
   const reserve = preview.length - active;
   const toggle = (code: string) =>
     setSelected((cur) => (cur.includes(code) ? cur.filter((c) => c !== code) : [...cur, code]));
-  const list = preview.filter((p) => p.division === division);
+  const list = preview.filter((p) => p.division === division && (!clubSearch.trim() || p.seed.name.toLowerCase().includes(clubSearch.trim().toLowerCase())));
   const enough = active >= GAME_CONFIG.teamsPerDivision * GAME_CONFIG.numberOfDivisions;
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10">
+    <div className="mx-auto max-w-5xl px-4 py-7 sm:py-10">
       <div className="flex items-start justify-between gap-4">
         <h1 className="text-4xl font-bold tracking-tight">
           Mini <span className="text-primary">Elifoot</span>
@@ -100,14 +103,15 @@ function Start() {
         <Link to="/editor" className={btn2}>Editor de clubes</Link>
       </div>
       <p className="mt-2 text-muted-foreground">
-        Escolhe os países: os {activeSlots()} clubes mais fortes formam as divisões, os restantes ficam de fora.
+        Configura a tua carreira numa única página: define a época, escolhe os países, personaliza a imagem e seleciona o clube.
       </p>
       {saveExists && (
         <button className={`${btn} mt-6`} onClick={load}>
           Continuar jogo guardado
         </button>
       )}
-      <h2 className="mt-8 text-sm font-semibold uppercase text-muted-foreground">1. Época inicial</h2>
+      <div className="mt-7 grid grid-cols-2 gap-2 sm:grid-cols-4">{["1 · Época", "2 · Países", "3 · Imagem", "4 · Clube"].map((step) => <div key={step} className="rounded-lg border border-border bg-card px-3 py-2 text-center text-xs font-semibold text-muted-foreground">{step}</div>)}</div>
+      <h2 className="mt-7 flex items-center gap-2 text-sm font-semibold uppercase text-muted-foreground"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs text-primary-foreground">1</span> Época inicial</h2>
       <div className="mt-2 max-w-xs rounded-lg border border-border bg-card p-3">
         <label className="block text-sm font-medium" htmlFor="starting-season">Ano de início</label>
         <input
@@ -127,14 +131,15 @@ function Start() {
         </p>
         {!validSeason && <p className="mt-1 text-xs text-destructive">Introduz um ano entre 1800 e 9998.</p>}
       </div>
-      <div className="mt-8 flex items-center justify-between gap-3">
-        <h2 className="text-sm font-semibold uppercase text-muted-foreground">2. Países</h2>
+      <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="flex items-center gap-2 text-sm font-semibold uppercase text-muted-foreground"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs text-primary-foreground">2</span> Países <span className="font-normal normal-case">· {selected.length} selecionados</span></h2>
         <button type="button" className={btn2} onClick={() => setSelected((current) => current.length === countries.length ? [] : countries.map((c) => c.code))}>
           {selected.length === countries.length ? "Desselecionar todos" : "Selecionar todos"}
         </button>
       </div>
-      <div className="mt-2 grid gap-1.5 sm:grid-cols-2">
-        {countries.map((c) => (
+      <input className="mt-3 w-full rounded-md border border-border bg-background px-3 py-2 text-sm sm:max-w-sm" placeholder="Pesquisar país…" aria-label="Pesquisar país" value={countrySearch} onChange={(e) => setCountrySearch(e.target.value)} />
+      <div className="mt-2 grid max-h-72 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-2">
+        {filteredCountries.map((c) => (
           <button
             key={c.code}
             onClick={() => toggle(c.code)}
@@ -210,15 +215,16 @@ function Start() {
             <p className="mt-2 text-xs text-muted-foreground">A imagem é redimensionada e comprimida para ficar leve no jogo.</p>
           </div>
 
-          <h2 className="mt-8 text-sm font-semibold uppercase text-muted-foreground">4. O teu clube</h2>
-          <div className="mt-2 flex gap-2">
+          <h2 className="mt-7 flex items-center gap-2 text-sm font-semibold uppercase text-muted-foreground"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs text-primary-foreground">4</span> Escolhe o teu clube</h2>
+          <div className="mt-2 flex flex-wrap gap-2">
             {Array.from({ length: GAME_CONFIG.numberOfDivisions }, (_, i) => i + 1).map((d) => (
               <button key={d} className={d === division ? btn : btn2} onClick={() => setDivision(d)}>
                 Divisão {d}
               </button>
             ))}
           </div>
-          <div className="mt-4 grid gap-2 sm:grid-cols-2">
+          <input className="mt-3 w-full rounded-md border border-border bg-background px-3 py-2 text-sm" placeholder="Pesquisar clube…" aria-label="Pesquisar clube" value={clubSearch} onChange={(e) => setClubSearch(e.target.value)} />
+          <div className="mt-3 grid gap-2 sm:grid-cols-2">
             {list.map(({ seed: t }) => (
               <button
                 key={t.id}
