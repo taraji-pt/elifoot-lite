@@ -5671,4 +5671,121 @@ export const TEAMS: TeamSeed[] = [{
     { "name": "Paul Colley", "position": "AV", "nationality": "GAM" }
   ]
 }
+,
+{
+    "id": 396,
+    "name": "Klubi i Futbollit Egnatia Rrogozhinë",
+    "country": "ALB",
+    "stadium": "Arena Egnatia",
+    "city": "Rrogozhinë",
+    "rating": 57,
+    "capacity": 4000,
+    "founded": 1934,
+    "badge": "https://sortitoutsi.b-cdn.net/uploads/team/club_8350953.png",
+    "stadiumImage": "https://sortitoutsidospaces.b-cdn.net/media/84rPQuktaSx7C1pcu4pp05IDcWKtAuBBKMV8IYCP.jpg?width=800&height=600",
+    "primaryColor": "#009494",
+    "secondaryColor": "#080808",
+    "players": [
+      {
+        "name": "Levan Tandilashvili",
+        "position": "GR",
+        "nationality": "GEO"
+      },
+      {
+        "name": "Bruno Puja",
+        "position": "GR",
+        "nationality": "ALB"
+      },
+      {
+        "name": "Fernando Medeiros",
+        "position": "DEF",
+        "nationality": "BRA"
+      },
+      {
+        "name": "Guillem Jaime",
+        "position": "DEF",
+        "nationality": "ESP"
+      },
+      {
+        "name": "Eneo Bitri",
+        "position": "DEF",
+        "nationality": "ALB"
+      },
+      {
+        "name": "Eljon Sota",
+        "position": "DEF",
+        "nationality": "ALB"
+      },
+      {
+        "name": "Edison Ndreca",
+        "position": "DEF",
+        "nationality": "ALB"
+      },
+      {
+        "name": "Numan Ajetovikj",
+        "position": "DEF",
+        "nationality": "MKD"
+      },
+      {
+        "name": "Albano Aleksi",
+        "position": "MED",
+        "nationality": "ALB"
+      },
+      {
+        "name": "Altin Kryeziu",
+        "position": "MED",
+        "nationality": "KOS"
+      },
+      {
+        "name": "Karim Loukili",
+        "position": "MED",
+        "nationality": "MAR"
+      },
+      {
+        "name": "Ledio Beqja",
+        "position": "MED",
+        "nationality": "ALB"
+      },
+      {
+        "name": "Ibrahim Diabaté",
+        "position": "MED",
+        "nationality": "CIV"
+      },
+      {
+        "name": "Reis Bakalli",
+        "position": "MED",
+        "nationality": "ALB"
+      },
+      {
+        "name": "Ildi Gruda",
+        "position": "AV",
+        "nationality": "ALB"
+      },
+      {
+        "name": "Jurguens Montenegro",
+        "position": "AV",
+        "nationality": "CRC"
+      },
+      {
+        "name": "Alessandro Albanese",
+        "position": "AV",
+        "nationality": "BEL"
+      },
+      {
+        "name": "Soumaïla Bakayoko",
+        "position": "AV",
+        "nationality": "CIV"
+      },
+      {
+        "name": "Daniel Adjessa",
+        "position": "AV",
+        "nationality": "CMR"
+      },
+      {
+        "name": "Devid Hoxha",
+        "position": "AV",
+        "nationality": "ALB"
+      }
+    ]
+  }
 ];
