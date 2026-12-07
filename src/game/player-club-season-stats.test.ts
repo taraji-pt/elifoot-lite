@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { recordMatchDiscipline, recordUserResult } from "./engine";
+import { recordMatchDiscipline, recordUserCupResult, recordUserResult } from "./engine";
 import type { GameState, Player, Team } from "./types";
 
 function makeTeam(id: number, playerIds: number[]): Team {
@@ -46,7 +46,7 @@ function makeState(): GameState {
     leagues: {
       1: [[{ homeId: home.id, awayId: away.id, homeGoals: null, awayGoals: null }]],
     },
-    cup: { rounds: [], currentRound: 0, winnerId: null },
+    cup: { rounds: [{ name: "Final", ties: [{ homeId: home.id, awayId: away.id, homeGoals: null, awayGoals: null, winnerId: null }] }], currentRound: 0, winnerId: null },
     match: null,
     scorerStats: {},
     history: [],
@@ -98,6 +98,27 @@ describe("estatísticas por clube após transferência", () => {
     });
     expect(state.appearanceStats?.[playerId]).toBe(1);
     expect(state.scorerStats?.[playerId]?.league).toBe(1);
+  });
+
+  test("a Taça atribui presenças e golos ao clube do snapshot", () => {
+    const state = makeState();
+    const playerId = 7;
+
+    recordUserCupResult(
+      state,
+      0,
+      1,
+      undefined,
+      [playerId],
+      [playerId],
+      { [playerId]: 2 },
+    );
+
+    expect(state.playerClubSeasonStats?.[playerId]?.[1]?.appearances).toBe(4);
+    expect(state.playerClubSeasonStats?.[playerId]?.[2]).toMatchObject({
+      appearances: 1,
+      goalsCup: 1,
+    });
   });
 
   test("um cartão regista disciplina no clube do snapshot, mas nunca cria uma presença", () => {
