@@ -2143,9 +2143,45 @@ function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: 
           </div>
         );
       })}
-      <div className={`${card} mb-4`}>
-        <div className="mb-2 font-semibold">Histórico de transferências</div>
-        {transferRecords.length ? <div className="space-y-2 text-sm">{transferRecords.slice(0, 20).map((record, i) => <div key={`${record.seasonYear}-${record.round}-${record.playerId}-${i}`} className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-2"><span>{record.playerName} · {state.teams[record.fromTeamId]?.name ?? "Clube"} → {state.teams[record.toTeamId]?.name ?? "Clube"}</span><span className="font-mono-num">{formatMoney(record.amount)}{record.counteroffered ? " · contraproposta" : ""}</span></div>)}</div> : <p className="text-xs text-muted-foreground">Ainda não há transferências registadas nesta carreira.</p>}
+      <div className={`${card} mb-4 overflow-hidden`}>
+        <div className="mb-2 flex items-center justify-between gap-3">
+          <div className="font-semibold">Histórico de transferências</div>
+          {transferRecords.length > 1 && <span className="text-[10px] uppercase tracking-wider text-muted-foreground">Mercado em movimento</span>}
+        </div>
+        {transferRecords.length ? (
+          <div className="transfer-ticker relative overflow-hidden" aria-label="Histórico recente de transferências; faixa em movimento contínuo">
+            <style>{`
+              @keyframes transferTicker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+              .transfer-ticker-track { display: flex; width: max-content; animation: transferTicker 48s linear infinite; }
+              .transfer-ticker:hover .transfer-ticker-track, .transfer-ticker:focus-within .transfer-ticker-track { animation-play-state: paused; }
+              @media (prefers-reduced-motion: reduce) { .transfer-ticker-track { animation: none; } }
+            `}</style>
+            <div className="transfer-ticker-track">
+              {[0, 1].map((copy) => (
+                <div key={copy} className="flex shrink-0 items-center">
+                  {transferRecords.slice(0, 20).map((record, i) => {
+                    const from = state.teams[record.fromTeamId];
+                    const to = state.teams[record.toTeamId];
+                    return (
+                      <div key={`${copy}-${record.seasonYear}-${record.round}-${record.playerId}-${i}`} className="mx-2 flex shrink-0 items-center gap-2 rounded-md border border-border/70 bg-background/50 px-3 py-2 text-xs">
+                        <span className="max-w-36 truncate font-semibold" title={record.playerName}>{record.playerName}</span>
+                        <span className="flex items-center gap-1.5 text-muted-foreground">
+                          {from ? <><TeamBadge team={from} size={18} /><span className="max-w-28 truncate">{from.name}</span></> : "Clube"}
+                        </span>
+                        <span className="text-primary">→</span>
+                        <span className="flex items-center gap-1.5 text-muted-foreground">
+                          {to ? <><TeamBadge team={to} size={18} /><span className="max-w-28 truncate">{to.name}</span></> : "Clube"}
+                        </span>
+                        <span className="whitespace-nowrap font-mono-num font-bold">{formatMoney(record.amount)}</span>
+                        {record.counteroffered && <span className="whitespace-nowrap text-[10px] text-muted-foreground">Contraproposta</span>}
+                      </div>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : <p className="text-xs text-muted-foreground">Ainda não há transferências registadas nesta carreira.</p>}
       </div>
       <div className="grid items-stretch gap-4 lg:grid-cols-2">
       <div className={`${card} flex flex-col`}>        <div className="mb-2 flex flex-wrap items-center justify-between gap-2"><span className="font-semibold">Mercado</span><span className={`text-xs ${marketOpen ? "text-green-600" : "text-muted-foreground"}`}>{marketOpen ? "Janela aberta" : "Mercado fechado"}</span></div>
