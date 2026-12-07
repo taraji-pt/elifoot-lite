@@ -6171,5 +6171,41 @@ export const TEAMS: TeamSeed[] = [{
         "nationality": "ANG"
       }
     ]
+  },
+  {
+    "id": 401,
+    "name": "Ararat-Armenia Yerevan",
+    "country": "ARM",
+    "stadium": "Vahagn Tumasyan Stadium",
+    "city": "Yerevan",
+    "rating": 62,
+    "capacity": 3100,
+    "founded": 2017,
+    "badge": "/assets/badges/club_401.png",
+    "stadiumImage": "/assets/stadiums/ararat-armenia-yerevan.jpg",
+    "primaryColor": "#080808",
+    "secondaryColor": "#FFFFFF",
+    "players": [
+      { "name": "João Bravim", "position": "GR", "nationality": "BRA" },
+      { "name": "Arman Nersesyan", "position": "GR", "nationality": "ARM" },
+      { "name": "Bruno Wilson", "position": "DEF", "nationality": "POR" },
+      { "name": "Hugo Oliveira", "position": "DEF", "nationality": "POR" },
+      { "name": "Julio Bueno", "position": "DEF", "nationality": "ARM" },
+      { "name": "Edgar Grigoryan", "position": "DEF", "nationality": "ARM" },
+      { "name": "Maxence Carlier", "position": "DEF", "nationality": "FRA" },
+      { "name": "Kamo Hovhannisyan", "position": "DEF", "nationality": "ARM" },
+      { "name": "Juan Balanta", "position": "MED", "nationality": "COL" },
+      { "name": "Karen Muradyan", "position": "MED", "nationality": "ARM" },
+      { "name": "Benny", "position": "MED", "nationality": "POR" },
+      { "name": "Zidane Banjaqui", "position": "MED", "nationality": "GNB" },
+      { "name": "Armen Ambartsumyan", "position": "MED", "nationality": "ARM" },
+      { "name": "Alwyn Luheni Tera", "position": "MED", "nationality": "KEN" },
+      { "name": "Artur Serobyan", "position": "AV", "nationality": "ARM" },
+      { "name": "França", "position": "AV", "nationality": "BRA" },
+      { "name": "Zhirayr Shaghoyan", "position": "AV", "nationality": "ARM" },
+      { "name": "Alioune Ndour", "position": "AV", "nationality": "SEN" },
+      { "name": "Sandro Lima", "position": "AV", "nationality": "BRA" },
+      { "name": "Arayik Eloyan", "position": "AV", "nationality": "ARM" }
+    ]
   }
 ];
