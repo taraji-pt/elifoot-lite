@@ -45,9 +45,9 @@ function editorAssetPath(value: string | undefined, folder: "badges" | "stadiums
   const path = value?.trim();
   if (!path) return "";
   if (/^(https?:|data:|blob:)/i.test(path)) return path;
-  if (path.startsWith("/")) return `${import.meta.env.BASE_URL}${path.replace(/^\\/+/, "")}`;
+  if (path.startsWith("/")) return `${import.meta.env.BASE_URL}${path.slice(1)}`;
   if (path.startsWith("assets/")) return `${import.meta.env.BASE_URL}${path}`;
-  return `${import.meta.env.BASE_URL}assets/${folder}/${path.replace(/^\\/+/, "")}`;
+  return `${import.meta.env.BASE_URL}assets/${folder}/${path}`;
 }
 
 function Editor() {
