@@ -25,6 +25,28 @@ export function userTeam(state: GameState): Team {
   return state.teams[state.userTeamId] as Team;
 }
 
+/** Ordena os clubes de um jogador pela sequência real de transferências numa época. */
+export function orderPlayerClubIdsByTransferHistory(
+  state: GameState,
+  playerId: number,
+  seasonYear: number,
+  clubIds: number[],
+): number[] {
+  const available = new Set(clubIds);
+  const ordered: number[] = [];
+  const transfers = (state.transferHistory ?? [])
+    .map((transfer, index) => ({ transfer, index }))
+    .filter(({ transfer }) => transfer.playerId === playerId && transfer.seasonYear === seasonYear)
+    .sort((a, b) => a.transfer.round - b.transfer.round || a.index - b.index);
+
+  for (const { transfer } of transfers) {
+    if (available.has(transfer.fromTeamId) && !ordered.includes(transfer.fromTeamId)) ordered.push(transfer.fromTeamId);
+    if (available.has(transfer.toTeamId) && !ordered.includes(transfer.toTeamId)) ordered.push(transfer.toTeamId);
+  }
+
+  return [...ordered, ...clubIds.filter((clubId) => !ordered.includes(clubId))];
+}
+
 function addAppearances(state: GameState, playerIds: number[], playerTeamIds?: Record<number, number>) {
   if (!state.appearanceStats) state.appearanceStats = {};
   state.playerClubSeasonStats ??= {};
@@ -652,7 +674,9 @@ export function continueAfterSeasonReview(state: GameState) {
             redCards: 0,
           }]]
         : [];
-    for (const [teamId, stats] of entries) {
+    const orderedClubIds = orderPlayerClubIdsByTransferHistory(state, player.id, state.seasonYear, entries.map(([teamId]) => Number(teamId)));
+    const orderedEntries = [...entries].sort((a, b) => orderedClubIds.indexOf(Number(a[0])) - orderedClubIds.indexOf(Number(b[0])));
+    for (const [teamId, stats] of orderedEntries) {
       const club = state.teams[Number(teamId)];
       const records = state.playerSeasonHistory[player.id] ?? [];
       records.push({
