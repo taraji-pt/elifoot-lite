@@ -7,6 +7,7 @@ import { penaltyShootout, simulateMatch } from "./simulation";
 import { transferValueFor } from "./players";
 import { computeStandings } from "./standings";
 import { calculateSeasonPrizes } from "./prizes";
+import { processAiTransfers } from "./transfers";
 import type { Fixture, GameState, GoalStats, Player, Team } from "./types";
 
 export function divisionTeamIds(state: GameState, division: number): number[] {
@@ -266,6 +267,8 @@ export function advanceRound(state: GameState) {
       };
     }
   }
+
+  processAiTransfers(state, state.round);
 
   if (state.round >= totalRounds(state)) {
     endSeason(state);
