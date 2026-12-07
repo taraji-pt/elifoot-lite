@@ -3452,6 +3452,7 @@ export const TEAMS: TeamSeed[] = [{
   "capacity": 3000,
   "founded": 2017,
   "badge": "/assets/badges/club_376.png",
+  "stadiumImage": "/assets/stadiums/lalgy-arena.jpg",
   "primaryColor": "#0839C5",
   "secondaryColor": "#FFFFFF",
   "players": [
