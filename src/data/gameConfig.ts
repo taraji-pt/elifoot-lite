@@ -29,6 +29,16 @@ export const GAME_CONFIG = {
 
   points: { win: 3, draw: 1, loss: 0 },
 
+  /** Prémios financeiros atribuídos no final de cada época. */
+  seasonPrizes: {
+    firstDivisionChampion: 5_000_000,
+    firstDivisionRunnerUp: 2_500_000,
+    firstDivisionThird: 1_500_000,
+    cupWinner: 2_000_000,
+    promotion: 1_000_000,
+    topScorer: 500_000,
+  },
+
   /** Substituições permitidas ao intervalo. */
   maxSubstitutions: 3,
 
