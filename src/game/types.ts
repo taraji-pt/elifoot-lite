@@ -93,6 +93,8 @@ export interface MatchState {
   events: string[];
   scorerIds: number[];
   appearedPlayerIds?: number[];
+  /** clube de cada jogador no momento em que o jogo começou; preserva a atribuição após transferências */
+  playerTeamIds?: Record<number, number>;
   /** onze inicial do utilizador, para comparar a alteração táctica */
   startingUserLineup?: number[];
   /** jogadores suspensos antes do apito inicial, indisponíveis também no banco */
