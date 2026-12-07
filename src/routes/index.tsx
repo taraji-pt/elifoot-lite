@@ -170,9 +170,7 @@ function Start() {
           </div>
         </div>
       )}
-      {enough && (
-        <>
-          <h2 className="mt-8 text-sm font-semibold uppercase text-muted-foreground">2. Imagem da carreira <span className="font-normal normal-case">· opcional</span></h2>
+      <h2 className="mt-7 flex items-center gap-2 text-sm font-semibold uppercase text-muted-foreground"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs text-primary-foreground">3</span> Imagem da carreira <span className="font-normal normal-case">· opcional</span></h2>
           <div className="mt-2 rounded-lg border border-border bg-card p-3">
             <div className="flex flex-wrap items-center gap-3">
               <label className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-border bg-secondary px-3 py-2 text-sm hover:bg-accent">
@@ -238,9 +236,8 @@ function Start() {
                 </span>
               </button>
             ))}
+            {!list.length && <p className="col-span-full rounded-lg border border-dashed border-border px-4 py-8 text-center text-sm text-muted-foreground">Não há clubes nesta divisão com esse nome.</p>}
           </div>
-        </>
-      )}
     </div>
   );
 }
