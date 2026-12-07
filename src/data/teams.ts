@@ -5823,5 +5823,355 @@ export const TEAMS: TeamSeed[] = [{
       { "name": "Borja Arellano", "position": "AV", "nationality": "ESP" },
       { "name": "Faysal Chouaib", "position": "AV", "nationality": "MAR" }
     ]
+  },
+[
+  {
+    "id": 398,
+    "name": "Atlético Petróleos de Luanda",
+    "country": "ANG",
+    "stadium": "Estádio 11 de Novembro",
+    "city": "Luanda",
+    "rating": 60,
+    "capacity": 48000,
+    "founded": 1980,
+    "badge": "/assets/badges/club_398.png",
+    "stadiumImage": "/assets/stadiums/petro-atletico.jpg",
+    "primaryColor": "#FFF600",
+    "secondaryColor": "#002083",
+    "players": [
+      {
+        "name": "Neblú",
+        "position": "GR",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Hugo Marques",
+        "position": "GR",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Léo Bolgado",
+        "position": "DEF",
+        "nationality": "BRA"
+      },
+      {
+        "name": "Núrio",
+        "position": "DEF",
+        "nationality": "ANG"
+      },
+      {
+        "name": "António Hossi",
+        "position": "DEF",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Eddie Afonso",
+        "position": "DEF",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Kinito",
+        "position": "DEF",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Rúben Adérito",
+        "position": "DEF",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Pedro Aparício",
+        "position": "MED",
+        "nationality": "POR"
+      },
+      {
+        "name": "Deybi Flores",
+        "position": "MED",
+        "nationality": "HON"
+      },
+      {
+        "name": "Jonathan Toro",
+        "position": "MED",
+        "nationality": "HON"
+      },
+      {
+        "name": "Mário Balbúrdia",
+        "position": "MED",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Jorge Pereira",
+        "position": "MED",
+        "nationality": "POR"
+      },
+      {
+        "name": "Hélder Costa",
+        "position": "MED",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Ivan Cavaleiro",
+        "position": "AV",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Depú",
+        "position": "AV",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Tiago Reis",
+        "position": "AV",
+        "nationality": "BRA"
+      },
+      {
+        "name": "Tiago Azulão",
+        "position": "AV",
+        "nationality": "BRA"
+      },
+      {
+        "name": "Lucas João",
+        "position": "AV",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Vanilson",
+        "position": "AV",
+        "nationality": "ANG"
+      }
+    ]
+  },
+  {
+    "id": 399,
+    "name": "Wiliete Sport Clube de Benguela",
+    "country": "ANG",
+    "stadium": "Estádio Nacional de Ombaka",
+    "city": "Benguela",
+    "rating": 52,
+    "capacity": 35000,
+    "founded": 2018,
+    "badge": "/assets/badges/club_399.png",
+    "stadiumImage": "/assets/stadiums/wiliete-benguela.jpg",
+    "primaryColor": "#39A46A",
+    "secondaryColor": "#FFF600",
+    "players": [
+      {
+        "name": "Beny",
+        "position": "GR",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Nayan Sena",
+        "position": "GR",
+        "nationality": "BRA"
+      },
+      {
+        "name": "Karanga",
+        "position": "DEF",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Júnior Goiano",
+        "position": "DEF",
+        "nationality": "BRA"
+      },
+      {
+        "name": "Wiwi",
+        "position": "DEF",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Carlos Balsa",
+        "position": "DEF",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Mindinho",
+        "position": "DEF",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Giovani Chipopolo",
+        "position": "DEF",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Gilberto",
+        "position": "MED",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Buba Jammeh",
+        "position": "MED",
+        "nationality": "GAM"
+      },
+      {
+        "name": "Valter Monteiro",
+        "position": "MED",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Quaré",
+        "position": "MED",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Boucar Sidibé",
+        "position": "MED",
+        "nationality": "MLI"
+      },
+      {
+        "name": "Mulé",
+        "position": "MED",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Mabululu",
+        "position": "AV",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Julinho",
+        "position": "AV",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Merdi Kafuti",
+        "position": "AV",
+        "nationality": "COD"
+      },
+      {
+        "name": "Bello Lukman",
+        "position": "AV",
+        "nationality": "NGA"
+      },
+      {
+        "name": "Filó",
+        "position": "AV",
+        "nationality": "ANG"
+      },
+      {
+        "name": "César Cangué",
+        "position": "AV",
+        "nationality": "ANG"
+      }
+    ]
+  },
+  {
+    "id": 400,
+    "name": "Clube Desportivo Primeiro de Agosto",
+    "country": "ANG",
+    "stadium": "Estádio França Ndalu",
+    "city": "Luanda",
+    "rating": 50,
+    "capacity": 20000,
+    "founded": 1977,
+    "badge": "/assets/badges/club_400.png",
+    "stadiumImage": "/assets/stadiums/primeiro-de-agosto.jpg",
+    "primaryColor": "#080808",
+    "secondaryColor": "#CD0020",
+    "players": [
+      {
+        "name": "Sebastião Coio",
+        "position": "GR",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Diego Washington",
+        "position": "GR",
+        "nationality": "BRA"
+      },
+      {
+        "name": "Bonifácio Caetano",
+        "position": "DEF",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Venâncio Kukula",
+        "position": "DEF",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Mabelé",
+        "position": "DEF",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Josué Mungwengi",
+        "position": "DEF",
+        "nationality": "COD"
+      },
+      {
+        "name": "Paulo Costa",
+        "position": "DEF",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Chicote",
+        "position": "DEF",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Macaia",
+        "position": "MED",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Calebi Yanda",
+        "position": "MED",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Bruno Manuel",
+        "position": "MED",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Fernandinho",
+        "position": "MED",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Felix Bulaya",
+        "position": "MED",
+        "nationality": "ZAM"
+      },
+      {
+        "name": "Aguinaldo Matias",
+        "position": "MED",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Dago Tshibamba",
+        "position": "AV",
+        "nationality": "COD"
+      },
+      {
+        "name": "Castro",
+        "position": "AV",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Obed Mayamba",
+        "position": "AV",
+        "nationality": "COD"
+      },
+      {
+        "name": "Wilfred Nkaya",
+        "position": "AV",
+        "nationality": "CGO"
+      },
+      {
+        "name": "Mabilson",
+        "position": "AV",
+        "nationality": "ANG"
+      },
+      {
+        "name": "Rupson",
+        "position": "AV",
+        "nationality": "ANG"
+      }
+    ]
   }
+]
 ];
