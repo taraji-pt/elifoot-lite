@@ -9,7 +9,7 @@ import type { PlayerSeed, TeamSeed } from "./schema";
 import { TEAMS } from "./teams";
 
 const KEY = "elifoot-db-v1";
-type RawRec = { [K in "id" | "name" | "country" | "stadium" | "city" | "stadiumImage" | "rating" | "badge" | "primaryColor" | "secondaryColor" | "players" | "position" | "nationality"]?: unknown };
+type RawRec = { [K in "id" | "name" | "country" | "stadium" | "city" | "stadiumImage" | "rating" | "badge" | "primaryColor" | "secondaryColor" | "players" | "position" | "nationality" | "capacity" | "founded"]?: unknown };
 
 const deepClone = <T,>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
 
@@ -148,6 +148,7 @@ export function parseDatabase(json: string): TeamSeed[] {
               name: pname,
               position: toPosition(ps.position),
               nationality: String(ps.nationality ?? "POR").toUpperCase(),
+              ...(Number.isFinite(Number(ps.rating)) && Number(ps.rating) > 0 ? { rating: clampRating(ps.rating) } : {}),
             } satisfies PlayerSeed;
           })
           .filter((p): p is PlayerSeed => p !== null)
@@ -159,6 +160,8 @@ export function parseDatabase(json: string): TeamSeed[] {
       country: String(t.country ?? "POR").toUpperCase().slice(0, 3),
       ...(String(t.stadium ?? "").trim() ? { stadium: String(t.stadium).trim() } : {}),
       ...(String(t.city ?? "").trim() ? { city: String(t.city).trim() } : {}),
+      ...(Number.isFinite(Number(t.capacity)) && Number(t.capacity) > 0 ? { capacity: Math.floor(Number(t.capacity)) } : {}),
+      ...(Number.isFinite(Number(t.founded)) && Number(t.founded) >= 1800 ? { founded: Math.floor(Number(t.founded)) } : {}),
       ...(String(t.stadiumImage ?? "").trim() ? { stadiumImage: String(t.stadiumImage).trim() } : {}),
       rating: clampRating(t.rating),
       badge: String(t.badge ?? ""),

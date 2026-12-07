@@ -41,22 +41,34 @@ const input =
 
 const COUNTRY_CODES = Object.keys(COUNTRIES);
 
+function editorAssetPath(value: string | undefined, folder: "badges" | "stadiums") {
+  const path = value?.trim();
+  if (!path) return "";
+  if (/^(https?:|data:|blob:)/i.test(path)) return path;
+  if (path.startsWith("/")) return `${import.meta.env.BASE_URL}${path.slice(1)}`;
+  if (path.startsWith("assets/")) return `${import.meta.env.BASE_URL}${path}`;
+  return `${import.meta.env.BASE_URL}assets/${folder}/${path}`;
+}
+
 function Editor() {
   const [teams, setTeams] = useState<TeamSeed[]>([]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [search, setSearch] = useState("");
   const [info, setInfo] = useState<string | null>(null);
+  const [savedAt, setSavedAt] = useState<Date | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const db = loadDatabase();
     setTeams(db);
     setSelectedId(db[0]?.id ?? null);
+    setSavedAt(new Date());
   }, []);
 
   const commit = (next: TeamSeed[], message?: string) => {
     setTeams(next);
     saveDatabase(next);
+    setSavedAt(new Date());
     if (message) setInfo(message);
   };
 
@@ -116,10 +128,14 @@ function Editor() {
     const db = defaultDatabase();
     setTeams(db);
     setSelectedId(db[0]?.id ?? null);
+    setSavedAt(new Date());
     setInfo("Base de dados original restaurada.");
   };
 
   const countries = countryList(teams);
+  const stadiumPreview = editorAssetPath(selected?.stadiumImage, "stadiums");
+  const badgePreview = editorAssetPath(selected?.badge, "badges");
+  const positionCounts = POSITIONS.map((position) => ({ position, count: selected?.players?.filter((p) => p.position === position).length ?? 0 }));
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -130,6 +146,7 @@ function Editor() {
             <p className="text-sm text-muted-foreground">
               {teams.length} clubes · {countries.length} países{isCustomDatabase() ? " · base de dados personalizada" : ""}
             </p>
+            <p className="mt-1 text-xs text-muted-foreground">{savedAt ? "Alterações guardadas automaticamente neste navegador · " + savedAt.toLocaleTimeString("pt-PT") : "A carregar base de dados…"}</p>
           </div>
           <div className="flex flex-wrap gap-2">
             <Link to="/" className={btn2}>Voltar ao jogo</Link>
@@ -188,9 +205,11 @@ function Editor() {
           {selected ? (
             <div className="space-y-4">
               <div className={card}>
+                <div className="mb-3"><h2 className="text-base font-bold">Identidade e estádio</h2><p className="text-xs text-muted-foreground">Dados gerais, cores, badge e fotografia do recinto</p></div>
                 <div className="mb-4 flex items-center gap-3">
                   <TeamBadge team={{ ...selected, division: 0, budget: 0, playerIds: [], lineup: [] }} size={48} />
-                  <div className="text-lg font-bold">{selected.name}</div>
+                  <div className="min-w-0 flex-1 text-lg font-bold">{selected.name}<div className="text-xs font-normal text-muted-foreground">ID {selected.id} · {selected.players?.length ?? 0} jogadores</div></div>
+                <button className={btn2} onClick={() => update({ badge: "" })}>Badge automático</button>
                 </div>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <label className="text-sm">
@@ -206,6 +225,11 @@ function Editor() {
                         </option>
                       ))}
                     </select>
+                  </label>
+                  <label className="text-sm">
+                    Caminho do badge
+                    <input className={input} value={selected.badge} placeholder="Ex.: assets/badges/club_343.png" onChange={(e) => update({ badge: e.target.value })} />
+                    <span className="mt-1 block text-xs text-muted-foreground">Vazio = badge gerado automaticamente.</span>
                   </label>
                   <label className="text-sm">
                     Estádio
@@ -245,10 +269,14 @@ function Editor() {
                   <label className="text-sm">
                     Foto do estádio
                     <input className={input} value={selected.stadiumImage ?? ""} placeholder="Ex.: san-siro.jpg" onChange={(e) => update({ stadiumImage: e.target.value })} />
-                    <span className="mt-1 block text-xs text-muted-foreground">
-                      Ficheiro em <code>public/assets/stadiums/</code>.
-                    </span>
+                    <span className="mt-1 block text-xs text-muted-foreground">Ficheiro em <code>public/assets/stadiums/</code>. A pré-visualização atualiza imediatamente.</span>
                   </label>
+                  <div className="overflow-hidden rounded-lg border-2 border-primary/50 bg-background sm:col-span-2">
+                    <div className="border-b border-border px-3 py-2 text-sm font-semibold">Pré-visualização do estádio</div>
+                    {stadiumPreview ? <img key={stadiumPreview} src={stadiumPreview} alt={selected.stadium || ("Estádio de " + selected.name)} className="h-56 w-full object-cover" onError={(e) => { e.currentTarget.style.display = "none"; }} /> : <div className="flex h-56 flex-col items-center justify-center gap-2 bg-secondary/40 px-4 text-center"><span className="text-4xl">🏟️</span><span className="text-sm font-semibold">Sem fotografia definida</span><span className="text-xs text-muted-foreground">Indica um ficheiro existente em public/assets/stadiums/.</span></div>}
+                    <div className="px-3 py-2 text-xs text-muted-foreground">{selected.stadium || "Estádio por definir"}{selected.city ? " · " + selected.city : ""}</div>
+                  </div>
+                  <div className="rounded-lg border border-border bg-background/40 p-3 sm:col-span-2"><div className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Pré-visualização do badge</div><div className="flex items-center gap-3 rounded-md p-3" style={{ background: "linear-gradient(110deg, " + selected.primaryColor + ", " + selected.secondaryColor + ")" }}>{badgePreview ? <img key={badgePreview} src={badgePreview} alt={"Badge de " + selected.name} className="h-16 w-16 object-contain" onError={(e) => { e.currentTarget.style.display = "none"; }} /> : <TeamBadge team={{ ...selected, division: 0, budget: 0, playerIds: [], lineup: [] }} size={64} />}<span className="font-bold text-white">{selected.name}</span></div></div>
                   <label className="text-sm">
                     Força do clube: <b className="font-mono-num">{selected.rating}</b>
                     <input
@@ -304,6 +332,9 @@ function Editor() {
                     Adicionar jogador
                   </button>
                 </div>
+                <div className="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  {positionCounts.map(({ position, count }) => <div key={position} className="rounded-md border border-border bg-background/40 px-3 py-2"><div className="text-xs text-muted-foreground">{position}</div><div className="font-mono-num text-lg font-bold">{count}</div></div>)}
+                </div>
                 <div className="space-y-2">
                   {(selected.players ?? []).map((p, i) => (
                     <div key={i} className="flex flex-wrap items-center gap-2">
@@ -347,6 +378,14 @@ function Editor() {
                         ))}
                       </select>
                       <Flag code={p.nationality} />
+                      <label className="flex items-center gap-1 text-xs text-muted-foreground">Rating
+                        <input className={input + " w-20"} type="number" min={1} max={100} placeholder="Auto" value={p.rating ?? ""} onChange={(e) => {
+                          const next = [...(selected.players ?? [])];
+                          const value = e.target.value === "" ? undefined : Math.max(1, Math.min(100, Math.round(Number(e.target.value))));
+                          next[i] = { ...p, rating: value };
+                          updatePlayers(next);
+                        }} />
+                      </label>
                       <button
                         className={btn2}
                         onClick={() => updatePlayers((selected.players ?? []).filter((_, j) => j !== i))}

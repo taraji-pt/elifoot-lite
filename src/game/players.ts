@@ -21,7 +21,7 @@ function clampRating(r: number) {
 }
 
 function makePlayer(id: number, seed: PlayerSeed, rating: number): Player {
-  const r = clampRating(rating);
+  const r = clampRating(seed.rating ?? rating);
   return { id, name: seed.name, position: seed.position, nationality: seed.nationality, rating: r, transferValue: transferValueFor(r) };
 }
 

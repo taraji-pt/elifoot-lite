@@ -5,13 +5,12 @@ export interface PlayerSeed {
   name: string;
   position: Position;
   nationality: string;
+  /** Rating individual opcional (1-100); vazio = calculado automaticamente. */
+  rating?: number;
 }
 
-/**
- * Clube na base de dados. O rating dos jogadores, o orçamento e a DIVISÃO
- * são calculados automaticamente (a divisão sai do ranking de força dos
- * clubes dos países escolhidos no início do jogo).
- */
+/** Clube na base de dados. O rating individual é opcional; quando não é definido, é calculado a partir da força do clube. A divisão é atribuída pelo ranking de força dos clubes dos países escolhidos no início do jogo. */
+
 export interface TeamSeed {
   id: number;
   name: string;
