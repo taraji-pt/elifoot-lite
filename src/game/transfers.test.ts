@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { processAiTransfers } from "./transfers";
+import { expireTransferNegotiations, processAiTransfers, validateTransfer } from "./transfers";
 import type { GameState, Player, Team } from "./types";
 
 function makeTeam(id: number, playerIds: number[], budget = 20_000_000): Team {
@@ -98,5 +98,39 @@ describe("mercado de transferências da IA", () => {
       expect(counts.MED).toBeGreaterThanOrEqual(5);
       expect(counts.AV).toBeGreaterThanOrEqual(5);
     }
+  });
+});
+
+
+describe("validação central e validade das negociações", () => {
+  test("aplica orçamento, limite de plantel e mínimos posicionais", () => {
+    const state = makeState(2);
+    const seller = state.teams[1];
+    const buyer = state.teams[2];
+    const playerId = seller.playerIds.find((id) => state.players[id].position === "DEF")!;
+    expect(validateTransfer(state, playerId, buyer.id, seller.id, 1_000_000)).toBeNull();
+
+    buyer.budget = 0;
+    expect(validateTransfer(state, playerId, buyer.id, seller.id, 1_000_000)).toContain("orçamento");
+    buyer.budget = 20_000_000;
+    buyer.playerIds = Array.from({ length: 25 }, (_, index) => 10000 + index);
+    expect(validateTransfer(state, playerId, buyer.id, seller.id, 1_000_000)).toContain("25");
+
+    buyer.playerIds = [];
+    const defenders = seller.playerIds.filter((id) => state.players[id].position === "DEF");
+    seller.playerIds = seller.playerIds.filter((id) => id !== defenders[0]);
+    expect(validateTransfer(state, playerId, buyer.id, seller.id, 1_000_000)).toContain("posição");
+  });
+
+  test("expira propostas e ofertas no fim de cada janela, mas não antes", () => {
+    const state = makeState(4);
+    state.transferProposals = [{ playerId: 1, sellerTeamId: 1, amount: 10, counterAmount: 20, createdRound: 4, seasonYear: 2026 }];
+    state.bids = [{ playerId: 1, teamId: 2, amount: 20 }];
+    expireTransferNegotiations(state, 3);
+    expect(state.transferProposals).toHaveLength(1);
+    expect(state.bids).toHaveLength(1);
+    expireTransferNegotiations(state, 4);
+    expect(state.transferProposals).toEqual([]);
+    expect(state.bids).toEqual([]);
   });
 });
