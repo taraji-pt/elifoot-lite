@@ -29,6 +29,15 @@ function positionCounts(team: Team, players: Record<number, Player>): Record<Pos
 }
 
 
+
+/** Remove negociações pendentes quando termina uma janela de transferências. */
+export function expireTransferNegotiations(state: GameState, completedRound: number): void {
+  if (completedRound === 4 || completedRound === 11) {
+    state.transferProposals = [];
+    state.bids = [];
+  }
+}
+
 /** Validação única das regras estruturais e financeiras de qualquer transferência. */
 export function validateTransfer(
   state: GameState,
@@ -100,7 +109,8 @@ function chooseCandidate(state: GameState, buyer: Team, sellers: Team[], usedTea
   return top[Math.floor(random() * top.length)] ?? top[0];
 }
 
-function transferPlayer(state: GameState, seller: Team, buyer: Team, player: Player, amount: number, round: number, counteroffered: boolean) {
+function transferPlayer(state: GameState, seller: Team, buyer: Team, player: Player, amount: number, round: number, counteroffered: boolean): boolean {
+  if (validateTransfer(state, player.id, buyer.id, seller.id, amount)) return false;
   seller.playerIds = seller.playerIds.filter((id) => id !== player.id);
   buyer.playerIds = [...buyer.playerIds, player.id];
   seller.lineup = bestLineup(seller.playerIds, state.players);
@@ -118,6 +128,7 @@ function transferPlayer(state: GameState, seller: Team, buyer: Team, player: Pla
     amount,
     counteroffered,
   });
+  return true;
 }
 
 /** Executa um ciclo de mercado entre clubes controlados pela IA numa jornada de janela. */
@@ -155,7 +166,7 @@ export function processAiTransfers(state: GameState, round = state.round, random
     }
     if (!agreedAmount || validateTransfer(state, player.id, buyer.id, seller.id, agreedAmount)) continue;
 
-    transferPlayer(state, seller, buyer, player, agreedAmount, round, counteroffered);
+    if (!transferPlayer(state, seller, buyer, player, agreedAmount, round, counteroffered)) continue;
     completed.push({
       round,
       seasonYear: state.seasonYear,
