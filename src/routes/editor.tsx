@@ -129,7 +129,6 @@ function Editor() {
   };
 
   const countries = countryList(teams);
-  const positionCounts = POSITIONS.map((position) => ({ position, count: selected?.players?.filter((p) => p.position === position).length ?? 0 }));
   const stadiumPreview = editorAssetPath(selected?.stadiumImage, "stadiums");
   const badgePreview = editorAssetPath(selected?.badge, "badges");
   const positionCounts = POSITIONS.map((position) => ({ position, count: selected?.players?.filter((p) => p.position === position).length ?? 0 }));
