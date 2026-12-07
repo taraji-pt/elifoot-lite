@@ -5681,8 +5681,8 @@ export const TEAMS: TeamSeed[] = [{
     "rating": 57,
     "capacity": 4000,
     "founded": 1934,
-    "badge": "https://sortitoutsi.b-cdn.net/uploads/team/club_8350953.png",
-    "stadiumImage": "https://sortitoutsidospaces.b-cdn.net/media/84rPQuktaSx7C1pcu4pp05IDcWKtAuBBKMV8IYCP.jpg?width=800&height=600",
+    "badge": "/assets/badges/club_396.png",
+    "stadiumImage": "/assets/stadiums/kf-egnatia.jpg",
     "primaryColor": "#009494",
     "secondaryColor": "#080808",
     "players": [
