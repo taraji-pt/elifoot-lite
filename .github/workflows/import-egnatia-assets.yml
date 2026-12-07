@@ -63,3 +63,5 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Store KF Egnatia images in local assets"
           git push
+
+# Triggered automatically by this commit to import the original KF Egnatia images.
