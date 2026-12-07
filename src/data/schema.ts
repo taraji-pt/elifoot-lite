@@ -5,6 +5,8 @@ export interface PlayerSeed {
   name: string;
   position: Position;
   nationality: string;
+  /** Rating individual opcional (1-100); vazio = calculado automaticamente. */
+  rating?: number;
 }
 
 /**
