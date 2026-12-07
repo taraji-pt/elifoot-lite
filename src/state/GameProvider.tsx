@@ -279,7 +279,9 @@ export function GameProvider({ children }: { children: ReactNode }) {
           draft.match = {
             competition: playCup ? "cup" : "league", homeId: home.id, awayId: away.id,
             homeGoals, awayGoals, half: 2, userLineup: [...(draft.userTeamId === home.id ? homeChanges.lineup : awayChanges.lineup)], startingUserLineup: [...userLineup],
-            unavailablePlayerIds, tacticalIntent: 0, appearedPlayerIds: [...new Set([...homeChanges.lineup, ...awayChanges.lineup])],
+            unavailablePlayerIds, tacticalIntent: 0,
+            appearedPlayerIds: [...new Set([...homeLineup, ...awayLineup, ...homeChanges.incomingIds, ...awayChanges.incomingIds])],
+            playerTeamIds: Object.fromEntries([...home.playerIds.map((id) => [id, home.id] as const), ...away.playerIds.map((id) => [id, away.id] as const)]),
             subsUsed: 0, events, scorerIds: [...first.scorers, ...second.scorers].map((s) => s.playerId),
             redCardIds: allCards.filter((c) => c.type === "red" || c.type === "second-yellow").map((c) => c.playerId),
             yellowCardIds: allCards.filter((c) => c.type === "yellow").map((c) => c.playerId),
@@ -458,8 +460,12 @@ export function GameProvider({ children }: { children: ReactNode }) {
             .filter((message): message is string => Boolean(message));
 
           recordMatchDiscipline(draft, disciplineCards, match.playerTeamIds);
-          // Um jogador que recebeu cartão esteve necessariamente em campo; protege o registo de presenças mesmo em saves/jogos com listas incompletas.
-          const matchAppearanceIds = [...new Set([...(match.appearedPlayerIds ?? match.userLineup), ...disciplineCards.map((card) => card.playerId)])];
+          // A presença resulta exclusivamente dos jogadores que participaram: onze inicial,
+          // substituições e alterações ao intervalo. Cartões não determinam presenças.
+          const matchAppearanceIds = [...new Set(match.appearedPlayerIds ?? [
+            ...(match.startingUserLineup ?? match.userLineup),
+            ...match.userLineup,
+          ])];
 
           if (suspensionMessages.length > 0) {
             setMessage(`Suspensões: ${suspensionMessages.join(" ")}`);
@@ -468,7 +474,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
           if (match.competition === "cup") {
             recordUserCupResult(draft, match.homeGoals, match.awayGoals, match.cupPenaltyWinnerId, match.scorerIds, matchAppearanceIds, match.playerTeamIds);
           } else {
-            recordUserResult(draft, match.homeGoals, match.awayGoals, match.scorerIds, match.appearedPlayerIds ?? match.userLineup);
+            recordUserResult(draft, match.homeGoals, match.awayGoals, match.scorerIds, matchAppearanceIds, match.playerTeamIds);
           }
           advanceRound(draft);
         }),
