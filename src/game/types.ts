@@ -195,9 +195,22 @@ export interface Bid {
   amount: number;
 }
 
+export interface AiTransferRecord {
+  round: number;
+  seasonYear: number;
+  playerId: number;
+  playerName: string;
+  fromTeamId: number;
+  toTeamId: number;
+  amount: number;
+  counteroffered: boolean;
+}
+
 export interface GameState {
   /** propostas de outros clubes pelos jogadores do utilizador */
   bids?: Bid[];
+  /** histórico de transferências entre clubes controlados pela IA */
+  transferHistory?: AiTransferRecord[];
   seasonYear: number;
   round: number;
   userTeamId: number;
