@@ -5787,5 +5787,41 @@ export const TEAMS: TeamSeed[] = [{
         "nationality": "ALB"
       }
     ]
+  },
+  {
+    "id": 397,
+    "name": "Inter Club d'Escaldes",
+    "country": "AND",
+    "stadium": "Estadi de la FAF",
+    "city": "Les Escaldes-Engordany",
+    "rating": 57,
+    "capacity": 5108,
+    "founded": 1991,
+    "badge": "https://sortitoutsi.b-cdn.net/uploads/team/club_107681.png",
+    "stadiumImage": "https://sortitoutsi.b-cdn.net/uploads/media_2026/h4XMpUKAuj4nTqfCM4uJH9hkeX5yusA8UkVpqM4i.jpg?width=800&height=600",
+    "primaryColor": "#0031A4",
+    "secondaryColor": "#080808",
+    "players": [
+      { "name": "Pol Freixanet", "position": "GR", "nationality": "ESP" },
+      { "name": "Javi Díaz", "position": "GR", "nationality": "ESP" },
+      { "name": "Jilmar", "position": "DEF", "nationality": "COL" },
+      { "name": "Álex Sánchez", "position": "DEF", "nationality": "ESP" },
+      { "name": "Robin Lafarge", "position": "DEF", "nationality": "FRA" },
+      { "name": "Anwar Hernández", "position": "DEF", "nationality": "MEX" },
+      { "name": "Marc Vargas", "position": "DEF", "nationality": "ESP" },
+      { "name": "Jaouad Erraji", "position": "DEF", "nationality": "MAR" },
+      { "name": "Antonio Otegui", "position": "MED", "nationality": "ESP" },
+      { "name": "Rafinha", "position": "MED", "nationality": "ESP" },
+      { "name": "Modric", "position": "MED", "nationality": "ESP" },
+      { "name": "Víctor Alonso", "position": "MED", "nationality": "ESP" },
+      { "name": "Yerai Dávila", "position": "MED", "nationality": "ESP" },
+      { "name": "Lamine Diaby", "position": "MED", "nationality": "ESP" },
+      { "name": "Domi Berlanga", "position": "AV", "nationality": "ESP" },
+      { "name": "Maurizio Pochettino", "position": "AV", "nationality": "ESP" },
+      { "name": "Juan Cámara", "position": "AV", "nationality": "ESP" },
+      { "name": "Sule", "position": "AV", "nationality": "MLI" },
+      { "name": "Borja Arellano", "position": "AV", "nationality": "ESP" },
+      { "name": "Faysal Chouaib", "position": "AV", "nationality": "MAR" }
+    ]
   }
 ];
