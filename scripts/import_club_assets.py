@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TEAMS_FILE = ROOT / "src/data/teams.ts"
 REQUEST_DIR = ROOT / "assets-import/requests"
 MAX_BYTES = 12 * 1024 * 1024
-ALLOWED_HOSTS = {"sortitoutsi.b-cdn.net", "sortitoutsidospaces.b-cdn.net", "upload.wikimedia.org", "www.europlan-online.de"}
+ALLOWED_HOSTS = {"sortitoutsi.b-cdn.net", "sortitoutsidospaces.b-cdn.net", "upload.wikimedia.org", "www.europlan-online.de", "www.zerozero.pt"}
 
 
 def validate_url(url: str) -> None:
@@ -86,7 +86,7 @@ def load_requests() -> list[dict]:
     return requests
 
 
-def update_team(team_id: int, badge_path: str, stadium_path: str | None) -> None:
+def update_team(team_id: int, badge_path: str | None, stadium_path: str | None) -> None:
     """Update only the matching team object, preserving the rest of the TypeScript file."""
     source = TEAMS_FILE.read_text(encoding="utf-8")
     marker = "export const TEAMS: TeamSeed[] = "
@@ -183,7 +183,7 @@ def update_team(team_id: int, badge_path: str, stadium_path: str | None) -> None
         raise RuntimeError(f"Could not update or insert field '{field}' for team {team_id}.")
 
 
-    new_obj = set_field(obj, "badge", badge_path)
+    new_obj = set_field(obj, "badge", badge_path) if badge_path else obj
     if stadium_path:
         new_obj = set_field(new_obj, "stadiumImage", stadium_path)
     TEAMS_FILE.write_text(source[:left] + new_obj + source[right:], encoding="utf-8")
@@ -201,17 +201,20 @@ def process(item: dict) -> None:
     if stadium_stem and not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", stadium_stem):
         raise ValueError("stadium_filename must be a lowercase hyphenated filename stem.")
 
-    badge_data, badge_ext = download_image(badge_url)
+    badge_data = badge_ext = None
+    if badge_url:
+        badge_data, badge_ext = download_image(badge_url)
     stadium_data = None
     stadium_ext = None
     if stadium_url:
         stadium_data, stadium_ext = download_image(stadium_url)
 
-    badge_rel = f"/assets/badges/club_{team_id}.{badge_ext}"
+    badge_rel = f"/assets/badges/club_{team_id}.{badge_ext}" if badge_data and badge_ext else None
     stadium_rel = f"/assets/stadiums/{stadium_stem}.{stadium_ext}" if stadium_data and stadium_ext else None
-    badge_file = ROOT / "public" / badge_rel.lstrip("/")
-    badge_file.parent.mkdir(parents=True, exist_ok=True)
-    badge_file.write_bytes(badge_data)
+    if badge_rel and badge_data:
+        badge_file = ROOT / "public" / badge_rel.lstrip("/")
+        badge_file.parent.mkdir(parents=True, exist_ok=True)
+        badge_file.write_bytes(badge_data)
     if stadium_rel and stadium_data:
         stadium_file = ROOT / "public" / stadium_rel.lstrip("/")
         stadium_file.parent.mkdir(parents=True, exist_ok=True)
@@ -232,10 +235,11 @@ def process(item: dict) -> None:
                 continue
 
     if stadium_rel and stadium_data:
-        print(f"Imported team {team_id}: {badge_rel} ({len(badge_data)} bytes), "
-              f"{stadium_rel} ({len(stadium_data)} bytes)")
+        badge_note = f"{badge_rel} ({len(badge_data)} bytes)" if badge_rel else "existing badge preserved"
+        print(f"Imported team {team_id}: {badge_note}, {stadium_rel} ({len(stadium_data)} bytes)")
     else:
-        print(f"Imported team {team_id}: {badge_rel} ({len(badge_data)} bytes); no stadium image in source.")
+        badge_note = f"{badge_rel} ({len(badge_data)} bytes)" if badge_rel else "existing badge preserved"
+        print(f"Imported team {team_id}: {badge_note}; no stadium image in source.")
 
 
 def main() -> int:
