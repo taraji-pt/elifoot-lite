@@ -9,7 +9,7 @@ import type { TeamSeed } from "@/data/schema";
 import { TeamIdentity } from "@/components/TeamIdentity";
 import { TeamBadge } from "@/components/TeamBadge";
 import { GameProvider, useGame } from "@/state/GameProvider";
-import { divisionTeamIds, marketPlayers, totalRounds, userCupTie, userFixture, userTeam } from "@/game/engine";
+import { divisionTeamIds, marketPlayers, orderPlayerClubIdsByTransferHistory, totalRounds, userCupTie, userFixture, userTeam } from "@/game/engine";
 import { activeSlots, previewDivisions, seasonLabel, seedsForCountries } from "@/game/newGame";
 import { formatMoney, getPlayers, sortSquad, teamRating } from "@/game/ratings";
 import { validateSquad } from "@/game/players";
@@ -1832,7 +1832,16 @@ function PlayerProfileModal({ state, playerId, onClose }: { state: GameState; pl
     redCards: 0,
     rating: player.rating,
   });
-  const allRecords = [...records, ...currentRecords];
+  const allRecords = [...records, ...currentRecords].sort((a, b) => {
+    const seasonA = Number(a.season.slice(0, 4));
+    const seasonB = Number(b.season.slice(0, 4));
+    if (seasonA !== seasonB) return seasonA - seasonB;
+    const seasonClubIds = [...new Set([...records, ...currentRecords]
+      .filter((record) => Number(record.season.slice(0, 4)) === seasonA && record.teamId !== null)
+      .map((record) => record.teamId as number))];
+    const clubOrder = orderPlayerClubIdsByTransferHistory(state, playerId, seasonA, seasonClubIds);
+    return clubOrder.indexOf(a.teamId ?? -1) - clubOrder.indexOf(b.teamId ?? -1);
+  });
   const totals = allRecords.reduce((sum, item) => ({
     appearances: sum.appearances + item.appearances,
     goals: sum.goals + item.goalsLeague + item.goalsCup,
