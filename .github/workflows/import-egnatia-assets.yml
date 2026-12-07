@@ -48,3 +48,5 @@ jobs:
           git add public/assets/badges/club_396.png public/assets/stadiums/kf-egnatia.jpg src/data/teams.ts
           git commit -m "Store KF Egnatia badge and stadium image locally"
           git push
+
+# Trigger one-time original asset import.
