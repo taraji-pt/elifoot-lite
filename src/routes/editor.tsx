@@ -55,17 +55,20 @@ function Editor() {
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [search, setSearch] = useState("");
   const [info, setInfo] = useState<string | null>(null);
+  const [savedAt, setSavedAt] = useState<Date | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const db = loadDatabase();
     setTeams(db);
     setSelectedId(db[0]?.id ?? null);
+    setSavedAt(new Date());
   }, []);
 
   const commit = (next: TeamSeed[], message?: string) => {
     setTeams(next);
     saveDatabase(next);
+    setSavedAt(new Date());
     if (message) setInfo(message);
   };
 
@@ -125,6 +128,7 @@ function Editor() {
     const db = defaultDatabase();
     setTeams(db);
     setSelectedId(db[0]?.id ?? null);
+    setSavedAt(new Date());
     setInfo("Base de dados original restaurada.");
   };
 
@@ -142,6 +146,7 @@ function Editor() {
             <p className="text-sm text-muted-foreground">
               {teams.length} clubes · {countries.length} países{isCustomDatabase() ? " · base de dados personalizada" : ""}
             </p>
+            <p className="mt-1 text-xs text-muted-foreground">{savedAt ? "Alterações guardadas automaticamente neste navegador · " + savedAt.toLocaleTimeString("pt-PT") : "A carregar base de dados…"}</p>
           </div>
           <div className="flex flex-wrap gap-2">
             <Link to="/" className={btn2}>Voltar ao jogo</Link>
@@ -200,6 +205,7 @@ function Editor() {
           {selected ? (
             <div className="space-y-4">
               <div className={card}>
+                <div className="mb-3"><h2 className="text-base font-bold">Identidade e estádio</h2><p className="text-xs text-muted-foreground">Dados gerais, cores, badge e fotografia do recinto</p></div>
                 <div className="mb-4 flex items-center gap-3">
                   <TeamBadge team={{ ...selected, division: 0, budget: 0, playerIds: [], lineup: [] }} size={48} />
                   <div className="min-w-0 flex-1 text-lg font-bold">{selected.name}<div className="text-xs font-normal text-muted-foreground">ID {selected.id} · {selected.players?.length ?? 0} jogadores</div></div>
