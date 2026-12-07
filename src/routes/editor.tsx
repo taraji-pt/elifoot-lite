@@ -263,10 +263,14 @@ function Editor() {
                   <label className="text-sm">
                     Foto do estádio
                     <input className={input} value={selected.stadiumImage ?? ""} placeholder="Ex.: san-siro.jpg" onChange={(e) => update({ stadiumImage: e.target.value })} />
-                    <span className="mt-1 block text-xs text-muted-foreground">
-                      Ficheiro em <code>public/assets/stadiums/</code>.
-                    </span>
+                    <span className="mt-1 block text-xs text-muted-foreground">Ficheiro em <code>public/assets/stadiums/</code>. A pré-visualização atualiza imediatamente.</span>
                   </label>
+                  <div className="overflow-hidden rounded-lg border-2 border-primary/50 bg-background sm:col-span-2">
+                    <div className="border-b border-border px-3 py-2 text-sm font-semibold">Pré-visualização do estádio</div>
+                    {stadiumPreview ? <img key={stadiumPreview} src={stadiumPreview} alt={selected.stadium || ("Estádio de " + selected.name)} className="h-56 w-full object-cover" onError={(e) => { e.currentTarget.style.display = "none"; }} /> : <div className="flex h-56 flex-col items-center justify-center gap-2 bg-secondary/40 px-4 text-center"><span className="text-4xl">🏟️</span><span className="text-sm font-semibold">Sem fotografia definida</span><span className="text-xs text-muted-foreground">Indica um ficheiro existente em public/assets/stadiums/.</span></div>}
+                    <div className="px-3 py-2 text-xs text-muted-foreground">{selected.stadium || "Estádio por definir"}{selected.city ? " · " + selected.city : ""}</div>
+                  </div>
+                  <div className="rounded-lg border border-border bg-background/40 p-3 sm:col-span-2"><div className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Pré-visualização do badge</div><div className="flex items-center gap-3 rounded-md p-3" style={{ background: "linear-gradient(110deg, " + selected.primaryColor + ", " + selected.secondaryColor + ")" }}>{badgePreview ? <img key={badgePreview} src={badgePreview} alt={"Badge de " + selected.name} className="h-16 w-16 object-contain" onError={(e) => { e.currentTarget.style.display = "none"; }} /> : <TeamBadge team={{ ...selected, division: 0, budget: 0, playerIds: [], lineup: [] }} size={64} />}<span className="font-bold text-white">{selected.name}</span></div></div>
                   <label className="text-sm">
                     Força do clube: <b className="font-mono-num">{selected.rating}</b>
                     <input
