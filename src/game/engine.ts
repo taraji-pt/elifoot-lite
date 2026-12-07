@@ -25,12 +25,12 @@ export function userTeam(state: GameState): Team {
   return state.teams[state.userTeamId] as Team;
 }
 
-function addAppearances(state: GameState, playerIds: number[]) {
+function addAppearances(state: GameState, playerIds: number[], playerTeamIds?: Record<number, number>) {
   if (!state.appearanceStats) state.appearanceStats = {};
   state.playerClubSeasonStats ??= {};
   for (const id of new Set(playerIds)) {
     state.appearanceStats[id] = (state.appearanceStats[id] ?? 0) + 1;
-    const team = Object.values(state.teams).find((candidate) => candidate.playerIds.includes(id));
+    const team = playerTeamIds?.[id] !== undefined ? state.teams[playerTeamIds[id]] : Object.values(state.teams).find((candidate) => candidate.playerIds.includes(id));
     if (!team) continue;
     const byClub = state.playerClubSeasonStats[id] ??= {};
     const stats = byClub[team.id] ??= { appearances: 0, goalsLeague: 0, goalsCup: 0, yellowCards: 0, redCards: 0 };
@@ -38,14 +38,14 @@ function addAppearances(state: GameState, playerIds: number[]) {
   }
 }
 
-function addScorerGoals(state: GameState, scorerIds: number[], competition: "league" | "cup") {
+function addScorerGoals(state: GameState, scorerIds: number[], competition: "league" | "cup", playerTeamIds?: Record<number, number>) {
   if (!state.scorerStats) state.scorerStats = {};
   state.playerClubSeasonStats ??= {};
   for (const playerId of scorerIds) {
     const current: GoalStats = state.scorerStats[playerId] ?? { league: 0, cup: 0 };
     current[competition] += 1;
     state.scorerStats[playerId] = current;
-    const team = Object.values(state.teams).find((candidate) => candidate.playerIds.includes(playerId));
+    const team = playerTeamIds?.[playerId] !== undefined ? state.teams[playerTeamIds[playerId]] : Object.values(state.teams).find((candidate) => candidate.playerIds.includes(playerId));
     if (team) {
       const byClub = state.playerClubSeasonStats[playerId] ??= {};
       const stats = byClub[team.id] ??= { appearances: 0, goalsLeague: 0, goalsCup: 0, yellowCards: 0, redCards: 0 };
@@ -55,12 +55,12 @@ function addScorerGoals(state: GameState, scorerIds: number[], competition: "lea
   }
 }
 
-export function recordMatchDiscipline(state: GameState, cards: { playerId: number; type: "yellow" | "red" | "second-yellow" }[]) {
+export function recordMatchDiscipline(state: GameState, cards: { playerId: number; type: "yellow" | "red" | "second-yellow" }[], playerTeamIds?: Record<number, number>) {
   if (!state.suspensions) state.suspensions = {};
   if (!state.yellowCards) state.yellowCards = {};
 
   for (const card of cards) {
-    const club = Object.values(state.teams).find((candidate) => candidate.playerIds.includes(card.playerId));
+    const club = playerTeamIds?.[card.playerId] !== undefined ? state.teams[playerTeamIds[card.playerId]] : Object.values(state.teams).find((candidate) => candidate.playerIds.includes(card.playerId));
     if (club) {
       state.playerClubSeasonStats ??= {};
       const byClub = state.playerClubSeasonStats[card.playerId] ??= {};
@@ -178,23 +178,24 @@ function simulateRound(state: GameState) {
       fixture.awayGoals = result.awayGoals;
       fixture.scorerIds = result.scorers.map((s) => s.playerId);
       fixture.appearanceIds = [...homeLineup, ...awayLineup];
-      addAppearances(state, fixture.appearanceIds);
+      const playerTeamIds = Object.fromEntries([...homeLineup.map((id) => [id, home.id] as const), ...awayLineup.map((id) => [id, away.id] as const)]);
+      addAppearances(state, fixture.appearanceIds, playerTeamIds);
       fixture.redCardIds = result.cards.filter((c) => c.type === "red").map((c) => c.playerId);
-      addScorerGoals(state, fixture.scorerIds, "league");
-      recordMatchDiscipline(state, result.cards.map((c) => ({ playerId: c.playerId, type: c.type })));
+      addScorerGoals(state, fixture.scorerIds, "league", playerTeamIds);
+      recordMatchDiscipline(state, result.cards.map((c) => ({ playerId: c.playerId, type: c.type })), playerTeamIds);
     }
   }
 }
 
-export function recordUserResult(state: GameState, homeGoals: number, awayGoals: number, scorerIds: number[] = [], appearanceIds: number[] = []) {
+export function recordUserResult(state: GameState, homeGoals: number, awayGoals: number, scorerIds: number[] = [], appearanceIds: number[] = [], playerTeamIds?: Record<number, number>) {
   const fixture = userFixture(state);
   if (fixture) {
     fixture.homeGoals = homeGoals;
     fixture.awayGoals = awayGoals;
     fixture.scorerIds = [...scorerIds];
     fixture.appearanceIds = [...new Set(appearanceIds)];
-    addAppearances(state, fixture.appearanceIds);
-    addScorerGoals(state, scorerIds, "league");
+    addAppearances(state, [...fixture.appearanceIds, ...scorerIds], playerTeamIds);
+    addScorerGoals(state, scorerIds, "league", playerTeamIds);
   }
 }
 
@@ -205,6 +206,7 @@ export function recordUserCupResult(
   penaltyWinnerId?: number,
   scorerIds: number[] = [],
   appearanceIds: number[] = [],
+  playerTeamIds?: Record<number, number>,
 ) {
   const tie = userCupTie(state);
   if (!tie) return;
@@ -212,8 +214,8 @@ export function recordUserCupResult(
   tie.awayGoals = awayGoals;
   tie.scorerIds = [...scorerIds];
   tie.appearanceIds = [...new Set(appearanceIds)];
-  addAppearances(state, tie.appearanceIds);
-  addScorerGoals(state, scorerIds, "cup");
+  addAppearances(state, [...tie.appearanceIds, ...scorerIds], playerTeamIds);
+  addScorerGoals(state, scorerIds, "cup", playerTeamIds);
 
   if (homeGoals > awayGoals) {
     tie.winnerId = tie.homeId;
