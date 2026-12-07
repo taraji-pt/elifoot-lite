@@ -5797,8 +5797,8 @@ export const TEAMS: TeamSeed[] = [{
     "rating": 57,
     "capacity": 5108,
     "founded": 1991,
-    "badge": "https://sortitoutsi.b-cdn.net/uploads/team/club_107681.png",
-    "stadiumImage": "https://sortitoutsi.b-cdn.net/uploads/media_2026/h4XMpUKAuj4nTqfCM4uJH9hkeX5yusA8UkVpqM4i.jpg?width=800&height=600",
+    "badge": "/assets/badges/club_397.png",
+    "stadiumImage": "/assets/stadiums/inter-club-descaldes.jpg",
     "primaryColor": "#0031A4",
     "secondaryColor": "#080808",
     "players": [
