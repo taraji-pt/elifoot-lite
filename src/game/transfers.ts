@@ -1,4 +1,3 @@
-import { GAME_CONFIG } from "@/data/gameConfig";
 import { bestLineup } from "./ratings";
 import type { GameState, Player, Position, Team } from "./types";
 
