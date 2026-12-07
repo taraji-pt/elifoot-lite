@@ -1886,7 +1886,7 @@ function PlayerProfileModal({ state, playerId, onClose }: { state: GameState; pl
           <div className="mt-2 overflow-x-auto">
             <table className="w-full min-w-[350px] text-sm">
               <thead className="text-left text-xs text-muted-foreground"><tr><th className="py-1">Época</th><th>Clube</th><th className="text-right">J</th><th className="text-right">⚽</th><th className="text-right">🟨</th><th className="text-right">🟥</th></tr></thead>
-              <tbody>{[...allRecords].reverse().map((record, index) => {
+              <tbody>{allRecords.map((record, index) => {
                 const club = record.teamId === null ? undefined : state.teams[record.teamId];
                 return (
                   <tr key={`${record.season}-${index}`} className="border-t border-border">
