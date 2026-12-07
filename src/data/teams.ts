@@ -5824,8 +5824,7 @@ export const TEAMS: TeamSeed[] = [{
       { "name": "Faysal Chouaib", "position": "AV", "nationality": "MAR" }
     ]
   },
-[
-  {
+{
     "id": 398,
     "name": "Atlético Petróleos de Luanda",
     "country": "ANG",
@@ -6173,5 +6172,4 @@ export const TEAMS: TeamSeed[] = [{
       }
     ]
   }
-]
 ];
