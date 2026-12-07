@@ -11,7 +11,7 @@ export interface PlayerSeed {
 
 /**
  * Clube na base de dados. O rating dos jogadores, o orçamento e a DIVISÃO
- * são calculados automaticamente (a divisão sai do ranking de força dos
+ * rating dos jogadores é calculado automaticamente quando não é definido individualmente; orçamento e divisão\n * são calculados a partir da força e do ranking dos
  * clubes dos países escolhidos no início do jogo).
  */
 export interface TeamSeed {
