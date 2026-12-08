@@ -2137,7 +2137,7 @@ function Calendar({ state }: { state: GameState }) {
     const isHome = homeId === team.id;
     const opponent = isHome ? away : home;
     const score = played ? `${homeGoals}-${awayGoals}` : "vs";
-    const id = isCurrent && !entries.slice(0, index).some((item) => item.round === state.round) ? "calendar-current-round" : undefined;
+    const id = entry === currentEntry ? "calendar-current-round" : undefined;
     return (
       <div id={id} key={`${entry.type}-${entry.round}-${index}`} className={`grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 rounded-md border px-2.5 py-2.5 sm:px-3 ${isCurrent ? "border-primary bg-primary/10 shadow-sm ring-1 ring-primary/30" : "border-border/70 bg-background/30"} ${section === "past" ? "opacity-90" : ""}`}>
         <div className="min-w-0">
