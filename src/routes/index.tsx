@@ -1708,6 +1708,7 @@ function Standings({ state }: { state: GameState }) {
     ? rows[promotionSpots - 1]
     : null;
   return (
+    <div className="space-y-4">
     <div className={card}>
       <DivisionPicker value={division} onChange={setDivision} />
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 rounded-md border border-border/70 bg-background/40 px-3 py-2 text-[11px] text-muted-foreground">
@@ -1791,10 +1792,11 @@ function Standings({ state }: { state: GameState }) {
           </tbody>
         </table>
       </div>
-      <TopScorers state={state} division={division} />
       {viewTeamId !== null && state.teams[viewTeamId] && (
         <TeamSquadModal state={state} team={state.teams[viewTeamId] as Team} onClose={() => setViewTeamId(null)} />
       )}
+    </div>
+    <TopScorers state={state} division={division} />
     </div>
   );
 }
@@ -2019,55 +2021,51 @@ function TopScorers({
     .slice(0, 10);
 
   return (
-    <div className="mt-4 rounded-md border border-border bg-card p-3">
-      <div className="mb-2 flex items-center justify-between gap-2">
-        <div className="font-semibold">⚽ Melhores Marcadores</div>
-        <div className="text-xs text-muted-foreground">Liga + Taça</div>
+    <section className={card}>
+      <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">Produção ofensiva</div>
+          <h3 className="mt-0.5 text-lg font-black">⚽ Melhores marcadores</h3>
+        </div>
+        <span className="rounded-full border border-border bg-background/60 px-2.5 py-1 text-[10px] font-semibold text-muted-foreground">Liga + Taça</span>
       </div>
       {rows.length ? (
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[620px] text-sm">
-            <thead className="text-left text-xs text-muted-foreground">
-              <tr>
-                <th className="w-8">#</th>
-                <th>Jogador</th>
-                <th>Pos.</th>
-                <th>Clube</th>
-                <th className="text-right">Liga</th>
-                <th className="text-right">Taça</th>
-                <th className="text-right">Total</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row, i) => (
-                <tr key={row.player.id} className="border-t border-border">
-                  <td className="py-1.5 font-mono-num font-bold">{i + 1}</td>
-                  <td>
-                    <span className="inline-flex items-center gap-2 font-semibold">
-                      <Flag code={row.player.nationality} size={16} />
-                      <button type="button" className="hover:underline" onClick={() => setViewPlayerId(row.player.id)}>{row.player.name}</button>
-                    </span>
-                  </td>
-                  <td className="font-mono-num text-xs">{row.player.position}</td>
-                  <td>
-                    <span className="inline-flex items-center gap-2">
-                      <TeamBadge team={row.team} size={20} />
-                      <span>{row.team.name}</span>
-                    </span>
-                  </td>
-                  <td className="text-right font-mono-num">{row.league}</td>
-                  <td className="text-right font-mono-num">{row.cup}</td>
-                  <td className="text-right font-mono-num font-black text-primary">{row.total}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+          {rows.map((row, i) => {
+            const leader = i === 0;
+            return (
+              <article key={row.player.id} className={`relative flex min-w-0 items-center gap-3 overflow-hidden rounded-lg border p-3 ${leader ? "border-amber-500/50 bg-amber-500/10 shadow-sm sm:col-span-2 xl:col-span-1" : "border-border bg-background/40"}`}>
+                <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-mono-num text-sm font-black ${leader ? "bg-amber-500 text-white" : "bg-secondary text-muted-foreground"}`}>
+                  {leader ? "★" : i + 1}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex min-w-0 items-center gap-1.5">
+                    <Flag code={row.player.nationality} size={16} />
+                    <button type="button" className="truncate text-left text-sm font-bold hover:underline" onClick={() => setViewPlayerId(row.player.id)}>{row.player.name}</button>
+                  </div>
+                  <div className="mt-1 flex min-w-0 items-center gap-1.5 text-[10px] text-muted-foreground">
+                    <TeamBadge team={row.team} size={16} />
+                    <span className="truncate">{row.team.name}</span>
+                    <span>· {row.player.position}</span>
+                  </div>
+                  <div className="mt-2 flex flex-wrap items-center gap-1">
+                    <span className="rounded bg-primary/10 px-1.5 py-0.5 text-[9px] font-semibold text-primary">Liga {row.league}</span>
+                    <span className="rounded bg-amber-500/10 px-1.5 py-0.5 text-[9px] font-semibold text-amber-700 dark:text-amber-300">Taça {row.cup}</span>
+                  </div>
+                </div>
+                <div className="shrink-0 text-right">
+                  <div className={`font-mono-num text-2xl font-black leading-none ${leader ? "text-amber-600 dark:text-amber-300" : "text-primary"}`}>{row.total}</div>
+                  <div className="mt-1 text-[9px] font-bold uppercase tracking-wide text-muted-foreground">Golos</div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       ) : (
-        <div className="py-3 text-sm text-muted-foreground">Ainda não há golos registados nesta divisão.</div>
+        <div className="rounded-md border border-dashed border-border px-3 py-5 text-center text-sm text-muted-foreground">Ainda não há golos registados nesta divisão.</div>
       )}
       {viewPlayerId !== null && <PlayerProfileModal state={state} playerId={viewPlayerId} onClose={() => setViewPlayerId(null)} />}
-    </div>
+    </section>
   );
 }
 
