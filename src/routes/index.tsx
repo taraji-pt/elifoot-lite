@@ -1475,188 +1475,207 @@ function Match({ state, onPlayerClick }: { state: GameState; onPlayerClick: (pla
     ? (match.finished ? 90 : 45)
     : simulatedMinute;
 
-  return (
-    <div className="space-y-4">
-      <div className={`${card} relative isolate overflow-hidden text-center`}>
-        <MatchStadium team={home} imageSrc={stadiumImageSrc({ ...home, stadiumImage: home.stadiumImage?.trim() || loadDatabase().find((t) => t.id === home.id)?.stadiumImage || "" })} onClick={() => setStadiumOpen(true)} />
-        <div className="text-sm font-semibold text-muted-foreground">
-          {match.competition === "cup"
-            ? `🏆 Taça — ${state.cup.rounds[state.cup.currentRound]?.name ?? "Eliminatória"}`
-            : `Jornada ${state.round}`}
+  const halftime = phaseComplete && !match.finished;
+  const substitutionsLeft = Math.max(0, GAME_CONFIG.maxSubstitutions - match.subsUsed);
+  const tacticalValue = match.tacticalIntent ?? 0;
+  const tacticalLabel = tacticalValue >= 35 ? "Muito ofensiva" : tacticalValue > 0 ? "Ofensiva" : tacticalValue <= -35 ? "Muito defensiva" : tacticalValue < 0 ? "Defensiva" : "Equilibrada";
+  const timeline = (
+    <div ref={eventsScrollRef} className="rounded-xl border border-border bg-background/70 p-3 sm:p-4">
+      <div className="mb-3 flex items-center justify-between gap-2">
+        <h3 className="text-sm font-bold tracking-wide">CRONOLOGIA DA PARTIDA</h3>
+        <span className="text-xs text-muted-foreground">{visibleEvents.length} acontecimento{visibleEvents.length === 1 ? "" : "s"}</span>
+      </div>
+      {visibleEvents.length ? (
+        <ol className="space-y-2">
+          {visibleEvents.map((event, i) => {
+            const parsed = parseEvent(event);
+            const isPenalty = parsed.half === "P";
+            const isHome = parsed.teamId === home.id;
+            const eventStyle = parsed.kind === "G"
+              ? "border-emerald-500/30 bg-emerald-500/10"
+              : parsed.kind === "R"
+                ? "border-red-500/40 bg-red-500/10"
+                : parsed.kind === "2Y"
+                  ? "border-amber-500/40 bg-amber-500/10"
+                  : parsed.kind === "Y"
+                    ? "border-yellow-500/30 bg-yellow-500/5"
+                    : "border-border bg-card";
+            const eventIcon = isPenalty ? "🥅" : parsed.kind === "G" ? "⚽" : parsed.kind === "R" ? "🟥" : parsed.kind === "2Y" ? "🟨🟥" : parsed.kind === "Y" ? "🟨" : "🔄";
+            const eventText = isPenalty ? parsed.text : parsed.kind === "S"
+              ? (() => { const [outName, inName] = parsed.text.split("|"); return outName + "  →  " + inName; })()
+              : parsed.text.replace(/^[^:]+:\s*/, "");
+            return (
+              <li key={event + "-" + i} className={"flex items-center gap-3 rounded-lg border px-3 py-2.5 " + eventStyle}>
+                <span className="w-7 shrink-0 text-center text-lg" aria-hidden="true">{eventIcon}</span>
+                <span className="w-10 shrink-0 rounded-md bg-background/80 px-1.5 py-1 text-center font-mono-num text-xs font-bold text-muted-foreground">
+                  {isPenalty ? "PEN" : parsed.minute + "'"}
+                </span>
+                <span className={"min-w-0 flex-1 text-sm " + (parsed.kind === "G" || parsed.kind === "R" || parsed.kind === "2Y" ? "font-bold" : "font-medium")}>
+                  {eventText}
+                  {parsed.kind === "S" && <span className="ml-2 text-xs font-semibold text-muted-foreground">SUBSTITUIÇÃO</span>}
+                </span>
+                <span className="hidden shrink-0 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground sm:inline">{isPenalty ? "Taça" : isHome ? "Casa" : "Fora"}</span>
+              </li>
+            );
+          })}
+        </ol>
+      ) : (
+        <div className="rounded-lg border border-dashed border-border px-3 py-8 text-center text-sm text-muted-foreground">
+          {phaseComplete ? "Não houve acontecimentos na primeira parte." : "O jogo começou. À medida que a partida avança, os acontecimentos aparecem aqui."}
         </div>
+      )}
+    </div>
+  );
 
-        <div className="mt-2 text-xs font-semibold uppercase tracking-wide text-primary">
-          {match.finished
-            ? phaseComplete ? "Fim do jogo" : "2.ª parte"
-            : phaseComplete ? "Intervalo" : "1.ª parte"}
+  const scoreboard = (
+    <div className="rounded-2xl border border-border bg-card px-4 py-5 text-center shadow-sm sm:px-6 sm:py-7">
+      <div className="mb-4 flex flex-wrap items-center justify-center gap-2">
+        <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary">
+          {match.competition === "cup" ? "🏆 Taça" : "Liga"} · {match.competition === "cup" ? state.cup.rounds[state.cup.currentRound]?.name ?? "Eliminatória" : "Jornada " + state.round}
+        </span>
+        <span className={"rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider " + (halftime ? "bg-amber-500/15 text-amber-700 dark:text-amber-300" : match.finished && phaseComplete ? "bg-muted text-muted-foreground" : "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300")}>
+          {match.finished ? phaseComplete ? "Final" : "2.ª parte" : halftime ? "Intervalo" : "Em jogo · 1.ª parte"}
+        </span>
+      </div>
+      <div className="mb-5 flex items-center justify-center gap-3 sm:gap-6">
+        <div className="min-w-0 flex-1 text-right"><MatchTeam team={home} side="home" /></div>
+        <div className="flex shrink-0 flex-col items-center">
+          <div className={"font-mono-num text-5xl font-black leading-none tracking-tight sm:text-6xl " + cupOutcomeClass + (flashEvent && lastVisibleEvent === flashEvent && parseEvent(flashEvent).kind === "G" ? " animate-pulse" : "")}>
+            {shownScore.home}<span className="mx-1.5 text-muted-foreground/50">:</span>{shownScore.away}
+          </div>
+          <div className="mt-2 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Resultado</div>
         </div>
-
-        <div className="mx-auto mt-3 max-w-md">
-          <div className="mb-1 flex justify-between text-[10px] text-muted-foreground">
-            <span>0'</span>
-            <span>15'</span>
-            <span>30'</span>
-            <span className="font-bold">HT</span>
-            <span>60'</span>
-            <span>75'</span>
-            <span>90'</span>
-          </div>
-          <div className="h-1.5 overflow-hidden rounded-full bg-secondary">
-            <div
-              className="h-full rounded-full bg-primary transition-all duration-300"
-              style={{ width: `${Math.max(0, Math.min(100, ((match.finished ? currentMinute : currentMinute) / 90) * 100))}%` }}
-            />
-          </div>
+        <div className="min-w-0 flex-1 text-left"><MatchTeam team={away} side="away" /></div>
+      </div>
+      <div className="mx-auto flex max-w-md items-center justify-center gap-3 rounded-xl bg-muted/60 px-4 py-3">
+        <div className="text-left">
+          <div className="font-mono-num text-3xl font-black leading-none">{halftime ? "HT" : match.finished && phaseComplete ? "90′" : currentMinute + "′"}</div>
+          <div className="mt-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">{halftime ? "Descanso" : match.finished && phaseComplete ? "Apito final" : "Minuto de jogo"}</div>
         </div>
-
-        {flashEvent && (
-          <div
-            className={`match-flash ${parseEvent(flashEvent).kind === "R" ? "match-flash-red" : "match-flash-goal"}`}
-            aria-hidden="true"
-          />
-        )}
-
-        <div className="mx-auto my-4 grid max-w-2xl grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4">
-          <div className="flex justify-end">
-            <MatchTeam team={home} side="home" />
+        <div className="h-9 w-px bg-border" />
+        <div className="min-w-0 flex-1 text-left">
+          <div className="mb-1 flex justify-between text-[10px] font-medium text-muted-foreground"><span>1.ª parte</span><span>2.ª parte</span></div>
+          <div className="h-2 overflow-hidden rounded-full bg-background">
+            <div className="h-full rounded-full bg-primary transition-all duration-300" style={{ width: Math.max(0, Math.min(100, currentMinute / 90 * 100)) + "%" }} />
           </div>
-          <span className={`shrink-0 font-mono-num text-4xl font-bold ${cupOutcomeClass} ${flashEvent && lastVisibleEvent === flashEvent && parseEvent(flashEvent).kind === "G" ? "animate-pulse" : ""}`}>
-            {shownScore.home} - {shownScore.away}
-          </span>
-          <div className="flex justify-start">
-            <MatchTeam team={away} side="away" />
-          </div>
-        </div>
-
-        <div ref={eventsScrollRef} className="mx-auto min-h-[70px] max-w-xl rounded-md border border-border bg-background/50 p-3 text-left">
-          {visibleEvents.length ? (
-            <ul className="space-y-1.5 text-sm">
-              {visibleEvents.map((event, i) => {
-                const parsed = parseEvent(event);
-                const isPenalty = parsed.half === "P";
-                const isUserGoal = parsed.teamId === state.userTeamId;
-                return (
-                  <li                    key={`${event}-${i}`}
-                    className={`flex items-center gap-2 ${isPenalty ? "justify-center" : parsed.teamId === home.id ? "justify-start" : "justify-end text-right"} ${isPenalty ? cupOutcomeClass + " font-bold" : parsed.kind === "R" ? `font-bold text-red-600 dark:text-red-400 ${flashEvent === event ? "animate-pulse" : ""}` : parsed.kind === "2Y" ? "font-bold text-yellow-600 dark:text-yellow-400" : parsed.kind === "Y" ? "font-semibold text-yellow-600 dark:text-yellow-400" : parsed.kind === "S" ? "font-semibold text-primary" : isUserGoal ? "font-semibold text-primary" : ""}`}
-                  >
-                    <span className="w-9 shrink-0 text-xs">
-                      {isPenalty ? "🥅" : parsed.kind === "R" ? "🟥" : parsed.kind === "2Y" ? "🟨🟨" : parsed.kind === "Y" ? "🟨" : parsed.kind === "S" ? "🔄" : "⚽"}
-                    </span>
-                    {!isPenalty && (
-                      <span className="w-8 shrink-0 font-mono-num text-xs text-muted-foreground">
-                        {parsed.minute}'
-                      </span>
-                    )}
-                    <span>
-                      {isPenalty ? parsed.text : parsed.kind === "S" ? (() => { const [outName, inName] = parsed.text.split("|"); return `${outName} → ${inName}`; })() : parsed.text.replace(/^[^:]+:\s*/, "")}
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-          ) : (
-            <div className="flex h-full min-h-[70px] items-center justify-center text-sm text-muted-foreground">
-              {phaseComplete ? "Sem acontecimentos nesta parte." : "O jogo começou…"}
-            </div>
-          )}
-        </div>
-
-        {phaseComplete && !match.finished && (
-          <div className="mt-3 rounded-md border border-primary/30 bg-primary/5 px-3 py-2 text-sm font-bold">
-            ⏱️ Intervalo — {shownScore.home}-{shownScore.away}
-          </div>
-        )}
-
-        {phaseComplete && !match.finished && (
-          <div className={`${card} space-y-3`}>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="font-semibold">Abordagem táctica para a 2.ª parte <span className="ml-1 text-xs font-normal text-muted-foreground">({currentShape.DEF} DEF · {currentShape.MED} MED · {currentShape.AV} AV)</span></div>
-              <div className={`text-sm font-bold ${(match.tacticalIntent ?? 0) > 0 ? "text-orange-600 dark:text-orange-400" : (match.tacticalIntent ?? 0) < 0 ? "text-sky-600 dark:text-sky-400" : "text-muted-foreground"}`}>
-                {(match.tacticalIntent ?? 0) > 0 ? "Mais ofensiva" : (match.tacticalIntent ?? 0) < 0 ? "Mais defensiva" : "Equilibrada"} · {Math.abs(match.tacticalIntent ?? 0)}%
-              </div>
-            </div>
-            <input
-              type="range"
-              min="-100"
-              max="100"
-              step="5"
-              value={match.tacticalIntent ?? 0}
-              onChange={(event) => setTacticalIntent(Number(event.target.value))}
-              className="w-full accent-primary"
-              aria-label="Orientação táctica, de defensiva a ofensiva"
-            />
-            <div className="flex justify-between text-xs text-muted-foreground">
-              <span>−100% Defensiva</span><span>Equilibrada</span><span>Ofensiva +100%</span>
-            </div>
-            <p className="text-xs text-muted-foreground">
-              A formação ajusta automaticamente a orientação: mais avançados ou menos defesas tornam a equipa mais ofensiva. Podes afinar manualmente antes de começar a segunda parte.
-            </p>
-          </div>
-        )}
-
-
-
-        {match.competition === "cup" && match.finished && phaseComplete && (
-          <div className={`mt-3 text-sm font-black ${cupOutcomeClass}`}>
-            {cupUserWon
-              ? match.cupPenaltyWinnerId !== undefined
-                ? "✓ Ganhou nos penáltis"
-                : "✓ Ganhou aos 90'"
-              : match.cupPenaltyWinnerId !== undefined
-                ? "✕ Perdeu nos penáltis"
-                : "✕ Perdeu aos 90'"}
-          </div>
-        )}
-
-        <div className="mt-4">
-          {!phaseComplete ? (
-            <div className="text-xs text-muted-foreground">A simular… {Math.round((phaseElapsed / 10000) * 100)}%</div>
-          ) : match.finished ? (
-            <div>
-              <div className="mb-2 text-sm font-black">⏱️ Final — {shownScore.home}-{shownScore.away}</div>
-              <button className={btn} onClick={finishMatch}>
-                Avançar jornada
-              </button>
-            </div>
-          ) : (
-            <button className={btn} onClick={playSecondHalf}>
-              Jogar 2.ª parte
-            </button>
-          )}
+          <div className="mt-1 text-[10px] text-muted-foreground">{halftime ? "Primeira parte concluída" : match.finished && phaseComplete ? "Partida concluída" : Math.round(phaseElapsed / 10000 * 100) + "% desta parte"}</div>
         </div>
       </div>
+      {flashEvent && (
+        <div className={"mt-3 rounded-lg px-3 py-2 text-sm font-black " + (parseEvent(flashEvent).kind === "R" ? "bg-red-500/15 text-red-600 dark:text-red-400" : "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400")}>
+          {parseEvent(flashEvent).kind === "R" ? "🟥 EXPULSÃO" : "⚽ GOLO"} · {parseEvent(flashEvent).text.replace(/^[^:]+:\s*/, "")}
+        </div>
+      )}
+    </div>
+  );
 
-      {!match.finished && phaseComplete && (
-        <div className="grid gap-4 md:grid-cols-2">
-          <div className={card}>
-            <div className="mb-2 text-sm font-semibold">
-              Titulares — escolhe quem sai ({match.subsUsed}/{GAME_CONFIG.maxSubstitutions} substituições)
+  const tacticalPanel = (
+    <section className="rounded-xl border border-border bg-background/70 p-3 sm:p-4">
+      <div className="mb-3 flex items-start justify-between gap-3">
+        <div>
+          <h3 className="text-sm font-bold">ORIENTAÇÃO TÁCTICA</h3>
+          <p className="mt-1 text-xs text-muted-foreground">Ajusta a abordagem para a segunda parte.</p>
+        </div>
+        <span className={"shrink-0 rounded-lg px-2.5 py-1.5 text-xs font-black " + (tacticalValue > 0 ? "bg-orange-500/15 text-orange-700 dark:text-orange-300" : tacticalValue < 0 ? "bg-sky-500/15 text-sky-700 dark:text-sky-300" : "bg-muted text-muted-foreground")}>
+          {tacticalLabel} · {tacticalValue > 0 ? "+" : ""}{tacticalValue}%
+        </span>
+      </div>
+      <input type="range" min="-100" max="100" step="5" value={tacticalValue} onChange={(event) => setTacticalIntent(Number(event.target.value))} className="w-full accent-primary" aria-label="Orientação táctica, de defensiva a ofensiva" />
+      <div className="mt-1 flex justify-between text-[10px] font-semibold text-muted-foreground"><span>−100% Defensiva</span><span>Equilibrada</span><span>Ofensiva +100%</span></div>
+      <div className="mt-3 grid grid-cols-3 gap-2 rounded-lg bg-muted/60 p-2 text-center">
+        <div><div className="text-lg font-black">{currentShape.DEF}</div><div className="text-[10px] font-semibold text-muted-foreground">DEF</div></div>
+        <div><div className="text-lg font-black">{currentShape.MED}</div><div className="text-[10px] font-semibold text-muted-foreground">MED</div></div>
+        <div><div className="text-lg font-black">{currentShape.AV}</div><div className="text-[10px] font-semibold text-muted-foreground">AV</div></div>
+      </div>
+      <p className="mt-2 text-xs text-muted-foreground">A formação e as substituições influenciam automaticamente a orientação. Este ajuste acrescenta uma instrução táctica à equipa; a etiqueta e a percentagem mostram o valor que será aplicado.</p>
+    </section>
+  );
+
+  const substitutionPanel = (
+    <section className="rounded-xl border border-border bg-background/70 p-3 sm:p-4">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 className="text-sm font-bold">GESTÃO DO ONZE</h3>
+          <p className="mt-1 text-xs text-muted-foreground">As alterações são confirmadas uma de cada vez.</p>
+        </div>
+        <div className="rounded-lg bg-primary/10 px-3 py-2 text-right">
+          <div className="font-mono-num text-xl font-black text-primary">{substitutionsLeft}</div>
+          <div className="text-[9px] font-bold uppercase tracking-wider text-primary">disponíveis</div>
+        </div>
+      </div>
+      <div className="mb-3 flex items-center gap-2">
+        <span className={"flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-black " + (!outId ? "bg-primary text-primary-foreground" : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300")}>1</span>
+        <div className="min-w-0 flex-1"><div className="text-sm font-bold">Escolhe quem sai</div><div className="text-xs text-muted-foreground">{outId ? state.players[outId]?.name + " seleccionado" : "Selecciona um titular abaixo"}</div></div>
+        {outId && <button type="button" className="text-xs font-semibold text-muted-foreground underline underline-offset-2" onClick={() => setOutId(null)}>Limpar</button>}
+      </div>
+      <div className="max-h-64 overflow-auto rounded-lg border border-border">
+        <PlayerTable players={starters} highlight={outId ? [outId] : []} disabledIds={match.redCardIds ?? []} redCardIds={match.redCardIds ?? []} onPlayerClick={onPlayerClick} onClick={(id) => setOutId(id === outId ? null : id)} action={(player) => (match.redCardIds ?? []).includes(player.id) ? "🟥 Expulso" : outId === player.id ? "✓ Sai" : "Seleccionar"} />
+      </div>
+      <div className="my-4 border-t border-dashed border-border" />
+      <div className="mb-3 flex items-center gap-2">
+        <span className={"flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-black " + (outId ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground")}>2</span>
+        <div><div className="text-sm font-bold">Escolhe quem entra</div><div className="text-xs text-muted-foreground">{outId ? "Agora selecciona um suplente para substituir " + (state.players[outId]?.name ?? "o jogador") : "Primeiro tens de escolher quem sai"}</div></div>
+      </div>
+      <div className={"max-h-64 overflow-auto rounded-lg border border-border " + (!outId || substitutionsLeft === 0 ? "opacity-50" : "")}>
+        <PlayerTable players={bench} disabledIds={[...(match.redCardIds ?? []), ...(match.unavailablePlayerIds ?? [])]} redCardIds={match.redCardIds ?? []} onPlayerClick={onPlayerClick} onClick={(id) => {
+          if (outId && substitutionsLeft > 0) {
+            substitute(outId, id);
+            setOutId(null);
+          }
+        }} action={(player) => (match.redCardIds ?? []).includes(player.id) ? "🟥 Expulso" : (match.unavailablePlayerIds ?? []).includes(player.id) ? "Suspenso" : !outId ? "Aguardar" : substitutionsLeft === 0 ? "Limite" : "Entrar"} />
+      </div>
+      {substitutionsLeft === 0 && <p className="mt-2 text-xs font-semibold text-amber-700 dark:text-amber-300">Já utilizaste todas as substituições disponíveis.</p>}
+    </section>
+  );
+
+  return (
+    <div className="space-y-4">
+      {stadiumOpen && <StadiumModal team={{ ...home, stadiumImage: home.stadiumImage?.trim() || loadDatabase().find((t) => t.id === home.id)?.stadiumImage || "" }} onClose={() => setStadiumOpen(false)} />}
+      <div className="relative isolate overflow-hidden rounded-xl border border-border bg-card p-3 sm:p-4">
+        <MatchStadium team={home} imageSrc={stadiumImageSrc({ ...home, stadiumImage: home.stadiumImage?.trim() || loadDatabase().find((t) => t.id === home.id)?.stadiumImage || "" })} onClick={() => setStadiumOpen(true)} />
+      </div>
+
+      {halftime ? (
+        <div className="grid items-start gap-4 lg:grid-cols-2">
+          <section className="space-y-3 rounded-2xl border border-border bg-muted/20 p-3 sm:p-4">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-sm font-black uppercase tracking-wider">1.ª parte · O que aconteceu</h2>
+              <span className="rounded-full bg-amber-500/15 px-3 py-1 text-xs font-black text-amber-700 dark:text-amber-300">INTERVALO</span>
             </div>
-            <PlayerTable
-              players={starters}
-              highlight={outId ? [outId] : []}
-              disabledIds={match.redCardIds ?? []}
-              redCardIds={match.redCardIds ?? []}
-              onPlayerClick={onPlayerClick}
-              onClick={(id) => setOutId(id === outId ? null : id)}
-              action={(player) => (match.redCardIds ?? []).includes(player.id) ? "🟥 Expulso" : ""}
-            />
-          </div>
-          <div className={card}>
-            <div className="mb-2 text-sm font-semibold">Suplentes — escolhe quem entra</div>
-            <PlayerTable
-              players={bench}
-              disabledIds={[...new Set([...(match.redCardIds ?? []), ...(match.unavailablePlayerIds ?? [])])]}
-              redCardIds={match.redCardIds ?? []}
-              onPlayerClick={onPlayerClick}
-              onClick={(id) => {
-                if (outId && match.subsUsed < GAME_CONFIG.maxSubstitutions) {
-                  substitute(outId, id);
-                  setOutId(null);
-                }
-              }}
-              action={(player) => (match.redCardIds ?? []).includes(player.id) ? "🟥 Expulso" : (match.unavailablePlayerIds ?? []).includes(player.id) ? "Suspenso" : outId ? "Entrar" : ""}
-            />
+            {scoreboard}
+            {timeline}
+          </section>
+          <section className="space-y-3 rounded-2xl border-2 border-primary/20 bg-card p-3 shadow-sm sm:p-4">
+            <div className="border-b border-border pb-3">
+              <div className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Momento de decisão</div>
+              <h2 className="mt-1 text-xl font-black">Prepara a segunda parte</h2>
+              <p className="mt-1 text-sm text-muted-foreground">Revê o onze, decide as substituições e define a orientação da equipa antes do recomeço.</p>
+            </div>
+            {substitutionPanel}
+            {tacticalPanel}
+            <button className={btn + " w-full justify-center py-3 text-base"} onClick={playSecondHalf}>Confirmar decisões · Jogar 2.ª parte</button>
+          </section>
+        </div>
+      ) : (
+        <div className="space-y-3">
+          {scoreboard}
+          {timeline}
+          {match.competition === "cup" && match.finished && phaseComplete && (
+            <div className={"rounded-xl px-4 py-3 text-center text-sm font-black " + cupOutcomeClass}>
+              {cupUserWon ? match.cupPenaltyWinnerId !== undefined ? "✓ Ganhou nos penáltis" : "✓ Ganhou aos 90′" : match.cupPenaltyWinnerId !== undefined ? "✕ Perdeu nos penáltis" : "✕ Perdeu aos 90′"}
+            </div>
+          )}
+          <div className="rounded-xl border border-border bg-card p-3 text-center">
+            {!phaseComplete ? (
+              <div className="text-sm text-muted-foreground">A simular a partida… {Math.round(phaseElapsed / 10000 * 100)}%</div>
+            ) : match.finished ? (
+              <>
+                <div className="mb-2 text-sm font-black">⏱️ Resultado final — {shownScore.home}:{shownScore.away}</div>
+                <button className={btn} onClick={finishMatch}>Avançar jornada</button>
+              </>
+            ) : (
+              <div className="text-sm text-muted-foreground">A primeira parte terminou. Prepara as decisões para o intervalo.</div>
+            )}
           </div>
         </div>
       )}
