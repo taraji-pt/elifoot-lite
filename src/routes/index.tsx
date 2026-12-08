@@ -1076,16 +1076,10 @@ function Squad({ state, team, onPlayerClick }: { state: GameState; team: Team; o
   const { setLineup } = useGame();
   const formations = FORMATION_GROUPS;
   const selectedFormation = team.lineupFormation ?? { DEF: GAME_CONFIG.startingLineup.DEF, MED: GAME_CONFIG.startingLineup.MED, AV: GAME_CONFIG.startingLineup.AV };
-  const chooseFormation = (formation: typeof formations[number]) => {
-    const available = squad.filter((p) => (state.suspensions?.[p.id] ?? 0) <= 0);
-    const chosen = (["GR", "DEF", "MED", "AV"] as const).flatMap((position) =>
-      available.filter((p) => p.position === position).sort((a, b) => b.rating - a.rating)
-        .slice(0, position === "GR" ? 1 : formation[position]).map((p) => p.id),
-    );
-    setLineup(chosen, { DEF: formation.DEF, MED: formation.MED, AV: formation.AV });
-  };
   const squad = sortSquad(getPlayers(team.playerIds, state.players));
-  // Limpa da seleção qualquer suspenso que ainda exista em saves antigos.
+  const selectedFormationName = formations.flatMap((group) => group.formations).find(
+    (f) => f.DEF === selectedFormation.DEF && f.MED === selectedFormation.MED && f.AV === selectedFormation.AV,
+  )?.name ?? [selectedFormation.DEF, selectedFormation.MED, selectedFormation.AV].join("-");
   const activeLineup = team.lineup.filter((id) => (state.suspensions?.[id] ?? 0) <= 0);
   const counts = lineupCounts(activeLineup, state.players);
   const suspended = squad.filter((p) => (state.suspensions?.[p.id] ?? 0) > 0);
@@ -1094,6 +1088,14 @@ function Squad({ state, team, onPlayerClick }: { state: GameState; team: Team; o
     if (activeLineup.includes(p.id)) return false;
     return counts[p.position] >= (p.position === "GR" ? 1 : selectedFormation[p.position]);
   }).map((p) => p.id);
+  const chooseFormation = (formation: typeof formations[number]["formations"][number]) => {
+    const available = squad.filter((p) => (state.suspensions?.[p.id] ?? 0) <= 0);
+    const chosen = (["GR", "DEF", "MED", "AV"] as const).flatMap((position) =>
+      available.filter((p) => p.position === position).sort((a, b) => b.rating - a.rating)
+        .slice(0, position === "GR" ? 1 : formation[position]).map((p) => p.id),
+    );
+    setLineup(chosen, { DEF: formation.DEF, MED: formation.MED, AV: formation.AV });
+  };
   const toggle = (id: number) => {
     if ((state.suspensions?.[id] ?? 0) > 0) return;
     if (activeLineup.includes(id)) setLineup(activeLineup.filter((x) => x !== id));
@@ -1103,27 +1105,58 @@ function Squad({ state, team, onPlayerClick }: { state: GameState; team: Team; o
       setLineup([...activeLineup, id]);
     }
   };
+  const pitchRows: { position: Position; slots: number; label: string }[] = [
+    { position: "AV", slots: selectedFormation.AV, label: "Avançados" },
+    { position: "MED", slots: selectedFormation.MED, label: "Médios" },
+    { position: "DEF", slots: selectedFormation.DEF, label: "Defesas" },
+    { position: "GR", slots: 1, label: "Guarda-redes" },
+  ];
   return (
     <div className={card}>
+      <section aria-label="Resumo visual do onze" className="mb-3 rounded-lg border border-border/70 bg-background/30 p-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div><div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Onze inicial</div><div className="mt-0.5 text-lg font-black">{selectedFormationName}</div></div>
+          <div className="rounded-md border border-primary/40 bg-primary/10 px-3 py-1.5 text-sm font-bold">{activeLineup.length}/11 titulares</div>
+        </div>
+        <div className="mt-2 grid grid-cols-4 gap-1.5 text-center text-xs">
+          {([["GR", counts.GR, 1], ["DEF", counts.DEF, selectedFormation.DEF], ["MED", counts.MED, selectedFormation.MED], ["AV", counts.AV, selectedFormation.AV]] as [string, number, number][]).map(([label, count, total]) => (
+            <div key={label} className="rounded-md bg-muted/60 px-1.5 py-1.5"><div className="font-bold">{label}</div><div className="mt-0.5 font-mono-num text-muted-foreground">{count}/{total}</div></div>
+          ))}
+        </div>
+        <div className="mx-auto mt-3 max-w-md overflow-hidden rounded-xl border-2 border-emerald-700/70 bg-emerald-800 px-3 py-3 shadow-inner">
+          <div className="relative flex min-h-[218px] flex-col justify-between overflow-hidden rounded-md border border-white/35 bg-[linear-gradient(180deg,rgba(255,255,255,0.07),rgba(255,255,255,0.015))] py-2">
+            <div className="pointer-events-none absolute inset-x-0 top-1/2 border-t border-white/30" />
+            <div className="pointer-events-none absolute left-1/2 top-1/2 h-14 w-14 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/30" />
+            <div className="pointer-events-none absolute inset-x-[28%] top-0 h-5 border-x border-b border-white/25" />
+            <div className="pointer-events-none absolute inset-x-[28%] bottom-0 h-5 border-x border-t border-white/25" />
+            {pitchRows.map((row) => {
+              const chosen = squad.filter((p) => p.position === row.position && activeLineup.includes(p.id)).slice(0, row.slots);
+              return (
+                <div key={row.position} className="relative z-10 flex min-h-10 items-center justify-center gap-1 sm:gap-2" aria-label={row.label + ": " + chosen.length + " de " + row.slots}>
+                  {Array.from({ length: row.slots }, (_, index) => {
+                    const player = chosen[index];
+                    return <div key={row.position + "-" + (player?.id ?? index)} className="flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5">
+                      <span className={"flex h-7 w-7 items-center justify-center rounded-full border-2 text-[10px] font-black shadow-md sm:h-8 sm:w-8 " + (player ? "border-white bg-white text-emerald-950" : "border-dashed border-white/55 bg-black/15 text-white/60")}>{player ? player.position : "＋"}</span>
+                      <span className="max-w-full truncate text-[9px] font-semibold text-white drop-shadow sm:text-[10px]">{player ? player.name.trim().split(/\s+/).slice(-1)[0] : "Vazio"}</span>
+                    </div>;
+                  })}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        <p className="mt-2 text-center text-[11px] text-muted-foreground">Representação visual da formação seleccionada; não altera as instruções tácticas do jogo.</p>
+      </section>
       <div className="mb-3 rounded-lg border border-border/70 bg-background/20 p-3">
         <div className="mb-2 text-sm font-semibold">Formação táctica</div>
         <div className="grid gap-2 sm:grid-cols-3">
           {formations.map((group) => (
-            <div key={group.name} className={`rounded-lg border p-2.5 ${group.containerClass}`}>
-              <div className={`mb-2 text-xs font-semibold uppercase tracking-wide ${group.labelClass}`}>{group.name}</div>
+            <div key={group.name} className={"rounded-lg border p-2.5 " + group.containerClass}>
+              <div className={"mb-2 text-xs font-semibold uppercase tracking-wide " + group.labelClass}>{group.name}</div>
               <div className="flex flex-wrap gap-2">
                 {group.formations.map((formation) => {
                   const selected = selectedFormation.DEF === formation.DEF && selectedFormation.MED === formation.MED && selectedFormation.AV === formation.AV;
-                  return (
-                    <button
-                      key={formation.name}
-                      type="button"
-                      className={selected ? btn : `rounded-md border px-3 py-1.5 text-sm font-medium transition-colors ${group.buttonClass}`}
-                      onClick={() => chooseFormation(formation)}
-                    >
-                      {formation.name}
-                    </button>
-                  );
+                  return <button key={formation.name} type="button" aria-pressed={selected} className={selected ? btn : "rounded-md border px-3 py-1.5 text-sm font-medium transition-colors " + group.buttonClass} onClick={() => chooseFormation(formation)}>{formation.name}</button>;
                 })}
               </div>
             </div>
@@ -1132,47 +1165,26 @@ function Squad({ state, team, onPlayerClick }: { state: GameState; team: Team; o
         <p className="mt-2 text-xs text-muted-foreground">Escolhe uma formação para selecionar automaticamente os melhores jogadores disponíveis em cada posição. Podes depois ajustar o onze manualmente.</p>
       </div>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="text-sm">
-          Titulares disponíveis: <b>{counts.GR + counts.DEF + counts.MED + counts.AV}/11</b> · GR {counts.GR} · DEF {counts.DEF} · MED{" "}
-          {counts.MED} · AV {counts.AV}
-        </div>
-        <span className="text-xs text-muted-foreground">Clica num jogador para o pôr/tirar do onze. A formação define quantos DEF, MED e AV podes escolher.</span>
+        <div className="text-sm">Titulares disponíveis: <b>{activeLineup.length}/11</b> · GR {counts.GR} · DEF {counts.DEF} · MED {counts.MED} · AV {counts.AV}</div>
+        <span className="text-xs text-muted-foreground">Selecciona a linha do jogador para o pôr/tirar do onze. Usa ⓘ para abrir a ficha.</span>
       </div>
-      {suspended.length > 0 && (
-        <div className="mb-3 rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-300">
-          🟥 Suspensos para o próximo jogo: <b>{suspended.map((p) => p.name).join(", ")}</b>
-        </div>
-      )}
+      {suspended.length > 0 && <div className="mb-3 rounded-md border border-red-500/50 bg-red-500/10 px-3 py-2 text-sm font-medium text-red-800 dark:text-red-200">🟥 Suspensos para o próximo jogo: <b>{suspended.map((p) => p.name).join(", ")}</b></div>}
       <div className="space-y-3">
         {(["GR", "DEF", "MED", "AV"] as const).map((position) => {
           const players = squad.filter((p) => p.position === position);
           const label = position === "GR" ? "Guarda-redes" : position === "DEF" ? "Defesas" : position === "MED" ? "Médios" : "Avançados";
           return (
             <div key={position} className="rounded-lg border border-border/70 bg-background/20 p-2.5">
-              <div className="mb-1.5 flex items-center justify-between px-1 text-sm font-semibold">
-                <span>{label}</span>
-                <span className="text-xs font-normal text-muted-foreground">{players.length}</span>
-              </div>
-              <PlayerTable
-                players={players}
-                highlight={team.lineup.filter((id) => (state.suspensions?.[id] ?? 0) <= 0)}
-                disabledIds={disabledIds}
-                onPlayerClick={onPlayerClick}
-                onClick={toggle}
-                action={(p) => {
-                  const yellows = state.yellowCards?.[p.id] ?? 0;
-                  const status = state.suspensions?.[p.id]
-                    ? "🟥 Suspenso"
-                    : team.lineup.includes(p.id)
-                      ? "Titular"
-                      : "";
-                  return (
-                    <span className="inline-flex items-center gap-2">
-                      {yellows > 0 && <span className="font-mono-num text-yellow-600 dark:text-yellow-400">🟨 {yellows}/5</span>}                      {status}
-                    </span>
-                  );
-                }}
-              />
+              <div className="mb-1.5 flex items-center justify-between px-1 text-sm font-semibold"><span>{label}</span><span className="text-xs font-normal text-muted-foreground">{players.length}</span></div>
+              <PlayerTable players={players} highlight={activeLineup} disabledIds={disabledIds} onPlayerClick={onPlayerClick} onClick={toggle} action={(p) => {
+                const yellows = state.yellowCards?.[p.id] ?? 0;
+                const isSuspended = (state.suspensions?.[p.id] ?? 0) > 0;
+                const isStarter = activeLineup.includes(p.id);
+                return <span className="inline-flex items-center gap-1.5">
+                  {yellows > 0 && <span className="whitespace-nowrap rounded bg-yellow-500/15 px-1.5 py-0.5 font-mono-num text-[10px] font-bold text-yellow-800 dark:text-yellow-200">🟨 {yellows}/5</span>}
+                  <span className={"whitespace-nowrap rounded px-1.5 py-0.5 text-[10px] font-extrabold " + (isSuspended ? "bg-red-600 text-white" : isStarter ? "bg-emerald-700 text-white dark:bg-emerald-500 dark:text-emerald-950" : "bg-slate-200 text-slate-800 dark:bg-slate-700 dark:text-slate-100")}>{isSuspended ? "SUSPENSO" : isStarter ? "TITULAR" : "SUPLENTE"}</span>
+                </span>;
+              }} />
             </div>
           );
         })}
@@ -1182,13 +1194,7 @@ function Squad({ state, team, onPlayerClick }: { state: GameState; team: Team; o
 }
 
 function PlayerTable({
-  players,
-  highlight = [],
-  onClick,
-  action,
-  disabledIds = [],
-  redCardIds = [],
-  onPlayerClick,
+  players, highlight = [], onClick, action, disabledIds = [], redCardIds = [], onPlayerClick,
 }: {
   players: Player[];
   highlight?: number[];
@@ -1202,50 +1208,22 @@ function PlayerTable({
   const sentOff = new Set(redCardIds);
   return (
     <table className="w-full table-fixed text-sm">
-      <colgroup>
-        <col className="w-[6%]" />
-        <col className="w-[38%]" />
-        <col className="w-[14%]" />
-        <col className="w-[12%]" />
-        <col className="w-[17%]" />
-        <col className="w-[13%]" />
-      </colgroup>
-      <thead className="text-left text-xs text-muted-foreground">
-        <tr>
-          <th className="py-1">Pos</th>
-          <th>Nome</th>
-          <th>Nac.</th>
-          <th className="text-left">Rating</th>
-          <th className="text-right">Valor</th>
-          <th />
-        </tr>
-      </thead>
+      <colgroup><col className="w-[6%]" /><col className="w-[38%]" /><col className="w-[14%]" /><col className="w-[12%]" /><col className="w-[17%]" /><col className="w-[13%]" /></colgroup>
+      <thead className="text-left text-xs text-muted-foreground"><tr><th className="py-1">Pos</th><th>Nome</th><th>Nac.</th><th className="text-left">Rating</th><th className="text-right">Valor</th><th /></tr></thead>
       <tbody>
-        {players.map((p) => (
-          <tr
-            key={p.id}
-            onClick={() => {
-              if (!disabled.has(p.id)) onClick?.(p.id);
-            }}
-            className={`border-t border-border ${sentOff.has(p.id) ? "bg-red-500/10 text-red-700 dark:text-red-300" : disabled.has(p.id) ? "cursor-not-allowed bg-muted/60 text-muted-foreground opacity-60" : onClick ? "cursor-pointer hover:bg-accent" : ""} ${
-              highlight.includes(p.id) && !sentOff.has(p.id) ? "bg-primary/10" : ""
-            }`}
-          >
-            <td className="py-1.5 font-mono-num text-xs">{p.position}</td>
-            <td className="truncate">{p.name}</td>
-            <td><Flag code={p.nationality} /></td>
-            <td className="text-left font-mono-num">{p.rating}</td>
-            <td className="text-right font-mono-num text-muted-foreground">{formatMoney(p.transferValue)}</td>
-            <td className="pl-2 text-right text-xs text-primary">
-              <div className="flex items-center justify-end gap-1">
-                {action?.(p)}
-                {onPlayerClick && (
-                  <button type="button" className="rounded px-1.5 py-0.5 text-muted-foreground hover:bg-accent hover:text-foreground" title={`Ver ficha de ${p.name}`} aria-label={`Ver ficha de ${p.name}`} onClick={(event) => { event.stopPropagation(); onPlayerClick(p.id); }}>ⓘ</button>
-                )}
-              </div>
-            </td>
-          </tr>
-        ))}
+        {players.map((p) => {
+          const isDisabled = disabled.has(p.id);
+          const isStarter = highlight.includes(p.id);
+          const isSentOff = sentOff.has(p.id);
+          return <tr key={p.id} role={onClick ? "button" : undefined} tabIndex={onClick && !isDisabled ? 0 : undefined} aria-pressed={onClick ? isStarter : undefined} aria-disabled={onClick ? isDisabled : undefined}
+            aria-label={onClick ? p.name + ", " + (isSentOff ? "expulso" : isDisabled ? "indisponível" : isStarter ? "titular; activar para retirar do onze" : "suplente; activar para incluir no onze") : undefined}
+            onClick={() => { if (!isDisabled) onClick?.(p.id); }}
+            onKeyDown={(event) => { if (event.target !== event.currentTarget || isDisabled) return; if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onClick?.(p.id); } }}
+            className={"border-t border-border " + (onClick && !isDisabled ? "cursor-pointer outline-none transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary " : "") + (isSentOff ? "bg-red-500/15 text-red-800 dark:text-red-200" : isDisabled ? "cursor-not-allowed bg-red-500/5 text-muted-foreground" : isStarter ? "bg-emerald-500/10" : "bg-transparent")}>
+            <td className="py-2 font-mono-num text-xs">{p.position}</td><td className="truncate font-semibold">{p.name}</td><td><Flag code={p.nationality} /></td><td className="text-left font-mono-num">{p.rating}</td><td className="text-right font-mono-num text-xs text-muted-foreground">{formatMoney(p.transferValue)}</td>
+            <td className="pl-1 text-right text-xs"><div className="flex items-center justify-end gap-1">{action?.(p)}{onPlayerClick && <button type="button" className="rounded-md border border-border bg-card px-1.5 py-1 font-bold text-foreground hover:border-primary hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" title={"Ver ficha de " + p.name} aria-label={"Ver ficha de " + p.name} onClick={(event) => { event.stopPropagation(); onPlayerClick(p.id); }}>ⓘ</button>}</div></td>
+          </tr>;
+        })}
       </tbody>
     </table>
   );
