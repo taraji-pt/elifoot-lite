@@ -578,6 +578,19 @@ function Game({ state }: { state: GameState }) {
   const team = userTeam(state);
   const stadiumBackground = stadiumImageSrc(team);
   const activeTab: Tab = state.match ? "jogo" : tab;
+  const standingsRows = computeStandings(state.leagues[team.division] ?? [], divisionTeamIds(state, team.division));
+  const userStandingIndex = standingsRows.findIndex((row) => row.teamId === team.id);
+  const careerStanding = userStandingIndex >= 0
+    ? { position: userStandingIndex + 1, points: standingsRows[userStandingIndex].points }
+    : null;
+  const upcomingFixture = userFixture(state);
+  const upcomingCupTie = userCupTie(state);
+  const nextIsCup = Boolean(upcomingCupTie && upcomingFixture && upcomingFixture.homeGoals !== null && upcomingFixture.awayGoals !== null);
+  const nextHomeId = nextIsCup ? upcomingCupTie!.homeId : upcomingFixture?.homeId;
+  const nextAwayId = nextIsCup ? upcomingCupTie!.awayId : upcomingFixture?.awayId;
+  const nextOpponentId = nextHomeId === team.id ? nextAwayId : nextAwayId === team.id ? nextHomeId : undefined;
+  const nextOpponent = nextOpponentId === undefined ? null : state.teams[nextOpponentId] ?? null;
+  const nextIsHome = nextHomeId === team.id;
 
   return (
     <div className="relative min-h-screen">
@@ -624,47 +637,53 @@ function Game({ state }: { state: GameState }) {
               : "rgba(0,0,0,0.35)",
           }}
         />
-        <div className="relative flex flex-wrap items-center justify-between gap-3">
-          <div className="flex min-w-0 items-center gap-4">
-            <button
-              type="button"
-              className="rounded-xl bg-black/20 p-1.5 shadow-md ring-1 ring-white/15"
-              onClick={() => setStadiumOpen(true)}
-              aria-label={`Ver estádio de ${team.name}`}
-            >
-              <TeamBadge team={team} size={52} />
-            </button>
-            <div className="min-w-0 text-white drop-shadow-[0_2px_3px_rgba(0,0,0,0.75)]">
-              <div className="font-club-name text-2xl font-semibold leading-none tracking-tight sm:text-3xl">
-                {team.name}
-                {team.founded ? <span className="ml-2 text-sm font-medium text-white/85" style={{ fontFamily: '"Zen Kaku Gothic New", system-ui, sans-serif' }}>· Fundado em {team.founded}</span> : null}
-              </div>
-              <div className="mt-1.5 text-sm font-medium text-white/85">
-                Época {seasonLabel(state.seasonYear)} · {divisionLabel(team.division)} · Jornada {state.round}/
-                {totalRounds(state)} · Rating {teamRating(team, state.players)}
+        <div className="relative space-y-3">
+          <div className="flex min-w-0 items-center justify-between gap-3">
+            <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+              <button
+                type="button"
+                className="shrink-0 rounded-xl bg-black/25 p-2 shadow-md ring-1 ring-white/25"
+                onClick={() => setStadiumOpen(true)}
+                aria-label={`Ver estádio de ${team.name}`}
+              >
+                <TeamBadge team={team} size={58} />
+              </button>
+              <div className="min-w-0 text-white drop-shadow-[0_2px_3px_rgba(0,0,0,0.75)]">
+                <div className="font-club-name text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
+                  {team.name}
+                </div>
+                {team.founded ? <div className="mt-0.5 text-xs font-medium text-white/80">Fundado em {team.founded}</div> : null}
               </div>
             </div>
+            <details className="relative shrink-0 text-white">
+              <summary className="cursor-pointer list-none rounded-lg border border-white/25 bg-black/25 px-3 py-2 text-sm font-semibold shadow-sm hover:bg-black/35 focus:outline-none focus:ring-2 focus:ring-white/70">
+                ☰ <span className="hidden sm:inline">Gestão</span>
+              </summary>
+              <div className="absolute right-0 top-full z-30 mt-2 min-w-44 rounded-lg border border-border bg-card p-1.5 text-foreground shadow-xl">
+                <button className="w-full rounded-md px-3 py-2 text-left text-sm hover:bg-accent" onClick={save}>Guardar carreira</button>
+                <button className="w-full rounded-md px-3 py-2 text-left text-sm hover:bg-accent" onClick={() => setShowCareerImageSettings(true)}>Imagem da carreira</button>
+                <div className="my-1 border-t border-border" />
+                <button className="w-full rounded-md px-3 py-2 text-left text-sm text-destructive hover:bg-destructive/10" onClick={() => confirm("Apagar o jogo e começar de novo?") && deleteSave()}>Novo jogo</button>
+              </div>
+            </details>
           </div>
-          <div className="flex items-center gap-2">
-            <span className="rounded-md bg-black/25 px-2.5 py-1 font-mono-num text-sm font-semibold text-white shadow-sm">
-              {formatMoney(team.budget)}
-            </span>
-            <button
-              className="rounded-md border border-white/20 bg-white/15 px-3 py-1.5 text-sm font-semibold text-white backdrop-blur-sm hover:bg-white/25"
-              onClick={() => setShowCareerImageSettings(true)}
-              title="Imagem da carreira"
-            >
-              📷
-            </button>
-            <button className="rounded-md border border-white/20 bg-white/15 px-3 py-1.5 text-sm font-semibold text-white backdrop-blur-sm hover:bg-white/25" onClick={save}>
-              Guardar
-            </button>
-            <button
-              className="rounded-md border border-white/20 bg-white/15 px-3 py-1.5 text-sm font-semibold text-white backdrop-blur-sm hover:bg-white/25"
-              onClick={() => confirm("Apagar o jogo e começar de novo?") && deleteSave()}
-            >
-              Novo jogo
-            </button>
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-white drop-shadow-sm sm:text-sm">
+            <span className="rounded-md bg-black/25 px-2.5 py-1.5">Época {seasonLabel(state.seasonYear)}</span>
+            <span className="rounded-md bg-black/25 px-2.5 py-1.5">{divisionLabel(team.division)}</span>
+            <span className="rounded-md bg-black/25 px-2.5 py-1.5">Jornada {state.round}/{totalRounds(state)}</span>
+            <span className="rounded-md bg-black/25 px-2.5 py-1.5">Rating {teamRating(team, state.players)}</span>
+            <span className="rounded-md bg-black/25 px-2.5 py-1.5">Orçamento {formatMoney(team.budget)}</span>
+            {careerStanding && <span className="rounded-md bg-white/20 px-2.5 py-1.5 ring-1 ring-white/20">{careerStanding.position}.º · {careerStanding.points} pts</span>}
+          </div>
+          <div className="flex flex-wrap items-center gap-2 rounded-lg border border-white/15 bg-black/20 px-3 py-2 text-sm text-white shadow-sm">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-white/70">Próximo jogo</span>
+            {nextOpponent ? (
+              <>
+                <span className="font-semibold">{nextOpponent.name}</span>
+                <span className="rounded bg-white/15 px-2 py-0.5 text-xs font-bold">{nextIsHome ? "CASA" : "FORA"}</span>
+                <span className="text-xs text-white/75">{nextIsCup ? "Taça" : "Liga"}</span>
+              </>
+            ) : <span className="text-white/75">Sem jogo agendado</span>}
           </div>
         </div>
       </header>
@@ -676,17 +695,30 @@ function Game({ state }: { state: GameState }) {
         />
       )}
 
-      <nav className="mt-4 flex flex-wrap gap-1">
-        {TABS.map(([id, label]) => (
-          <button
-            key={id}
-            disabled={Boolean(state.match) && id !== "jogo"}
-            onClick={() => setTab(id)}
-            className={activeTab === id ? btn : btn2}
-          >
-            {label}
-          </button>
-        ))}
+      <nav aria-label="Navegação da carreira" className="mt-4 -mx-1 overflow-x-auto overscroll-x-contain px-1 pb-2">
+        <div className="flex w-max min-w-full gap-1.5">
+          {TABS.map(([id, label]) => {
+            const selected = activeTab === id;
+            const locked = Boolean(state.match) && id !== "jogo";
+            return (
+              <button
+                key={id}
+                type="button"
+                disabled={locked}
+                aria-current={selected ? "page" : undefined}
+                aria-disabled={locked}
+                title={locked ? "Disponível após terminar o jogo" : undefined}
+                onClick={() => setTab(id)}
+                className={selected
+                  ? "relative shrink-0 rounded-lg border-2 border-primary bg-primary px-4 py-2.5 text-sm font-extrabold text-primary-foreground shadow-md ring-2 ring-primary/25"
+                  : "shrink-0 rounded-lg border border-border bg-card/90 px-4 py-2.5 text-sm font-semibold text-muted-foreground transition-colors hover:border-primary/60 hover:bg-accent hover:text-foreground disabled:cursor-not-allowed disabled:opacity-35"}
+              >
+                {label}
+                {locked && <span className="ml-1.5 text-[10px]" aria-hidden="true">🔒</span>}
+              </button>
+            );
+          })}
+        </div>
       </nav>
 
       {message && (
