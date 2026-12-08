@@ -642,7 +642,7 @@ function Game({ state }: { state: GameState }) {
             type="button"
             className="flex w-[76px] shrink-0 self-stretch items-center justify-center rounded-xl bg-black/25 px-2 shadow-md ring-1 ring-white/25 sm:w-[104px]"
             onClick={() => setStadiumOpen(true)}
-            aria-label={\`Ver estádio de \${team.name}\`}
+            aria-label={`Ver estádio de ${team.name}`}
           >
             <TeamBadge team={team} size={82} />
           </button>
