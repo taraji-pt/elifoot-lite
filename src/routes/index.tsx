@@ -396,6 +396,16 @@ function StadiumModal({ team, onClose }: { team: Team; onClose: () => void }) {
 function MatchStadium({ team, imageSrc, onClick }: { team: Team; imageSrc: string; onClick: () => void }) {
   const stadium = team.stadium?.trim();
   const city = team.city?.trim();
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
+  const [previewPosition, setPreviewPosition] = useState<{ top: number; left: number } | null>(null);
+  const showPreview = () => {
+    const rect = buttonRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    setPreviewPosition({
+      top: Math.min(rect.bottom + 8, window.innerHeight - 150),
+      left: Math.max(8, Math.min(rect.left + rect.width / 2 - 128, window.innerWidth - 264)),
+    });
+  };
   if (!stadium && !city) return null;
   return (
     <>
@@ -407,19 +417,20 @@ function MatchStadium({ team, imageSrc, onClick }: { team: Team; imageSrc: strin
         </div>
       )}
       <div className="relative z-10">
-        <button type="button" className="group relative mx-auto inline-flex items-center justify-center gap-2 rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50" onClick={onClick} title={stadium ? `Ver fotografia de ${stadium}` : `Ver localização de ${city}`}>
+        <button ref={buttonRef} type="button" className="group relative mx-auto inline-flex items-center justify-center gap-2 rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50" onClick={onClick} onMouseEnter={showPreview} onMouseLeave={() => setPreviewPosition(null)} onFocus={showPreview} onBlur={() => setPreviewPosition(null)} title={stadium ? `Ver fotografia de ${stadium}` : `Ver localização de ${city}`}>
           <span aria-hidden="true">🏟️</span>
           {stadium && <span className="font-medium">{stadium}</span>}
           {stadium && city && <span>·</span>}
           {city && <span>{city}</span>}
-          {imageSrc && (
-            <span className="pointer-events-none absolute left-1/2 top-full z-30 mt-2 w-64 -translate-x-1/2 translate-y-1 rounded-lg border border-white/15 bg-black/90 p-1 opacity-0 shadow-2xl transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
-              <img src={imageSrc} alt={stadium || `Estádio de ${team.name}`} className="h-32 w-full rounded-md object-cover" />
-              <span className="block px-2 py-1 text-left text-xs text-white/85">{stadium || team.name}</span>
-            </span>
-          )}
         </button>
       </div>
+      {imageSrc && previewPosition && createPortal(
+        <div className="pointer-events-none fixed z-[99999] w-64 rounded-lg border border-white/15 bg-black/95 p-1 shadow-2xl" style={{ top: previewPosition.top, left: previewPosition.left }}>
+          <img src={imageSrc} alt={stadium || `Estádio de ${team.name}`} className="h-32 w-full rounded-md object-cover" />
+          <span className="block px-2 py-1 text-left text-xs text-white/85">{stadium || team.name}</span>
+        </div>,
+        document.body,
+      )}
     </>
   );
 }
@@ -1562,9 +1573,9 @@ function Match({ state, onPlayerClick }: { state: GameState; onPlayerClick: (pla
           <div className="mt-1 text-[10px] text-muted-foreground">{halftime ? "Primeira parte concluída" : match.finished && phaseComplete ? "Partida concluída" : Math.round(phaseElapsed / 10000 * 100) + "% desta parte"}</div>
         </div>
       </div>
-      {flashEvent && (
-        <div className={"mt-3 rounded-lg px-3 py-2 text-sm font-black " + (parseEvent(flashEvent).kind === "R" ? "bg-red-500/15 text-red-600 dark:text-red-400" : "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400")}>
-          {parseEvent(flashEvent).kind === "R" ? "🟥 EXPULSÃO" : "⚽ GOLO"} · {parseEvent(flashEvent).text.replace(/^[^:]+:\s*/, "")}
+      {flashEvent && parseEvent(flashEvent).kind === "G" && (
+        <div className="mt-3 rounded-lg bg-emerald-500/15 px-3 py-2 text-sm font-black text-emerald-600 dark:text-emerald-400">
+          ⚽ GOLO · {parseEvent(flashEvent).text.replace(/^[^:]+:\s*/, "")}
         </div>
       )}
     </div>
