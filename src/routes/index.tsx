@@ -637,60 +637,60 @@ function Game({ state }: { state: GameState }) {
               : "rgba(0,0,0,0.35)",
           }}
         />
-        <div className="relative space-y-3">
-          <div className="flex min-w-0 items-center justify-between gap-3">
-            <div className="flex min-w-0 items-center gap-3 sm:gap-4">
-              <button
-                type="button"
-                className="shrink-0 rounded-xl bg-black/25 p-2 shadow-md ring-1 ring-white/25"
-                onClick={() => setStadiumOpen(true)}
-                aria-label={`Ver estádio de ${team.name}`}
-              >
-                <TeamBadge team={team} size={58} />
-              </button>
+        <div className="relative flex items-stretch gap-3 sm:gap-4">
+          <button
+            type="button"
+            className="flex w-[76px] shrink-0 self-stretch items-center justify-center rounded-xl bg-black/25 px-2 shadow-md ring-1 ring-white/25 sm:w-[104px]"
+            onClick={() => setStadiumOpen(true)}
+            aria-label={\`Ver estádio de \${team.name}\`}
+          >
+            <TeamBadge team={team} size={82} />
+          </button>
+          <div className="min-w-0 flex-1 space-y-3">
+            <div className="flex min-w-0 items-start justify-between gap-3">
               <div className="min-w-0 text-white drop-shadow-[0_2px_3px_rgba(0,0,0,0.75)]">
                 <div className="font-club-name text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
                   {team.name}
                 </div>
                 {team.founded ? <div className="mt-0.5 text-xs font-medium text-white/80">Fundado em {team.founded}</div> : null}
               </div>
+              <details className="relative shrink-0 text-white">
+                <summary className="cursor-pointer list-none rounded-lg border border-white/25 bg-black/25 px-3 py-2 text-sm font-semibold shadow-sm hover:bg-black/35 focus:outline-none focus:ring-2 focus:ring-white/70">
+                  ☰ <span className="hidden sm:inline">Gestão</span>
+                </summary>
+                <div className="absolute right-0 top-full z-30 mt-2 min-w-44 rounded-lg border border-border bg-card p-1.5 text-foreground shadow-xl">
+                  <button className="w-full rounded-md px-3 py-2 text-left text-sm hover:bg-accent" onClick={save}>Guardar carreira</button>
+                  <button className="w-full rounded-md px-3 py-2 text-left text-sm hover:bg-accent" onClick={() => setShowCareerImageSettings(true)}>Imagem da carreira</button>
+                  <div className="my-1 border-t border-border" />
+                  <button
+                    className="w-full rounded-md px-3 py-2 text-left text-sm text-destructive hover:bg-destructive/10 disabled:cursor-not-allowed disabled:opacity-40"
+                    disabled={Boolean(state.match)}
+                    title={state.match ? "Termina a partida antes de iniciar um novo jogo" : undefined}
+                    onClick={() => confirm("Apagar o jogo e começar de novo?") && deleteSave()}
+                  >
+                    Novo jogo
+                  </button>
+                </div>
+              </details>
             </div>
-            <details className="relative shrink-0 text-white">
-              <summary className="cursor-pointer list-none rounded-lg border border-white/25 bg-black/25 px-3 py-2 text-sm font-semibold shadow-sm hover:bg-black/35 focus:outline-none focus:ring-2 focus:ring-white/70">
-                ☰ <span className="hidden sm:inline">Gestão</span>
-              </summary>
-              <div className="absolute right-0 top-full z-30 mt-2 min-w-44 rounded-lg border border-border bg-card p-1.5 text-foreground shadow-xl">
-                <button className="w-full rounded-md px-3 py-2 text-left text-sm hover:bg-accent" onClick={save}>Guardar carreira</button>
-                <button className="w-full rounded-md px-3 py-2 text-left text-sm hover:bg-accent" onClick={() => setShowCareerImageSettings(true)}>Imagem da carreira</button>
-                <div className="my-1 border-t border-border" />
-                <button
-                  className="w-full rounded-md px-3 py-2 text-left text-sm text-destructive hover:bg-destructive/10 disabled:cursor-not-allowed disabled:opacity-40"
-                  disabled={Boolean(state.match)}
-                  title={state.match ? "Termina a partida antes de iniciar um novo jogo" : undefined}
-                  onClick={() => confirm("Apagar o jogo e começar de novo?") && deleteSave()}
-                >
-                  Novo jogo
-                </button>
-              </div>
-            </details>
-          </div>
-          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-white drop-shadow-sm sm:text-sm">
-            <span className="rounded-md bg-black/25 px-2.5 py-1.5">Época {seasonLabel(state.seasonYear)}</span>
-            <span className="rounded-md bg-black/25 px-2.5 py-1.5">{divisionLabel(team.division)}</span>
-            <span className="rounded-md bg-black/25 px-2.5 py-1.5">Jornada {state.round}/{totalRounds(state)}</span>
-            <span className="rounded-md bg-black/25 px-2.5 py-1.5">Rating {teamRating(team, state.players)}</span>
-            <span className="rounded-md bg-black/25 px-2.5 py-1.5">Orçamento {formatMoney(team.budget)}</span>
-            {careerStanding && <span className="rounded-md bg-white/20 px-2.5 py-1.5 ring-1 ring-white/20">{careerStanding.position}.º · {careerStanding.points} pts</span>}
-          </div>
-          <div className="flex flex-wrap items-center gap-2 rounded-lg border border-white/15 bg-black/20 px-3 py-2 text-sm text-white shadow-sm">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-white/70">Próximo jogo</span>
-            {nextOpponent ? (
-              <>
-                <span className="font-semibold">{nextOpponent.name}</span>
-                <span className="rounded bg-white/15 px-2 py-0.5 text-xs font-bold">{nextIsHome ? "CASA" : "FORA"}</span>
-                <span className="text-xs text-white/75">{nextIsCup ? "Taça" : "Liga"}</span>
-              </>
-            ) : <span className="text-white/75">Sem jogo agendado</span>}
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-white drop-shadow-sm sm:text-sm">
+              <span className="rounded-md bg-black/25 px-2.5 py-1.5">Época {seasonLabel(state.seasonYear)}</span>
+              <span className="rounded-md bg-black/25 px-2.5 py-1.5">{divisionLabel(team.division)}</span>
+              <span className="rounded-md bg-black/25 px-2.5 py-1.5">Jornada {state.round}/{totalRounds(state)}</span>
+              <span className="rounded-md bg-black/25 px-2.5 py-1.5">Rating {teamRating(team, state.players)}</span>
+              <span className="rounded-md bg-black/25 px-2.5 py-1.5">Orçamento {formatMoney(team.budget)}</span>
+              {careerStanding && <span className="rounded-md bg-white/20 px-2.5 py-1.5 ring-1 ring-white/20">{careerStanding.position}.º · {careerStanding.points} pts</span>}
+            </div>
+            <div className="flex flex-wrap items-center gap-2 rounded-lg border border-white/15 bg-black/20 px-3 py-2 text-sm text-white shadow-sm">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-white/70">Próximo jogo</span>
+              {nextOpponent ? (
+                <>
+                  <span className="font-semibold">{nextOpponent.name}</span>
+                  <span className="rounded bg-white/15 px-2 py-0.5 text-xs font-bold">{nextIsHome ? "CASA" : "FORA"}</span>
+                  <span className="text-xs text-white/75">{nextIsCup ? "Taça" : "Liga"}</span>
+                </>
+              ) : <span className="text-white/75">Sem jogo agendado</span>}
+            </div>
           </div>
         </div>
       </header>
