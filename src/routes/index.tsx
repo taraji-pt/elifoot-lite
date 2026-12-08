@@ -610,7 +610,7 @@ function Game({ state }: { state: GameState }) {
 
       <div className="relative z-10 mx-auto max-w-5xl px-4 py-6">
         <header
-        className="relative overflow-hidden rounded-xl border border-white/10 px-4 py-3 shadow-lg sm:px-5"
+        className="relative overflow-visible rounded-xl border border-white/10 px-4 py-3 shadow-lg sm:px-5"
         style={{          background: `linear-gradient(110deg, ${team.primaryColor} 0%, ${team.primaryColor} 38%, ${team.secondaryColor} 100%)`,
         }}
       >
@@ -658,7 +658,7 @@ function Game({ state }: { state: GameState }) {
                 <summary className="cursor-pointer list-none rounded-lg border border-white/25 bg-black/25 px-3 py-2 text-sm font-semibold shadow-sm hover:bg-black/35 focus:outline-none focus:ring-2 focus:ring-white/70">
                   ☰ <span className="hidden sm:inline">Gestão</span>
                 </summary>
-                <div className="absolute right-0 top-full z-30 mt-2 min-w-44 rounded-lg border border-border bg-card p-1.5 text-foreground shadow-xl">
+                <div className="absolute right-0 top-full z-50 mt-2 min-w-44 rounded-lg border border-border bg-card p-1.5 text-foreground shadow-xl">
                   <button className="w-full rounded-md px-3 py-2 text-left text-sm hover:bg-accent" onClick={save}>Guardar carreira</button>
                   <button className="w-full rounded-md px-3 py-2 text-left text-sm hover:bg-accent" onClick={() => setShowCareerImageSettings(true)}>Imagem da carreira</button>
                   <div className="my-1 border-t border-border" />
@@ -1632,7 +1632,7 @@ function Match({ state, onPlayerClick }: { state: GameState; onPlayerClick: (pla
   return (
     <div className="space-y-4">
       {stadiumOpen && <StadiumModal team={{ ...home, stadiumImage: home.stadiumImage?.trim() || loadDatabase().find((t) => t.id === home.id)?.stadiumImage || "" }} onClose={() => setStadiumOpen(false)} />}
-      <div className="relative isolate overflow-hidden rounded-xl border border-border bg-card p-3 sm:p-4">
+      <div className="relative isolate overflow-visible rounded-xl border border-border bg-card p-3 sm:p-4">
         <MatchStadium team={home} imageSrc={stadiumImageSrc({ ...home, stadiumImage: home.stadiumImage?.trim() || loadDatabase().find((t) => t.id === home.id)?.stadiumImage || "" })} onClick={() => setStadiumOpen(true)} />
       </div>
 
@@ -1650,7 +1650,6 @@ function Match({ state, onPlayerClick }: { state: GameState; onPlayerClick: (pla
             <div className="border-b border-border pb-3">
               <div className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Momento de decisão</div>
               <h2 className="mt-1 text-xl font-black">Prepara a segunda parte</h2>
-              <p className="mt-1 text-sm text-muted-foreground">Revê o onze, decide as substituições e define a orientação da equipa antes do recomeço.</p>
             </div>
             {substitutionPanel}
             {tacticalPanel}
