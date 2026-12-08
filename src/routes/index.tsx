@@ -2030,36 +2030,63 @@ function TopScorers({
         <span className="rounded-full border border-border bg-background/60 px-2.5 py-1 text-[10px] font-semibold text-muted-foreground">Liga + Taça</span>
       </div>
       {rows.length ? (
-        <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
-          {rows.map((row, i) => {
-            const leader = i === 0;
+        <div className="space-y-2">
+          {(() => {
+            const row = rows[0];
             return (
-              <article key={row.player.id} className={`relative flex min-w-0 items-center gap-3 overflow-hidden rounded-lg border p-3 ${leader ? "border-amber-500/50 bg-amber-500/10 shadow-sm sm:col-span-2 xl:col-span-1" : "border-border bg-background/40"}`}>
-                <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-mono-num text-sm font-black ${leader ? "bg-amber-500 text-white" : "bg-secondary text-muted-foreground"}`}>
-                  {leader ? "★" : i + 1}
-                </div>
+              <article className="relative flex min-w-0 items-center gap-4 overflow-hidden rounded-xl border border-amber-500/50 bg-gradient-to-r from-amber-500/15 to-amber-500/5 p-4 shadow-sm sm:p-5">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-amber-500 text-2xl font-black text-white shadow-sm">★</div>
                 <div className="min-w-0 flex-1">
-                  <div className="flex min-w-0 items-center gap-1.5">
-                    <Flag code={row.player.nationality} size={16} />
-                    <button type="button" className="truncate text-left text-sm font-bold hover:underline" onClick={() => setViewPlayerId(row.player.id)}>{row.player.name}</button>
+                  <div className="mb-1 text-[10px] font-black uppercase tracking-[0.16em] text-amber-700 dark:text-amber-300">Melhor marcador</div>
+                  <div className="flex min-w-0 items-center gap-2">
+                    <Flag code={row.player.nationality} size={20} />
+                    <button type="button" className="truncate text-left text-lg font-black hover:underline sm:text-xl" onClick={() => setViewPlayerId(row.player.id)}>{row.player.name}</button>
                   </div>
-                  <div className="mt-1 flex min-w-0 items-center gap-1.5 text-[10px] text-muted-foreground">
-                    <TeamBadge team={row.team} size={16} />
+                  <div className="mt-1 flex min-w-0 items-center gap-2 text-xs text-muted-foreground">
+                    <TeamBadge team={row.team} size={20} />
                     <span className="truncate">{row.team.name}</span>
                     <span>· {row.player.position}</span>
                   </div>
-                  <div className="mt-2 flex flex-wrap items-center gap-1">
-                    <span className="rounded bg-primary/10 px-1.5 py-0.5 text-[9px] font-semibold text-primary">Liga {row.league}</span>
-                    <span className="rounded bg-amber-500/10 px-1.5 py-0.5 text-[9px] font-semibold text-amber-700 dark:text-amber-300">Taça {row.cup}</span>
+                  <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-semibold">
+                    <span className="rounded-md bg-primary/10 px-2 py-1 text-primary">{row.league} na Liga</span>
+                    <span className="rounded-md bg-amber-500/15 px-2 py-1 text-amber-700 dark:text-amber-300">{row.cup} na Taça</span>
                   </div>
                 </div>
                 <div className="shrink-0 text-right">
-                  <div className={`font-mono-num text-2xl font-black leading-none ${leader ? "text-amber-600 dark:text-amber-300" : "text-primary"}`}>{row.total}</div>
-                  <div className="mt-1 text-[9px] font-bold uppercase tracking-wide text-muted-foreground">Golos</div>
+                  <div className="font-mono-num text-4xl font-black leading-none text-amber-600 dark:text-amber-300 sm:text-5xl">{row.total}</div>
+                  <div className="mt-1 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">Golos</div>
                 </div>
               </article>
             );
-          })}
+          })()}
+          {rows.slice(1).map((row, index) => (
+            <article key={row.player.id} className="flex min-w-0 items-center gap-3 rounded-lg border border-border bg-background/40 px-3 py-2.5">
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-secondary font-mono-num text-xs font-bold text-muted-foreground">{index + 2}</div>
+              <div className="min-w-0 flex-1">
+                <div className="flex min-w-0 items-center gap-1.5">
+                  <Flag code={row.player.nationality} size={16} />
+                  <button type="button" className="truncate text-left text-sm font-bold hover:underline" onClick={() => setViewPlayerId(row.player.id)}>{row.player.name}</button>
+                  <span className="shrink-0 text-[10px] text-muted-foreground">· {row.player.position}</span>
+                </div>
+                <div className="mt-0.5 flex min-w-0 items-center gap-1.5 text-[10px] text-muted-foreground">
+                  <TeamBadge team={row.team} size={15} />
+                  <span className="truncate">{row.team.name}</span>
+                </div>
+              </div>
+              <div className="hidden shrink-0 items-center gap-2 text-[10px] font-semibold sm:flex">
+                <span className="text-primary">{row.league} na Liga</span>
+                <span className="text-amber-700 dark:text-amber-300">{row.cup} na Taça</span>
+              </div>
+              <div className="w-12 shrink-0 text-right">
+                <div className="font-mono-num text-xl font-black leading-none">{row.total}</div>
+                <div className="mt-0.5 text-[9px] uppercase tracking-wide text-muted-foreground">Golos</div>
+              </div>
+              <div className="flex shrink-0 flex-col gap-0.5 text-[9px] font-semibold sm:hidden">
+                <span className="text-primary">{row.league} Liga</span>
+                <span className="text-amber-700 dark:text-amber-300">{row.cup} Taça</span>
+              </div>
+            </article>
+          ))}
         </div>
       ) : (
         <div className="rounded-md border border-dashed border-border px-3 py-5 text-center text-sm text-muted-foreground">Ainda não há golos registados nesta divisão.</div>
@@ -2153,9 +2180,15 @@ function Calendar({ state }: { state: GameState }) {
           <span className={`font-mono-num text-base font-black ${played ? "text-foreground" : "text-muted-foreground"}`}>{score}</span>
           {played && resultPill(getResult(entry), true)}
         </div>
-        <div className="min-w-0 text-right">
-          <div className={`truncate text-xs font-semibold ${homeId === team.id ? "text-primary" : "text-foreground"}`}>{home.name}</div>
-          <div className={`mt-1 truncate text-xs font-semibold ${awayId === team.id ? "text-primary" : "text-foreground"}`}>{away.name}</div>
+        <div className="min-w-0 space-y-1">
+          <div className={`flex min-w-0 items-center justify-end gap-1.5 text-right text-xs font-semibold ${homeId === team.id ? "text-primary" : "text-foreground"}`}>
+            <span className="truncate">{home.name}</span>
+            <TeamBadge team={home} size={18} />
+          </div>
+          <div className={`flex min-w-0 items-center justify-end gap-1.5 text-right text-xs font-semibold ${awayId === team.id ? "text-primary" : "text-foreground"}`}>
+            <span className="truncate">{away.name}</span>
+            <TeamBadge team={away} size={18} />
+          </div>
         </div>
       </div>
     );
