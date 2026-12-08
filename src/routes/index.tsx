@@ -621,33 +621,36 @@ function Game({ state }: { state: GameState }) {
 
       <div className="relative z-10 mx-auto max-w-5xl px-4 py-6">
         <header
-        className="relative overflow-visible rounded-xl border border-white/10 px-4 py-3 shadow-lg sm:px-5"
-        style={{          background: `linear-gradient(110deg, ${team.primaryColor} 0%, ${team.primaryColor} 38%, ${team.secondaryColor} 100%)`,
-        }}
-      >
-        {stadiumBackground && (
-          <img
-            src={stadiumBackground}
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 h-full w-[72%] object-cover object-center opacity-60"
+          className="relative overflow-visible rounded-xl border border-white/10 px-4 py-3 shadow-lg sm:px-5"
+        >
+        <div
+          className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl"
+          style={{ background: `linear-gradient(110deg, ${team.primaryColor} 0%, ${team.primaryColor} 38%, ${team.secondaryColor} 100%)` }}
+          aria-hidden="true"
+        >
+          {stadiumBackground && (
+            <img
+              src={stadiumBackground}
+              alt=""
+              className="absolute inset-y-0 right-0 h-full w-[72%] object-cover object-center opacity-60"
+              style={{
+                maskImage: "linear-gradient(to right, transparent 0%, black 34%, black 100%)",
+                WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 34%, black 100%)",
+              }}
+              onError={(e) => {
+                e.currentTarget.style.display = "none";
+              }}
+            />
+          )}
+          <div
+            className="absolute inset-0"
             style={{
-              maskImage: "linear-gradient(to right, transparent 0%, black 34%, black 100%)",
-              WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 34%, black 100%)",
-            }}
-            onError={(e) => {
-              e.currentTarget.style.display = "none";
+              background: stadiumBackground
+                ? `linear-gradient(90deg, ${team.primaryColor} 0%, ${team.primaryColor}D9 34%, ${team.primaryColor}66 61%, rgba(0,0,0,0.28) 100%)`
+                : "rgba(0,0,0,0.35)",
             }}
           />
-        )}
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background: stadiumBackground
-              ? `linear-gradient(90deg, ${team.primaryColor} 0%, ${team.primaryColor}D9 34%, ${team.primaryColor}66 61%, rgba(0,0,0,0.28) 100%)`
-              : "rgba(0,0,0,0.35)",
-          }}
-        />
+        </div>
         <div className="relative flex items-stretch gap-3 sm:gap-4">
           <button
             type="button"
