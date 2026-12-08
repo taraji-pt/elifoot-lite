@@ -1701,75 +1701,96 @@ function Standings({ state }: { state: GameState }) {
   const { promotionSpots, relegationSpots, numberOfDivisions } = GAME_CONFIG;
   const reserveCount = Object.values(state.teams).filter((t) => t.division === 0).length;
   const lastDivisionRelegationSpots = Math.min(relegationSpots, reserveCount);
+  const userIndex = rows.findIndex((r) => r.teamId === state.userTeamId);
+  const userRow = userIndex >= 0 ? rows[userIndex] : null;
+  const aboveRow = userIndex > 0 ? rows[userIndex - 1] : null;
+  const promotionRow = division > 1 && userIndex >= promotionSpots
+    ? rows[promotionSpots - 1]
+    : null;
   return (
     <div className={card}>
       <DivisionPicker value={division} onChange={setDivision} />
-      <table className="mt-3 w-full text-sm">
-        <thead className="text-left text-xs text-muted-foreground">
-          <tr>
-            <th>#</th><th>Equipa</th><th className="text-right">J</th><th className="text-right">V</th>
-            <th className="text-right">E</th><th className="text-right">D</th><th className="text-right">GM-GS</th>
-            <th className="text-right">Pts</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r, i) => {
-            const t = state.teams[r.teamId] as Team;
-            const isDivisionOneChampion = division === 1 && i === 0;
-            const up = division > 1 && i < promotionSpots;
-            const down =
-              division < numberOfDivisions
-                ? i >= rows.length - relegationSpots
-                : division === numberOfDivisions && lastDivisionRelegationSpots > 0 && i >= rows.length - lastDivisionRelegationSpots;
-            const rowClass = isDivisionOneChampion
-              ? "bg-[#DFD32B]/10"
-              : up
-                ? "bg-green-500/10 text-green-700 dark:text-green-300"
-                : down
-                  ? "bg-red-500/10 text-red-700 dark:text-red-300"
-                  : t.id === state.userTeamId
-                    ? "bg-primary/10"
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 rounded-md border border-border/70 bg-background/40 px-3 py-2 text-[11px] text-muted-foreground">
+        {division === 1 && <span className="inline-flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-sm bg-yellow-500" /> Campeão</span>}
+        {division > 1 && <span className="inline-flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-sm bg-green-500" /> Promoção</span>}
+        <span className="inline-flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-sm bg-red-500" /> Despromoção</span>
+      </div>
+      {userRow && (
+        <div className="mt-3 grid gap-2 sm:grid-cols-2">
+          {aboveRow && (
+            <div className="rounded-md border border-border bg-background/50 px-3 py-2 text-xs">
+              <span className="text-muted-foreground">Lugar imediatamente acima</span>
+              <div className="mt-0.5 font-semibold">{aboveRow.points - userRow.points} {aboveRow.points - userRow.points === 1 ? "ponto" : "pontos"} de diferença</div>
+            </div>
+          )}
+          {promotionRow && (
+            <div className="rounded-md border border-green-500/30 bg-green-500/5 px-3 py-2 text-xs">
+              <span className="text-muted-foreground">Próxima posição de promoção</span>
+              <div className="mt-0.5 font-semibold text-green-700 dark:text-green-300">{promotionRow.points - userRow.points} {promotionRow.points - userRow.points === 1 ? "ponto" : "pontos"} para alcançar</div>
+            </div>
+          )}
+        </div>
+      )}
+      <div className="mt-3 overflow-x-auto">
+        <table className="w-full min-w-[420px] text-sm">
+          <thead className="text-left text-[11px] text-muted-foreground">
+            <tr>
+              <th className="w-10 pb-2">#</th>
+              <th className="pb-2">Equipa</th>
+              <th className="hidden pb-2 text-right sm:table-cell">J</th>
+              <th className="hidden pb-2 text-right sm:table-cell">V</th>
+              <th className="hidden pb-2 text-right sm:table-cell">E</th>
+              <th className="hidden pb-2 text-right sm:table-cell">D</th>
+              <th className="pb-2 text-right">GM-GS</th>
+              <th className="w-14 pb-2 text-right">Pts</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r, i) => {
+              const t = state.teams[r.teamId] as Team;
+              const isUser = t.id === state.userTeamId;
+              const isDivisionOneChampion = division === 1 && i === 0;
+              const up = division > 1 && i < promotionSpots;
+              const down =
+                division < numberOfDivisions
+                  ? i >= rows.length - relegationSpots
+                  : division === numberOfDivisions && lastDivisionRelegationSpots > 0 && i >= rows.length - lastDivisionRelegationSpots;
+              const zoneClass = isDivisionOneChampion
+                ? "bg-yellow-500/10"
+                : up
+                  ? "bg-green-500/10"
+                  : down
+                    ? "bg-red-500/10"
                     : "";
-            const positionClass = isDivisionOneChampion
-              ? "text-[#DFD32B] font-bold"
-              : up
-                ? "text-green-700 dark:text-green-300 font-bold"
-                : down
-                  ? "text-red-700 dark:text-red-300 font-bold"
-                  : "";
-            const teamClass = isDivisionOneChampion
-              ? "text-[#DFD32B] font-semibold"
-              : up
-                ? "text-green-700 dark:text-green-300 font-semibold"
-                : down
-                  ? "text-red-700 dark:text-red-300 font-semibold"
-                  : "";
-            return (
-              <tr key={r.teamId} className={`border-t border-border ${rowClass}`}>
-                <td className={`py-1.5 font-mono-num ${positionClass}`}>{i + 1}</td>
-                <td className={teamClass}>
-                  {t.id === state.userTeamId ? (
-                    <TeamIdentityWithFlag team={t} size={20} />
-                  ) : (
-                    <ClickableTeamIdentityWithFlag
-                      team={t}
-                      size={20}
-                      onClick={() => setViewTeamId(t.id)}
-                      title={`Ver plantel de ${t.name}`}
-                    />
-                  )}
-                </td>
-                <td className="text-right font-mono-num">{r.played}</td>
-                <td className="text-right font-mono-num">{r.won}</td>
-                <td className="text-right font-mono-num">{r.drawn}</td>
-                <td className="text-right font-mono-num">{r.lost}</td>
-                <td className="text-right font-mono-num">{r.goalsFor}-{r.goalsAgainst}</td>
-                <td className="text-right font-mono-num font-bold">{r.points}</td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+              return (
+                <tr key={r.teamId} className={`border-t border-border/80 ${zoneClass} ${isUser ? "relative bg-primary/15 font-semibold ring-1 ring-inset ring-primary/60" : ""}`}>
+                  <td className={`py-3 pl-2 font-mono-num ${isUser ? "text-base font-black text-primary" : isDivisionOneChampion ? "font-bold text-yellow-600 dark:text-yellow-400" : up ? "font-bold text-green-700 dark:text-green-300" : down ? "font-bold text-red-700 dark:text-red-300" : "text-muted-foreground"}`}>
+                    {i + 1}{isUser ? <span className="sr-only"> — a tua equipa</span> : null}
+                  </td>
+                  <td className="py-3 pr-2">
+                    <div className="flex min-w-0 items-center gap-1.5">
+                      <div className="min-w-0 flex-1">
+                        {isUser ? (
+                          <TeamIdentityWithFlag team={t} size={22} />
+                        ) : (
+                          <ClickableTeamIdentityWithFlag team={t} size={22} onClick={() => setViewTeamId(t.id)} title={`Ver plantel de ${t.name}`} />
+                        )}
+                      </div>
+                      {isUser && <span className="shrink-0 rounded bg-primary px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wide text-primary-foreground">Tu</span>}
+                    </div>
+                  </td>
+                  <td className="hidden py-3 text-right font-mono-num sm:table-cell">{r.played}</td>
+                  <td className="hidden py-3 text-right font-mono-num sm:table-cell">{r.won}</td>
+                  <td className="hidden py-3 text-right font-mono-num sm:table-cell">{r.drawn}</td>
+                  <td className="hidden py-3 text-right font-mono-num sm:table-cell">{r.lost}</td>
+                  <td className="py-3 text-right font-mono-num text-xs">{r.goalsFor}-{r.goalsAgainst}</td>
+                  <td className={`py-3 pr-2 text-right font-mono-num text-base ${isUser ? "font-black text-primary" : "font-bold"}`}>{r.points}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
       <TopScorers state={state} division={division} />
       {viewTeamId !== null && state.teams[viewTeamId] && (
         <TeamSquadModal state={state} team={state.teams[viewTeamId] as Team} onClose={() => setViewTeamId(null)} />
@@ -2082,56 +2103,96 @@ function Calendar({ state }: { state: GameState }) {
     const cup = cupByScheduledRound.get(index + 1);
     if (cup) entries.push({ type: "cup", round: index + 1, ...cup });
   });
-  const resultIndicator = (result: "V" | "E" | "D" | null) => {
-    if (!result) return <td className="w-9 px-1" />;
+  const isPlayed = (entry: (typeof entries)[number]) => entry.type === "league"
+    ? entry.fixture.homeGoals !== null && entry.fixture.awayGoals !== null
+    : entry.tie.homeGoals !== null && entry.tie.awayGoals !== null;
+  const getResult = (entry: (typeof entries)[number]): "V" | "E" | "D" | null => {
+    if (!isPlayed(entry)) return null;
+    if (entry.type === "cup") return entry.tie.winnerId === team.id ? "V" : entry.tie.winnerId === null ? "E" : "D";
+    const f = entry.fixture;
+    const mine = f.homeId === team.id ? f.homeGoals! : f.awayGoals!;
+    const theirs = f.homeId === team.id ? f.awayGoals! : f.homeGoals!;
+    return mine > theirs ? "V" : mine === theirs ? "E" : "D";
+  };
+  const recent = entries.filter(isPlayed).slice(-5).reverse();
+  const past = entries.filter(isPlayed);
+  const future = entries.filter((entry) => !isPlayed(entry));
+  const currentEntry = entries.find((entry) => entry.round === state.round);
+  const resultPill = (result: "V" | "E" | "D" | null, compact = false) => {
+    if (!result) return <span className={`inline-flex h-6 min-w-6 items-center justify-center rounded-md border border-border px-1 text-[10px] text-muted-foreground ${compact ? "h-5 min-w-5" : ""}`}>—</span>;
     const color = result === "V" ? "bg-green-600" : result === "E" ? "bg-amber-500" : "bg-red-600";
     const label = result === "V" ? "Vitória" : result === "E" ? "Empate" : "Derrota";
+    return <span title={label} aria-label={label} className={`inline-flex h-6 min-w-6 items-center justify-center rounded-md px-1.5 text-[11px] font-black text-white ${color} ${compact ? "h-5 min-w-5" : ""}`}>{result}</span>;
+  };
+  const renderEntry = (entry: (typeof entries)[number], index: number, section: "past" | "future") => {
+    const isCurrent = entry.round === state.round;
+    const isCup = entry.type === "cup";
+    const homeId = isCup ? entry.tie.homeId : entry.fixture.homeId;
+    const awayId = isCup ? entry.tie.awayId : entry.fixture.awayId;
+    const homeGoals = isCup ? entry.tie.homeGoals : entry.fixture.homeGoals;
+    const awayGoals = isCup ? entry.tie.awayGoals : entry.fixture.awayGoals;
+    const played = isPlayed(entry);
+    const home = state.teams[homeId] as Team;
+    const away = state.teams[awayId] as Team;
+    const isHome = homeId === team.id;
+    const opponent = isHome ? away : home;
+    const score = played ? `${homeGoals}-${awayGoals}` : "vs";
+    const id = isCurrent && !entries.slice(0, index).some((item) => item.round === state.round) ? "calendar-current-round" : undefined;
     return (
-      <td className="w-9 px-1 text-center">
-        <span title={label} aria-label={label} className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold text-white ${color}`}>
-          {result}
-        </span>
-      </td>
+      <div id={id} key={`${entry.type}-${entry.round}-${index}`} className={`grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 rounded-md border px-2.5 py-2.5 sm:px-3 ${isCurrent ? "border-primary bg-primary/10 shadow-sm ring-1 ring-primary/30" : "border-border/70 bg-background/30"} ${section === "past" ? "opacity-90" : ""}`}>
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide">
+            <span className={isCup ? "text-amber-600 dark:text-amber-400" : "text-primary"}>{isCup ? "🏆 Taça" : "Liga"}</span>
+            <span className="text-muted-foreground">· {isCup ? entry.name : `Jornada ${entry.round}`}</span>
+            {isCurrent && <span className="rounded bg-primary px-1.5 py-0.5 text-[9px] text-primary-foreground">Atual</span>}
+          </div>
+          <div className="mt-1 flex min-w-0 items-center gap-1.5">
+            <span className={`shrink-0 rounded px-1 py-0.5 text-[9px] font-bold ${isHome ? "bg-sky-500/15 text-sky-700 dark:text-sky-300" : "bg-violet-500/15 text-violet-700 dark:text-violet-300"}`}>{isHome ? "CASA" : "FORA"}</span>
+            <span className="truncate text-xs text-muted-foreground">vs {opponent.name}</span>
+          </div>
+        </div>
+        <div className="flex min-w-[54px] flex-col items-center justify-center gap-1">
+          <span className={`font-mono-num text-base font-black ${played ? "text-foreground" : "text-muted-foreground"}`}>{score}</span>
+          {played && resultPill(getResult(entry), true)}
+        </div>
+        <div className="min-w-0 text-right">
+          <div className={`truncate text-xs font-semibold ${homeId === team.id ? "text-primary" : "text-foreground"}`}>{home.name}</div>
+          <div className={`mt-1 truncate text-xs font-semibold ${awayId === team.id ? "text-primary" : "text-foreground"}`}>{away.name}</div>
+        </div>
+      </div>
     );
   };
   return (
     <div className={`${card} w-full`}>
-      <div className="mb-2 font-semibold">Calendário</div>
-      <table className="w-full text-sm"><tbody>
-        {entries.map((entry) => {
-          if (entry.type === "league") {
-            const f = entry.fixture;
-            const played = f.homeGoals !== null && f.awayGoals !== null;
-            const won = played && (f.homeId === team.id ? f.homeGoals! > f.awayGoals! : f.awayGoals! > f.homeGoals!);
-            const drawn = played && f.homeGoals === f.awayGoals;
-            const result = !played ? null : won ? "V" : drawn ? "E" : "D";
-            return (
-              <tr key={`league-${entry.round}`} className={`border-t border-border ${entry.round === state.round ? "bg-primary/10" : ""}`}>
-                <td className="w-28 py-2 pr-2 text-xs text-muted-foreground whitespace-nowrap">Jornada {entry.round}</td>
-                {resultIndicator(result)}
-                <td><TeamIdentityWithFlag team={state.teams[f.homeId] as Team} size={20} className="w-full justify-start" /></td>
-                <td className="px-2 text-center font-mono-num whitespace-nowrap">{!played ? "–" : `${f.homeGoals}-${f.awayGoals}`}</td>
-                <td><TeamIdentityWithFlag team={state.teams[f.awayId] as Team} size={20} className="w-full justify-end" reverse /></td>
-              </tr>
-            );
-          }
-          const tie = entry.tie;
-          const played = tie.homeGoals !== null && tie.awayGoals !== null;
-          const result = !played ? null : tie.winnerId === null ? "E" : tie.winnerId === team.id ? "V" : "D";
-          return (
-            <tr key={`cup-${entry.index}`} className={`border-t border-border ${entry.round === state.round && tie.winnerId === null ? "bg-primary/10" : ""}`}>
-              <td className="w-28 py-2 pr-2 text-xs text-muted-foreground whitespace-nowrap">🏆 {entry.name}</td>
-              {resultIndicator(result)}
-              <td><TeamIdentityWithFlag team={state.teams[tie.homeId] as Team} size={20} className="w-full justify-start" /></td>
-              <td className="px-2 text-center font-mono-num whitespace-nowrap">
-                {!played ? "–" : `${tie.homeGoals}-${tie.awayGoals}`}
-                {tie.penalties ? <span className="ml-1 text-xs text-muted-foreground">(P)</span> : null}
-              </td>
-              <td><TeamIdentityWithFlag team={state.teams[tie.awayId] as Team} size={20} className="w-full justify-end" reverse /></td>
-            </tr>
-          );
-        })}
-      </tbody></table>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="font-semibold">Calendário</div>
+        <button className={btn2} disabled={!currentEntry} onClick={() => document.getElementById("calendar-current-round")?.scrollIntoView({ behavior: "smooth", block: "center" })}>Ir para jornada atual ↓</button>
+      </div>
+      {recent.length > 0 && (
+        <div className="mt-3 flex flex-wrap items-center gap-2 rounded-md border border-border/70 bg-background/40 px-3 py-2">
+          <span className="mr-1 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">Últimos jogos</span>
+          <div className="flex items-center gap-1.5">{recent.map((entry, i) => <span key={`recent-${i}`} className="flex items-center gap-1">{resultPill(getResult(entry), true)}<span className="text-[9px] text-muted-foreground">{entry.type === "cup" ? "T" : entry.round}</span></span>)}</div>
+        </div>
+      )}
+      {past.length > 0 && (
+        <section className="mt-4">
+          <div className="mb-2 flex items-center justify-between"><h3 className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Jornadas disputadas</h3><span className="text-[10px] text-muted-foreground">{past.length} jogos</span></div>
+          <div className="space-y-2">{past.map((entry, i) => renderEntry(entry, i, "past"))}</div>
+        </section>
+      )}
+      {future.length > 0 && (
+        <section className="mt-4">
+          <div className="mb-2 flex items-center justify-between"><h3 className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Próximas jornadas</h3><span className="text-[10px] text-muted-foreground">{future.length} jogos</span></div>
+          <div className="space-y-2">{future.map((entry, i) => renderEntry(entry, past.length + i, "future"))}</div>
+        </section>
+      )}
+      <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-border pt-3 text-[10px] text-muted-foreground">
+        <span className="font-semibold uppercase tracking-wide">Resultados:</span>
+        <span className="inline-flex items-center gap-1.5">{resultPill("V", true)} Vitória</span>
+        <span className="inline-flex items-center gap-1.5">{resultPill("E", true)} Empate</span>
+        <span className="inline-flex items-center gap-1.5">{resultPill("D", true)} Derrota</span>
+        <span className="inline-flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-sm bg-primary" /> Jornada atual</span>
+      </div>
     </div>
   );
 }
