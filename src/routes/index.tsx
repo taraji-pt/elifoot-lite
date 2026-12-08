@@ -1136,7 +1136,7 @@ function Squad({ state, team, onPlayerClick }: { state: GameState; team: Team; o
                   {Array.from({ length: row.slots }, (_, index) => {
                     const player = chosen[index];
                     return <div key={row.position + "-" + (player?.id ?? index)} className="flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5">
-                      <span className={"flex h-7 w-7 items-center justify-center rounded-full border-2 text-[10px] font-black shadow-md sm:h-8 sm:w-8 " + (player ? "border-white bg-white text-emerald-950" : "border-dashed border-white/55 bg-black/15 text-white/60")}>{player ? player.position : "＋"}</span>
+                      <span className={"flex h-7 w-7 items-center justify-center rounded-full border-2 text-[10px] font-black shadow-md sm:h-8 sm:w-8 " + (player ? (player.position === "GR" ? "border-orange-200 bg-orange-500 text-white" : player.position === "DEF" ? "border-blue-200 bg-blue-600 text-white" : player.position === "MED" ? "border-green-200 bg-green-600 text-white" : "border-red-200 bg-red-600 text-white") : "border-dashed border-white/55 bg-black/15 text-white/60")}>{player ? player.position : "＋"}</span>
                       <span className="max-w-full truncate text-[9px] font-semibold text-white drop-shadow sm:text-[10px]">{player ? player.name.trim().split(/\s+/).slice(-1)[0] : "Vazio"}</span>
                     </div>;
                   })}
