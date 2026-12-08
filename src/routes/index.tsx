@@ -1194,7 +1194,7 @@ function Squad({ state, team, onPlayerClick }: { state: GameState; team: Team; o
 }
 
 function PlayerTable({
-  players, highlight = [], onClick, action, disabledIds = [], redCardIds = [], onPlayerClick,
+  players, highlight = [], onClick, action, disabledIds = [], redCardIds = [], onPlayerClick, hideValue = false,
 }: {
   players: Player[];
   highlight?: number[];
@@ -1203,13 +1203,14 @@ function PlayerTable({
   disabledIds?: number[];
   redCardIds?: number[];
   onPlayerClick?: (id: number) => void;
+  hideValue?: boolean;
 }) {
   const disabled = new Set(disabledIds ?? []);
   const sentOff = new Set(redCardIds);
   return (
     <table className="w-full table-fixed text-sm">
-      <colgroup><col className="w-[6%]" /><col className="w-[38%]" /><col className="w-[14%]" /><col className="w-[12%]" /><col className="w-[17%]" /><col className="w-[13%]" /></colgroup>
-      <thead className="text-left text-xs text-muted-foreground"><tr><th className="py-1">Pos</th><th>Nome</th><th>Nac.</th><th className="text-left">Rating</th><th className="text-right">Valor</th><th /></tr></thead>
+      <colgroup><col className="w-[6%]" /><col className={hideValue ? "w-[48%]" : "w-[38%]"} /><col className="w-[14%]" /><col className="w-[12%]" />{!hideValue && <col className="w-[17%]" />}<col className={hideValue ? "w-[20%]" : "w-[13%]"} /></colgroup>
+      <thead className="text-left text-xs text-muted-foreground"><tr><th className="py-1">Pos</th><th>Nome</th><th>Nac.</th><th className="text-left">Rating</th>{!hideValue && <th className="text-right">Valor</th>}<th /></tr></thead>
       <tbody>
         {players.map((p) => {
           const isDisabled = disabled.has(p.id);
@@ -1220,7 +1221,7 @@ function PlayerTable({
             onClick={() => { if (!isDisabled) onClick?.(p.id); }}
             onKeyDown={(event) => { if (event.target !== event.currentTarget || isDisabled) return; if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onClick?.(p.id); } }}
             className={"border-t border-border " + (onClick && !isDisabled ? "cursor-pointer outline-none transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary " : "") + (isSentOff ? "bg-red-500/15 text-red-800 dark:text-red-200" : isDisabled ? "cursor-not-allowed bg-red-500/5 text-muted-foreground" : isStarter ? "bg-emerald-500/10" : "bg-transparent")}>
-            <td className="py-2 font-mono-num text-xs">{p.position}</td><td className="truncate font-semibold">{p.name}</td><td><Flag code={p.nationality} /></td><td className="text-left font-mono-num">{p.rating}</td><td className="text-right font-mono-num text-xs text-muted-foreground">{formatMoney(p.transferValue)}</td>
+            <td className="py-2 font-mono-num text-xs">{p.position}</td><td className="truncate font-semibold">{p.name}</td><td><Flag code={p.nationality} /></td><td className="text-left font-mono-num">{p.rating}</td>{!hideValue && <td className="text-right font-mono-num text-xs text-muted-foreground">{formatMoney(p.transferValue)}</td>}
             <td className="pl-1 text-right text-xs"><div className="flex items-center justify-end gap-1">{action?.(p)}{onPlayerClick && <button type="button" className="rounded-md border border-border bg-card px-1.5 py-1 font-bold text-foreground hover:border-primary hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" title={"Ver ficha de " + p.name} aria-label={"Ver ficha de " + p.name} onClick={(event) => { event.stopPropagation(); onPlayerClick(p.id); }}>ⓘ</button>}</div></td>
           </tr>;
         })}
@@ -1609,7 +1610,7 @@ function Match({ state, onPlayerClick }: { state: GameState; onPlayerClick: (pla
         {outId && <button type="button" className="text-xs font-semibold text-muted-foreground underline underline-offset-2" onClick={() => setOutId(null)}>Limpar</button>}
       </div>
       <div className="max-h-64 overflow-auto rounded-lg border border-border">
-        <PlayerTable players={starters} highlight={outId ? [outId] : []} disabledIds={match.redCardIds ?? []} redCardIds={match.redCardIds ?? []} onPlayerClick={onPlayerClick} onClick={(id) => setOutId(id === outId ? null : id)} action={(player) => (match.redCardIds ?? []).includes(player.id) ? "🟥 Expulso" : outId === player.id ? "✓ Sai" : "Seleccionar"} />
+        <PlayerTable players={starters} highlight={outId ? [outId] : []} disabledIds={match.redCardIds ?? []} redCardIds={match.redCardIds ?? []} hideValue onPlayerClick={onPlayerClick} onClick={(id) => setOutId(id === outId ? null : id)} action={(player) => (match.redCardIds ?? []).includes(player.id) ? "🟥 Expulso" : outId === player.id ? "✓ Sai" : "Seleccionar"} />
       </div>
       <div className="my-4 border-t border-dashed border-border" />
       <div className="mb-3 flex items-center gap-2">
@@ -1617,7 +1618,7 @@ function Match({ state, onPlayerClick }: { state: GameState; onPlayerClick: (pla
         <div><div className="text-sm font-bold">Escolhe quem entra</div><div className="text-xs text-muted-foreground">{outId ? "Agora selecciona um suplente para substituir " + (state.players[outId]?.name ?? "o jogador") : "Primeiro tens de escolher quem sai"}</div></div>
       </div>
       <div className={"max-h-64 overflow-auto rounded-lg border border-border " + (!outId || substitutionsLeft === 0 ? "opacity-50" : "")}>
-        <PlayerTable players={bench} disabledIds={[...(match.redCardIds ?? []), ...(match.unavailablePlayerIds ?? [])]} redCardIds={match.redCardIds ?? []} onPlayerClick={onPlayerClick} onClick={(id) => {
+        <PlayerTable players={bench} disabledIds={[...(match.redCardIds ?? []), ...(match.unavailablePlayerIds ?? [])]} redCardIds={match.redCardIds ?? []} hideValue onPlayerClick={onPlayerClick} onClick={(id) => {
           if (outId && substitutionsLeft > 0) {
             substitute(outId, id);
             setOutId(null);
