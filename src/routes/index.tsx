@@ -663,7 +663,14 @@ function Game({ state }: { state: GameState }) {
                 <button className="w-full rounded-md px-3 py-2 text-left text-sm hover:bg-accent" onClick={save}>Guardar carreira</button>
                 <button className="w-full rounded-md px-3 py-2 text-left text-sm hover:bg-accent" onClick={() => setShowCareerImageSettings(true)}>Imagem da carreira</button>
                 <div className="my-1 border-t border-border" />
-                <button className="w-full rounded-md px-3 py-2 text-left text-sm text-destructive hover:bg-destructive/10" onClick={() => confirm("Apagar o jogo e começar de novo?") && deleteSave()}>Novo jogo</button>
+                <button
+                  className="w-full rounded-md px-3 py-2 text-left text-sm text-destructive hover:bg-destructive/10 disabled:cursor-not-allowed disabled:opacity-40"
+                  disabled={Boolean(state.match)}
+                  title={state.match ? "Termina a partida antes de iniciar um novo jogo" : undefined}
+                  onClick={() => confirm("Apagar o jogo e começar de novo?") && deleteSave()}
+                >
+                  Novo jogo
+                </button>
               </div>
             </details>
           </div>
