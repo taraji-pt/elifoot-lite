@@ -2441,100 +2441,150 @@ function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: 
 function CupView({ state }: { state: GameState }) {
   const cup = state.cup;
   const [viewTeamId, setViewTeamId] = useState<number | null>(null);
+  const [pathTeamId, setPathTeamId] = useState<number | null>(null);
+  const rounds = cup.rounds;
+
   return (
     <div className="space-y-4">
-      {cup.winnerId !== null && (
-        <div className={`${card} text-center`}>
-          🏆 Vencedor: <TeamIdentity team={state.teams[cup.winnerId] as Team} bold />
-        </div>
-      )}
-      <p className="text-xs text-muted-foreground">
-        Eliminatórias disputadas nas jornadas {GAME_CONFIG.cupRounds.join(", ")}.
-      </p>
-      {[...cup.rounds].reverse().map((round, i) => (
-        <div key={i} className={card}>
-          <div className="mb-2 font-semibold">{round.name}</div>
-          <div className={round.ties.length === 1 ? "mx-auto grid w-full max-w-2xl gap-3" : "grid gap-3 sm:grid-cols-2 sm:gap-5"}>
-            {(round.ties.length === 1 ? [0] : [0, 1]).map((half) => {
-              const start = Math.floor(round.ties.length / 2) * half;
-              const end = half === 0 ? Math.ceil(round.ties.length / 2) : round.ties.length;
-              const ties = round.ties.slice(start, end);
-              return (
-                <div key={half} className="rounded-lg border border-border/70 bg-background/20 p-2.5 sm:p-3">
-                  <div className="space-y-1.5">
-                    {ties.map((tie, j) => {
-                      const h = state.teams[tie.homeId] as Team;
-                      const a = state.teams[tie.awayId] as Team;
-              const mine = tie.homeId === state.userTeamId || tie.awayId === state.userTeamId;
-              let penaltyClass = "";
-              if (tie.penalties) {
-                const userWon = tie.winnerId === state.userTeamId;
-                const userInvolved = tie.homeId === state.userTeamId || tie.awayId === state.userTeamId;
-                if (userWon) penaltyClass = "text-green-600 dark:text-green-400 font-bold";
-                else if (userInvolved) penaltyClass = "text-red-600 dark:text-red-400 font-bold";
-              }
-              const score = tie.homeGoals === null
-                ? "–"
-                : String(tie.homeGoals) + "-" + String(tie.awayGoals) + (tie.penalties ? " (p)" : "");
-              const userAdvanced = mine && tie.winnerId === state.userTeamId;
-              const userEliminated = mine && tie.winnerId !== null && tie.winnerId !== state.userTeamId;
-              const userOutcome = mine && tie.winnerId !== null
-                ? tie.winnerId === state.userTeamId
-                  ? tie.penalties ? "✓ Ganhou nos penáltis" : "✓ Ganhou aos 90'"
-                  : tie.penalties ? "✕ Perdeu nos penáltis" : "✕ Perdeu aos 90'"
-                : null;
-              return (
-                <div
-                  key={j}
-                  className={`rounded px-2 py-1 text-sm ${mine ? "bg-primary/10" : ""}`}
-                >
-                  <div className="grid grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)] items-center gap-2">
-                    <div className={`min-w-0 ${tie.winnerId === h.id ? "font-bold" : ""}`}>
-                      {h.id === state.userTeamId ? (
-                        <TeamIdentityWithFlag team={h} size={20} className="w-full justify-start" />
-                      ) : (
-                        <ClickableTeamIdentityWithFlag
-                          team={h}
-                          size={20}
-                          className="w-full"
-                          onClick={() => setViewTeamId(h.id)}
-                          title={`Ver plantel de ${h.name}`}
-                        />
-                      )}
-                    </div>
-                    <span className={`w-14 text-center font-mono-num ${penaltyClass}`}>
-                      {score}
-                    </span>
-                    <div className={`min-w-0 flex justify-end ${tie.winnerId === a.id ? "font-bold" : ""}`}>
-                      {a.id === state.userTeamId ? (
-                        <TeamIdentityWithFlag team={a} size={20} className="w-full justify-end" reverse />
-                      ) : (
-                        <ClickableTeamIdentityWithFlag
-                          team={a}
-                          size={20}
-                          reverse
-                          className="w-full"
-                          onClick={() => setViewTeamId(a.id)}
-                          title={`Ver plantel de ${a.name}`}
-                        />
-                      )}
-                    </div>
-                  </div>
-                      {userOutcome && (
-                        <div className={`mt-1 text-center text-xs font-bold ${userAdvanced ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400"}`}>
-                          {userOutcome}
-                        </div>
-                      )}
-                    </div>
-                    );
-                  })}
-                  </div>
-                </div>
-              );
-            })}
+      {cup.winnerId !== null && state.teams[cup.winnerId] && (
+        <div className="relative overflow-hidden rounded-xl border border-yellow-500/40 bg-gradient-to-r from-yellow-500/15 via-amber-500/10 to-transparent p-4 sm:p-5">
+          <div className="flex items-center justify-center gap-3 text-center">
+            <span className="text-3xl">🏆</span>
+            <div className="min-w-0">
+              <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-yellow-700 dark:text-yellow-400">Vencedor da Taça</div>
+              <div className="mt-1 text-lg font-black sm:text-xl">
+                <TeamIdentity team={state.teams[cup.winnerId] as Team} bold />
+              </div>
+            </div>
+            <span className="text-3xl">🏆</span>
           </div>
         </div>
-      ))}
+      )}
+
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div className="font-bold">Percurso da Taça</div>
+          <div className="text-xs text-muted-foreground">Passa o cursor sobre uma equipa para acompanhar o seu percurso pelas eliminatórias.</div>
+        </div>
+        <div className="flex flex-wrap items-center gap-2 text-[10px] font-semibold">
+          <span className="rounded-full bg-green-500/10 px-2 py-1 text-green-700 dark:text-green-400">● Apurada</span>
+          <span className="rounded-full bg-muted px-2 py-1 text-muted-foreground">● Eliminada</span>
+          <span className="rounded-full bg-primary/10 px-2 py-1 text-primary">● Em disputa</span>
+        </div>
+      </div>
+
+      <div className="overflow-x-auto pb-2">
+        <div className="flex min-w-max items-stretch gap-3">
+          {rounds.map((round, roundIndex) => {
+            const isCurrentRound = cup.winnerId === null && roundIndex === cup.currentRound;
+            const roundComplete = round.ties.length > 0 && round.ties.every((tie) => tie.winnerId !== null);
+            return (
+              <section
+                key={roundIndex}
+                className={`w-[260px] shrink-0 rounded-xl border p-2.5 sm:w-[290px] sm:p-3 ${isCurrentRound ? "border-primary/60 bg-primary/[0.045] shadow-sm" : "border-border/70 bg-card/60"}`}
+              >
+                <div className="mb-3 flex items-center justify-between gap-2 border-b border-border/60 pb-2">
+                  <div className="min-w-0">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Eliminatória {roundIndex + 1}</div>
+                    <div className="truncate font-bold">{round.name}</div>
+                  </div>
+                  {isCurrentRound ? (
+                    <span className="shrink-0 rounded-full bg-primary px-2 py-1 text-[9px] font-black uppercase tracking-wide text-primary-foreground">Atual</span>
+                  ) : roundComplete ? (
+                    <span className="shrink-0 rounded-full bg-muted px-2 py-1 text-[9px] font-bold uppercase text-muted-foreground">Concluída</span>
+                  ) : (
+                    <span className="shrink-0 rounded-full bg-primary/10 px-2 py-1 text-[9px] font-bold uppercase text-primary">Por disputar</span>
+                  )}
+                </div>
+
+                <div className="space-y-2.5">
+                  {round.ties.map((tie, tieIndex) => {
+                    const home = state.teams[tie.homeId] as Team;
+                    const away = state.teams[tie.awayId] as Team;
+                    const resolved = tie.winnerId !== null;
+                    const highlighted = pathTeamId !== null && (tie.homeId === pathTeamId || tie.awayId === pathTeamId);
+                    const dimmed = pathTeamId !== null && !highlighted;
+                    const homeWon = resolved && tie.winnerId === tie.homeId;
+                    const awayWon = resolved && tie.winnerId === tie.awayId;
+                    const isUserTie = tie.homeId === state.userTeamId || tie.awayId === state.userTeamId;
+                    const homeStatus = !resolved ? "Em disputa" : homeWon ? "Apurada" : "Eliminada";
+                    const awayStatus = !resolved ? "Em disputa" : awayWon ? "Apurada" : "Eliminada";
+                    const score = tie.homeGoals === null || tie.awayGoals === null
+                      ? "VS"
+                      : `${tie.homeGoals} – ${tie.awayGoals}`;
+                    const renderTeam = (team: Team, side: "home" | "away", won: boolean, status: string) => (
+                      <div
+                        className={`min-w-0 rounded-lg px-2 py-2 transition-all duration-150 ${won ? "bg-green-500/10 ring-1 ring-green-500/25" : resolved ? "opacity-55 grayscale-[0.35]" : "bg-background/45"} ${pathTeamId === team.id ? "ring-2 ring-primary shadow-md" : ""}`}
+                        onMouseEnter={() => setPathTeamId(team.id)}
+                        onMouseLeave={() => setPathTeamId(null)}
+                        onFocus={() => setPathTeamId(team.id)}
+                        onBlur={(event) => {
+                          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPathTeamId(null);
+                        }}
+                      >
+                        <div className={`flex min-w-0 items-center gap-1.5 ${side === "away" ? "flex-row-reverse text-right" : ""}`}>
+                          <span className="shrink-0">
+                            {team.id === state.userTeamId ? (
+                              <TeamIdentityWithFlag team={team} size={22} reverse={side === "away"} />
+                            ) : (
+                              <ClickableTeamIdentityWithFlag
+                                team={team}
+                                size={22}
+                                className="max-w-full"
+                                reverse={side === "away"}
+                                onClick={() => setViewTeamId(team.id)}
+                                title={`Ver plantel de ${team.name}`}
+                              />
+                            )}
+                          </span>
+                        </div>
+                        <div className={`mt-1 text-[9px] font-bold uppercase tracking-wide ${won ? "text-green-700 dark:text-green-400" : resolved ? "text-muted-foreground" : "text-primary"} ${side === "away" ? "text-right" : ""}`}>
+                          {won ? "✓ " : resolved ? "× " : "• "}{status}
+                        </div>
+                      </div>
+                    );
+
+                    return (
+                      <div
+                        key={tieIndex}
+                        className={`rounded-xl border p-2 transition-all duration-150 ${highlighted ? "border-primary/70 bg-primary/[0.07] shadow-md" : "border-border/60 bg-background/35"} ${dimmed ? "opacity-35" : ""} ${isUserTie ? "ring-1 ring-primary/20" : ""}`}
+                      >
+                        <div className="grid grid-cols-[minmax(0,1fr)_58px_minmax(0,1fr)] items-center gap-1.5">
+                          {renderTeam(home, "home", homeWon, homeStatus)}
+                          <div className="text-center">
+                            <div className={`font-mono-num text-sm font-black tabular-nums ${tie.penalties ? "text-amber-600 dark:text-amber-400" : ""}`}>{score}</div>
+                            {tie.penalties && (
+                              <div className="mt-1 rounded bg-amber-500/15 px-1 py-0.5 text-[8px] font-black uppercase tracking-wide text-amber-700 dark:text-amber-400">Penáltis</div>
+                            )}
+                          </div>
+                          {renderTeam(away, "away", awayWon, awayStatus)}
+                        </div>
+                        {tie.penalties && resolved && (
+                          <div className="mt-2 border-t border-amber-500/20 pt-1.5 text-center text-[10px] font-semibold text-amber-700 dark:text-amber-400">
+                            Eliminatória decidida nos penáltis
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      </div>
+
+      {pathTeamId !== null && state.teams[pathTeamId] && (
+        <div className="flex items-center justify-between gap-2 rounded-lg border border-primary/30 bg-primary/[0.06] px-3 py-2 text-xs">
+          <span className="min-w-0 truncate">Percurso em destaque: <strong>{state.teams[pathTeamId].name}</strong></span>
+          <button type="button" className="shrink-0 font-semibold text-primary hover:underline" onClick={() => setPathTeamId(null)}>Limpar</button>
+        </div>
+      )}
+
+      <p className="text-[10px] text-muted-foreground">
+        Eliminatórias disputadas nas jornadas {GAME_CONFIG.cupRounds.join(", ")}. As ligações entre rondas não são representadas quando não existe correspondência explícita nos dados.
+      </p>
+
       {viewTeamId !== null && state.teams[viewTeamId] && (
         <TeamSquadModal
           state={state}
