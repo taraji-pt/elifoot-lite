@@ -2027,12 +2027,6 @@ function TopScorers({
 
   return (
     <section className={card}>
-      <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
-        <div>
-          <h3 className="mt-0.5 text-lg font-black">⚽ Melhores marcadores</h3>
-        </div>
-        <span className="rounded-full border border-border bg-background/60 px-2.5 py-1 text-[10px] font-semibold text-muted-foreground">Liga + Taça</span>
-      </div>
       {rows.length ? (
         <div className="space-y-2">
           {(() => {
