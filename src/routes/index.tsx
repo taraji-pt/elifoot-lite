@@ -1118,7 +1118,8 @@ function Squad({ state, team, onPlayerClick }: { state: GameState; team: Team; o
   ];
   return (
     <div className={card}>
-      <section aria-label="Resumo visual do onze" className="mb-3 rounded-lg border border-border/70 bg-background/30 p-3">
+      <div className="mb-3 grid items-stretch gap-3 lg:grid-cols-2">
+      <section aria-label="Resumo visual do onze" className="flex min-w-0 flex-col rounded-lg border border-border/70 bg-background/30 p-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div><div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Onze inicial</div><div className="mt-0.5 text-lg font-black">{selectedFormationName}</div></div>
           <div className="rounded-md border border-primary/40 bg-primary/10 px-3 py-1.5 text-sm font-bold">{activeLineup.length}/11 titulares</div>
@@ -1128,7 +1129,7 @@ function Squad({ state, team, onPlayerClick }: { state: GameState; team: Team; o
             <div key={label} className="rounded-md bg-muted/60 px-1.5 py-1.5"><div className="font-bold">{label}</div><div className="mt-0.5 font-mono-num text-muted-foreground">{count}/{total}</div></div>
           ))}
         </div>
-        <div className="mx-auto mt-3 max-w-md overflow-hidden rounded-xl border-2 border-emerald-700/70 bg-emerald-800 px-3 py-3 shadow-inner">
+        <div className="mt-3 flex-1 overflow-hidden rounded-xl border-2 border-emerald-700/70 bg-emerald-800 px-2 py-2 shadow-inner">
           <div className="relative flex min-h-[218px] flex-col justify-between overflow-hidden rounded-md border border-white/35 bg-[linear-gradient(180deg,rgba(255,255,255,0.07),rgba(255,255,255,0.015))] py-2">
             <div className="pointer-events-none absolute inset-x-0 top-1/2 border-t border-white/30" />
             <div className="pointer-events-none absolute left-1/2 top-1/2 h-14 w-14 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/30" />
@@ -1152,7 +1153,7 @@ function Squad({ state, team, onPlayerClick }: { state: GameState; team: Team; o
         </div>
         <p className="mt-2 text-center text-[11px] text-muted-foreground">Representação visual da formação seleccionada; não altera as instruções tácticas do jogo.</p>
       </section>
-      <div className="mb-3 rounded-lg border border-border/70 bg-background/20 p-3">
+      <section className="min-w-0 rounded-lg border border-border/70 bg-background/20 p-3">
         <div className="mb-2 text-sm font-semibold">Formação táctica</div>
         <div className="grid gap-2 sm:grid-cols-3">
           {formations.map((group) => (
@@ -1168,6 +1169,7 @@ function Squad({ state, team, onPlayerClick }: { state: GameState; team: Team; o
           ))}
         </div>
         <p className="mt-2 text-xs text-muted-foreground">Escolhe uma formação para selecionar automaticamente os melhores jogadores disponíveis em cada posição. Podes depois ajustar o onze manualmente.</p>
+      </section>
       </div>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="text-sm">Titulares disponíveis: <b>{activeLineup.length}/11</b> · GR {counts.GR} · DEF {counts.DEF} · MED {counts.MED} · AV {counts.AV}</div>
