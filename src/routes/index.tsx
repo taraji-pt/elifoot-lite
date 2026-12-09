@@ -1156,7 +1156,7 @@ function Squad({ state, team, onPlayerClick }: { state: GameState; team: Team; o
       </section>
       <section className="min-w-0 rounded-lg border border-border/70 bg-background/20 p-3">
         <div className="mb-2 text-sm font-semibold">Formação táctica</div>
-        <div className="grid gap-2 sm:grid-cols-3">
+        <div className="flex flex-col gap-2">
           {formations.map((group) => (
             <div key={group.name} className={"rounded-lg border p-2.5 " + group.containerClass}>
               <div className={"mb-2 text-xs font-semibold uppercase tracking-wide " + group.labelClass}>{group.name}</div>
@@ -1169,7 +1169,6 @@ function Squad({ state, team, onPlayerClick }: { state: GameState; team: Team; o
             </div>
           ))}
         </div>
-        <p className="mt-2 text-xs text-muted-foreground">Escolhe uma formação para selecionar automaticamente os melhores jogadores disponíveis em cada posição. Podes depois ajustar o onze manualmente.</p>
       </section>
       </div>
       </div>
@@ -2053,7 +2052,15 @@ function TopScorers({
             const row = rows[0];
             return (
               <article className="relative flex min-w-0 items-center gap-4 overflow-hidden rounded-xl border border-amber-500/50 bg-gradient-to-r from-amber-500/15 to-amber-500/5 p-4 shadow-sm sm:p-5">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-amber-300/70 bg-gradient-to-br from-amber-300 to-amber-600 text-2xl shadow-md" role="img" aria-label="Bota de ouro">👟</div>
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-amber-300/70 bg-gradient-to-br from-amber-300 to-amber-600 shadow-md" role="img" aria-label="Chuteira dourada">
+                  <svg viewBox="0 0 64 64" className="h-8 w-8" aria-hidden="true">
+                    <path d="M12 38c5-1 10-5 13-13l8 5c4 3 8 5 13 6l8 2c4 1 6 4 6 8 0 3-2 5-6 5H12c-5 0-8-2-8-6 0-3 3-6 8-7Z" fill="#FFF8DB" stroke="#8A4B08" strokeWidth="2.5" strokeLinejoin="round"/>
+                    <path d="m25 25 6 5m-10-1 6 5m-10-1 6 5" fill="none" stroke="#B7791F" strokeWidth="2.5" strokeLinecap="round"/>
+                    <path d="M33 31c4 3 8 5 13 6" fill="none" stroke="#8A4B08" strokeWidth="2" strokeLinecap="round"/>
+                    <path d="M12 48h43" stroke="#8A4B08" strokeWidth="2" strokeLinecap="round"/>
+                    <path d="m18 52-2 4m12-4-1 4m13-4v4m12-4 2 4" stroke="#8A4B08" strokeWidth="2" strokeLinecap="round"/>
+                  </svg>
+                </div>
                 <div className="min-w-0 flex-1">
                   <div className="mb-1 text-[10px] font-black uppercase tracking-[0.16em] text-amber-700 dark:text-amber-300">Melhor marcador</div>
                   <div className="flex min-w-0 items-center gap-2">
@@ -2081,15 +2088,15 @@ function TopScorers({
             <article key={row.player.id} className="flex min-w-0 items-center gap-2 rounded-lg border border-border bg-background/40 px-2.5 py-1.5 sm:gap-3 sm:px-3">
               <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-secondary font-mono-num text-[11px] font-bold text-muted-foreground">{index + 2}</div>
               <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-0.5">
-                <div className="flex min-w-0 items-center gap-1 text-[10px] text-muted-foreground sm:text-xs">
-                  <TeamBadge team={row.team} size={15} />
-                  <span className="max-w-[100px] truncate sm:max-w-[150px]">{row.team.name}</span>
-                </div>
-                <span className="hidden text-muted-foreground/50 sm:inline">·</span>
                 <div className="flex min-w-0 items-center gap-1">
                   <Flag code={row.player.nationality} size={14} />
                   <button type="button" className="truncate text-left text-xs font-bold hover:underline sm:text-sm" onClick={() => setViewPlayerId(row.player.id)}>{row.player.name}</button>
                   <span className="shrink-0 text-[9px] text-muted-foreground sm:text-[10px]">· {row.player.position}</span>
+                </div>
+                <span className="hidden text-muted-foreground/50 sm:inline">·</span>
+                <div className="flex min-w-0 items-center gap-1 text-[10px] text-muted-foreground sm:text-xs">
+                  <TeamBadge team={row.team} size={15} />
+                  <span className="max-w-[100px] truncate sm:max-w-[150px]">{row.team.name}</span>
                 </div>
               </div>
               <div className="hidden shrink-0 items-center gap-2 text-[10px] font-semibold sm:flex">
