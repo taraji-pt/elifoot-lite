@@ -393,7 +393,7 @@ function StadiumModal({ team, onClose }: { team: Team; onClose: () => void }) {
   );
 }
 
-function MatchStadium({ team, imageSrc, onClick }: { team: Team; imageSrc: string; onClick: () => void }) {
+function MatchStadium({ team, imageSrc, onClick, showBackdrop = true }: { team: Team; imageSrc: string; onClick: () => void; showBackdrop?: boolean }) {
   const stadium = team.stadium?.trim();
   const city = team.city?.trim();
   const buttonRef = useRef<HTMLButtonElement | null>(null);
@@ -409,7 +409,7 @@ function MatchStadium({ team, imageSrc, onClick }: { team: Team; imageSrc: strin
   if (!stadium && !city) return null;
   return (
     <>
-      {imageSrc && (
+      {showBackdrop && imageSrc && (
         <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-lg" aria-hidden="true">
           <img src={imageSrc} alt="" className="absolute inset-0 h-full w-full object-cover object-center opacity-[0.13]" onError={(e) => { e.currentTarget.style.display = "none"; }} />
           <div className="absolute inset-0 bg-gradient-to-r from-card/90 via-card/82 to-card/72" />
@@ -1373,12 +1373,16 @@ function Match({ state, onPlayerClick }: { state: GameState; onPlayerClick: (pla
     const ok = availableCount === 11;
     return (
       <div className="relative isolate overflow-hidden rounded-2xl border border-white/15 bg-[#10251B] p-3 text-center shadow-2xl sm:p-5 lg:p-7">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(255,255,255,0.12),transparent_52%),radial-gradient(ellipse_at_0%_55%,rgba(25,92,57,0.30),transparent_48%),radial-gradient(ellipse_at_100%_55%,rgba(25,92,57,0.24),transparent_48%),linear-gradient(135deg,#10251B_0%,#183728_48%,#0B1C14_100%)]" />
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-1/3 opacity-20" style={{ background: `linear-gradient(90deg, ${home.primaryColor}, transparent)` }} />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-1/3 opacity-20" style={{ background: `linear-gradient(270deg, ${away.primaryColor}, transparent)` }} />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background: `linear-gradient(90deg, ${home.primaryColor} 0%, ${home.primaryColor} 18%, #10251B 50%, ${away.primaryColor} 82%, ${away.primaryColor} 100%)`,
+          }}
+          aria-hidden="true"
+        />
         <div className="relative z-10">
           <div className="mx-auto flex flex-col items-center gap-1 text-white/65">
-            <MatchStadium team={home} imageSrc={stadiumImageSrc({ ...home, stadiumImage: homeStadiumImage })} onClick={() => setStadiumOpen(true)} />
+            <MatchStadium team={home} imageSrc={stadiumImageSrc({ ...home, stadiumImage: homeStadiumImage })} onClick={() => setStadiumOpen(true)} showBackdrop={false} />
             <div className="text-[10px] font-black uppercase tracking-[0.2em] text-white/45">
               {isCup ? `Taça · ${state.cup.rounds[state.cup.currentRound]?.name ?? "Eliminatória"}` : `Jornada ${state.round}`}
             </div>
