@@ -1120,18 +1120,9 @@ function Squad({ state, team, onPlayerClick }: { state: GameState; team: Team; o
     <div className="space-y-4">
       <div className={card}>
       <div className="grid items-stretch gap-3 lg:grid-cols-2">
-      <section aria-label="Resumo visual do onze" className="flex min-w-0 flex-col rounded-lg border border-border/70 bg-background/30 p-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div><div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Onze inicial</div><div className="mt-0.5 text-lg font-black">{selectedFormationName}</div></div>
-          <div className="rounded-md border border-primary/40 bg-primary/10 px-3 py-1.5 text-sm font-bold">{activeLineup.length}/11 titulares</div>
-        </div>
-        <div className="mt-2 grid grid-cols-4 gap-1.5 text-center text-xs">
-          {([["GR", counts.GR, 1], ["DEF", counts.DEF, selectedFormation.DEF], ["MED", counts.MED, selectedFormation.MED], ["AV", counts.AV, selectedFormation.AV]] as [string, number, number][]).map(([label, count, total]) => (
-            <div key={label} className="rounded-md bg-muted/60 px-1.5 py-1.5"><div className="font-bold">{label}</div><div className="mt-0.5 font-mono-num text-muted-foreground">{count}/{total}</div></div>
-          ))}
-        </div>
-        <div className="mt-3 flex-1 overflow-hidden rounded-xl border-2 border-emerald-700/70 bg-emerald-800 px-2 py-2 shadow-inner">
-          <div className="relative flex min-h-[218px] flex-col justify-between overflow-hidden rounded-md border border-white/35 bg-[linear-gradient(180deg,rgba(255,255,255,0.07),rgba(255,255,255,0.015))] py-2">
+      <section aria-label="Representação visual da formação" className="flex min-w-0 flex-col rounded-lg border border-border/70 bg-background/30 p-2">
+        <div className="flex min-h-[360px] flex-1 overflow-hidden rounded-xl border-2 border-emerald-700/70 bg-emerald-800 p-2 shadow-inner lg:min-h-[440px]">
+          <div className="relative flex min-h-[344px] flex-1 flex-col justify-between overflow-hidden rounded-md border border-white/35 bg-[linear-gradient(180deg,rgba(255,255,255,0.07),rgba(255,255,255,0.015))] py-3 lg:min-h-[424px]">
             <div className="pointer-events-none absolute inset-x-0 top-1/2 border-t border-white/30" />
             <div className="pointer-events-none absolute left-1/2 top-1/2 h-14 w-14 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/30" />
             <div className="pointer-events-none absolute inset-x-[28%] top-0 h-5 border-x border-b border-white/25" />
