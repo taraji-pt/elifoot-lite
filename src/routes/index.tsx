@@ -1117,7 +1117,7 @@ function Squad({ state, team, onPlayerClick }: { state: GameState; team: Team; o
     { position: "GR", slots: 1, label: "Guarda-redes" },
   ];
   return (
-    <>
+    <div className="space-y-4">
       <div className={card}>
       <div className="grid items-stretch gap-3 lg:grid-cols-2">
       <section aria-label="Resumo visual do onze" className="flex min-w-0 flex-col rounded-lg border border-border/70 bg-background/30 p-3">
@@ -1204,7 +1204,7 @@ function Squad({ state, team, onPlayerClick }: { state: GameState; team: Team; o
         })}
       </div>
       </div>
-    </>
+    </div>
   );
 }
 
@@ -1729,11 +1729,6 @@ function Standings({ state }: { state: GameState }) {
     <div className="space-y-4">
     <div className={card}>
       <DivisionPicker value={division} onChange={setDivision} />
-      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 rounded-md border border-border/70 bg-background/40 px-3 py-2 text-[11px] text-muted-foreground">
-        {division === 1 && <span className="inline-flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-sm bg-yellow-500" /> Campeão</span>}
-        {division > 1 && <span className="inline-flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-sm bg-green-500" /> Promoção</span>}
-        <span className="inline-flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-sm bg-red-500" /> Despromoção</span>
-      </div>
       {userRow && (
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           {aboveRow && (
@@ -1809,6 +1804,11 @@ function Standings({ state }: { state: GameState }) {
             })}
           </tbody>
         </table>
+      </div>
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 rounded-md border border-border/70 bg-background/40 px-3 py-2 text-[11px] text-muted-foreground">
+        {division === 1 && <span className="inline-flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-sm bg-yellow-500" /> Campeão</span>}
+        {division > 1 && <span className="inline-flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-sm bg-green-500" /> Promoção</span>}
+        <span className="inline-flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-sm bg-red-500" /> Despromoção</span>
       </div>
       {viewTeamId !== null && state.teams[viewTeamId] && (
         <TeamSquadModal state={state} team={state.teams[viewTeamId] as Team} onClose={() => setViewTeamId(null)} />
