@@ -1549,14 +1549,14 @@ function Match({ state, onPlayerClick }: { state: GameState; onPlayerClick: (pla
         </span>
       </div>
       <div className="mb-5 flex items-center justify-center gap-3 sm:gap-6">
-        <div className="min-w-0 flex-1 text-right">{halftime ? <div className="flex justify-end"><TeamBadge team={home} size={38} /></div> : <MatchTeam team={home} side="home" />}</div>
+        <div className="min-w-0 flex-1 text-right">{halftime ? <div className="flex justify-end"><TeamBadge team={home} size={60} /></div> : <MatchTeam team={home} side="home" />}</div>
         <div className="flex shrink-0 flex-col items-center">
           <div className={"font-mono-num text-5xl font-black leading-none tracking-tight sm:text-6xl " + cupOutcomeClass + (flashEvent && lastVisibleEvent === flashEvent && parseEvent(flashEvent).kind === "G" ? " animate-pulse" : "")}>
             {shownScore.home}<span className="mx-1.5 text-white/55">:</span>{shownScore.away}
           </div>
           <div className="mt-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white/65">Resultado</div>
         </div>
-        <div className="min-w-0 flex-1 text-left">{halftime ? <div className="flex justify-start"><TeamBadge team={away} size={38} /></div> : <MatchTeam team={away} side="away" />}</div>
+        <div className="min-w-0 flex-1 text-left">{halftime ? <div className="flex justify-start"><TeamBadge team={away} size={60} /></div> : <MatchTeam team={away} side="away" />}</div>
       </div>
       <div className="mx-auto flex max-w-md items-center justify-center gap-3 rounded-xl border border-white/10 bg-black/20 px-4 py-3">
         <div className="text-left">
