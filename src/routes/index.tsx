@@ -1163,14 +1163,6 @@ function Squad({ state, team, onPlayerClick }: { state: GameState; team: Team; o
       </div>
       </div>
       <div className={card}>
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <h3 className="text-sm font-bold uppercase tracking-wider">Jogadores do plantel</h3>
-        <span className="text-xs text-muted-foreground">{squad.length} jogadores</span>
-      </div>
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="text-sm">Titulares disponíveis: <b>{activeLineup.length}/11</b> · GR {counts.GR} · DEF {counts.DEF} · MED {counts.MED} · AV {counts.AV}</div>
-        <span className="text-xs text-muted-foreground">Selecciona a linha do jogador para o pôr/tirar do onze. Usa ⓘ para abrir a ficha.</span>
-      </div>
       {suspended.length > 0 && <div className="mb-3 rounded-md border border-red-500/50 bg-red-500/10 px-3 py-2 text-sm font-medium text-red-800 dark:text-red-200">🟥 Suspensos para o próximo jogo: <b>{suspended.map((p) => p.name).join(", ")}</b></div>}
       <div className="space-y-3">
         {(["GR", "DEF", "MED", "AV"] as const).map((position) => {
@@ -1213,7 +1205,7 @@ function PlayerTable({
   const sentOff = new Set(redCardIds);
   return (
     <table className="w-full table-fixed text-sm">
-      <colgroup><col className="w-[6%]" /><col className={hideValue ? "w-[48%]" : "w-[38%]"} /><col className="w-[14%]" /><col className="w-[12%]" />{!hideValue && <col className="w-[17%]" />}<col className={hideValue ? "w-[20%]" : "w-[13%]"} /></colgroup>
+      <colgroup><col className="w-[5%]" /><col className={hideValue ? "w-[48%]" : "w-[31%]"} /><col className="w-[8%]" /><col className="w-[8%]" />{!hideValue && <col className="w-[18%]" />}<col className={hideValue ? "w-[31%]" : "w-[30%]"} /></colgroup>
       <thead className="text-left text-xs text-muted-foreground"><tr><th className="py-1">Pos</th><th>Nome</th><th>Nac.</th><th className="text-left">Rating</th>{!hideValue && <th className="text-right">Valor</th>}<th /></tr></thead>
       <tbody>
         {players.map((p) => {
@@ -1226,7 +1218,7 @@ function PlayerTable({
             onKeyDown={(event) => { if (event.target !== event.currentTarget || isDisabled) return; if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onClick?.(p.id); } }}
             className={"border-t border-border " + (onClick && !isDisabled ? "cursor-pointer outline-none transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary " : "") + (isSentOff ? "bg-red-500/15 text-red-800 dark:text-red-200" : isDisabled ? "cursor-not-allowed bg-red-500/5 text-muted-foreground" : isStarter ? "bg-emerald-500/10" : "bg-transparent")}>
             <td className="py-2 font-mono-num text-xs">{p.position}</td><td className="truncate font-semibold">{p.name}</td><td><Flag code={p.nationality} /></td><td className="text-left font-mono-num">{p.rating}</td>{!hideValue && <td className="text-right font-mono-num text-xs text-muted-foreground">{formatMoney(p.transferValue)}</td>}
-            <td className="pl-1 text-right text-xs"><div className="flex items-center justify-end gap-1">{action?.(p)}{onPlayerClick && <button type="button" className="rounded-md border border-border bg-card px-1.5 py-1 font-bold text-foreground hover:border-primary hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" title={"Ver ficha de " + p.name} aria-label={"Ver ficha de " + p.name} onClick={(event) => { event.stopPropagation(); onPlayerClick(p.id); }}>ⓘ</button>}</div></td>
+            <td className="pl-1 text-right text-xs"><div className="flex flex-wrap items-center justify-end gap-1">{action?.(p)}{onPlayerClick && <button type="button" className="rounded-md border border-border bg-card px-1.5 py-1 font-bold text-foreground hover:border-primary hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" title={"Ver ficha de " + p.name} aria-label={"Ver ficha de " + p.name} onClick={(event) => { event.stopPropagation(); onPlayerClick(p.id); }}>ⓘ</button>}</div></td>
           </tr>;
         })}
       </tbody>
