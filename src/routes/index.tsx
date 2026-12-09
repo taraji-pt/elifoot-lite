@@ -1152,7 +1152,6 @@ function Squad({ state, team, onPlayerClick }: { state: GameState; team: Team; o
             })}
           </div>
         </div>
-        <p className="mt-2 text-center text-[11px] text-muted-foreground">Representação visual da formação seleccionada; não altera as instruções tácticas do jogo.</p>
       </section>
       <section className="min-w-0 rounded-lg border border-border/70 bg-background/20 p-3">
         <div className="mb-2 text-sm font-semibold">Formação táctica</div>
