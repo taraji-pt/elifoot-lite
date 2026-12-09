@@ -441,44 +441,43 @@ function StartingLineups({ home, away, state, onPlayerClick }: { home: Team; awa
       .map((id) => state.players[id])
       .filter((player): player is Player => Boolean(player));
 
-  const renderList = (team: Team, reverse = false) => {
+  const renderList = (team: Team, side: "home" | "away") => {
     const players = playersFor(team);
+    const reverse = side === "away";
     return (
-      <div className="rounded-lg border border-border/70 bg-background/20 p-3">
-        <ol className="space-y-1">
+      <section className="min-w-0 overflow-hidden rounded-xl border border-white/15 bg-black/20 text-left shadow-lg backdrop-blur-sm">
+        <div className="flex items-center gap-2 border-b border-white/10 px-3 py-3 sm:px-4">
+          <TeamBadge team={team} size={30} />
+          <div className="min-w-0 flex-1">
+            <div className="truncate text-xs font-black uppercase tracking-[0.14em] text-white">{team.name}</div>
+            <div className="mt-0.5 text-[9px] font-semibold uppercase tracking-wider text-white/45">{side === "home" ? "Equipa da casa" : "Equipa visitante"}</div>
+          </div>
+          <span className="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[9px] font-bold tracking-wider text-white/55">11 INICIAIS</span>
+        </div>
+        <ol className="space-y-0.5 p-2 sm:p-3">
           {players.map((player, index) => (
-            <li
-              key={player.id}
-              className={`flex items-center gap-2 text-sm ${reverse ? "justify-end text-right" : ""}`}
-            >
-              {reverse ? (
-                <>
-                  <button type="button" className="min-w-0 truncate text-left hover:underline" onClick={() => onPlayerClick(player.id)}>{player.name}</button>
-                  <Flag code={player.nationality} size={16} />
-                  <span className="w-7 shrink-0 text-left font-mono-num text-xs text-muted-foreground">{player.position}</span>
-                  <span className="w-5 shrink-0 text-right text-xs text-muted-foreground">{index + 1}</span>
-                </>
-              ) : (
-                <>
-                  <span className="w-5 shrink-0 text-left text-xs text-muted-foreground">{index + 1}</span>
-                  <span className="w-7 shrink-0 font-mono-num text-xs text-muted-foreground">{player.position}</span>
-                  <Flag code={player.nationality} size={16} />
-                  <button type="button" className="min-w-0 truncate text-left hover:underline" onClick={() => onPlayerClick(player.id)}>{player.name}</button>
-                </>
-              )}
+            <li key={player.id} className={`flex min-w-0 items-center gap-2 rounded-md px-2 py-2 transition-colors hover:bg-white/5 ${reverse ? "flex-row-reverse text-right" : ""}`}>
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-white/5 font-mono-num text-[10px] font-bold text-white/45">{String(index + 1).padStart(2, "0")}</span>
+              <span className="w-7 shrink-0 rounded bg-white/5 py-1 text-center font-mono-num text-[9px] font-black text-white/65">{player.position}</span>
+              <Flag code={player.nationality} size={17} />
+              <button type="button" className={`min-w-0 flex-1 truncate text-sm font-medium text-white/90 hover:text-white hover:underline ${reverse ? "text-right" : "text-left"}`} onClick={() => onPlayerClick(player.id)}>{player.name}</button>
             </li>
           ))}
         </ol>
-      </div>
+      </section>
     );
   };
 
   return (
-    <div className="mx-auto mt-5 max-w-2xl">
-      <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Onzes iniciais</div>
-      <div className="grid gap-3 sm:grid-cols-2">
-        {renderList(home)}
-        {renderList(away, true)}
+    <div className="mx-auto mt-7 max-w-5xl">
+      <div className="mb-3 flex items-center justify-center gap-3">
+        <span className="h-px flex-1 bg-gradient-to-r from-transparent to-white/20" />
+        <span className="text-[10px] font-black uppercase tracking-[0.22em] text-white/55">Onze inicial</span>
+        <span className="h-px flex-1 bg-gradient-to-l from-transparent to-white/20" />
+      </div>
+      <div className="grid gap-3 md:grid-cols-2">
+        {renderList(home, "home")}
+        {renderList(away, "away")}
       </div>
     </div>
   );
@@ -1374,41 +1373,49 @@ function Match({ state, onPlayerClick }: { state: GameState; onPlayerClick: (pla
     const availableCount = team.lineup.filter((id) => (state.suspensions?.[id] ?? 0) <= 0).length;
     const ok = availableCount === 11;
     return (
-      <div className={`${card} relative isolate overflow-hidden text-center`}>
-        <MatchStadium team={home} imageSrc={stadiumImageSrc({ ...home, stadiumImage: homeStadiumImage })} onClick={() => setStadiumOpen(true)} />
-        <div className="text-sm font-semibold text-muted-foreground">
-          {isCup
-            ? `🏆 Taça — ${state.cup.rounds[state.cup.currentRound]?.name ?? "Eliminatória"}`
-            : `Jornada ${state.round}`}
-        </div>
-        {isCup && (
-          <div className="mt-2 text-xs text-muted-foreground">
-            O teu jogo da Liga já terminou. Agora é a tua vez na Taça.
-          </div>
+      <div className="relative isolate overflow-hidden rounded-2xl border border-white/15 bg-[#10251B] p-3 text-center shadow-2xl sm:p-5 lg:p-7">
+        {homeStadiumImage && (
+          <img src={stadiumImageSrc({ ...home, stadiumImage: homeStadiumImage })} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25" onError={(e) => { e.currentTarget.style.display = "none"; }} />
         )}
-
-      {stadiumOpen && (
-        <StadiumModal
-          team={{ ...home, stadiumImage: homeStadiumImage }}
-          onClose={() => setStadiumOpen(false)}
-        />
-      )}
-      <div className="mx-auto my-6 grid max-w-2xl grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4 text-lg">
-          <div className="flex justify-end">
-            <MatchTeam team={home} side="home" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(255,255,255,0.10),transparent_55%),linear-gradient(180deg,rgba(5,18,12,0.78),rgba(7,23,15,0.94))]" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-1/3 opacity-20" style={{ background: `linear-gradient(90deg, ${home.primaryColor}, transparent)` }} />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-1/3 opacity-20" style={{ background: `linear-gradient(270deg, ${away.primaryColor}, transparent)` }} />
+        <div className="relative z-10">
+          <div className="mx-auto flex flex-col items-center gap-1 text-white/65">
+            <MatchStadium team={home} imageSrc={stadiumImageSrc({ ...home, stadiumImage: homeStadiumImage })} onClick={() => setStadiumOpen(true)} />
+            <div className="text-[10px] font-black uppercase tracking-[0.2em] text-white/45">
+              {isCup ? `Taça · ${state.cup.rounds[state.cup.currentRound]?.name ?? "Eliminatória"}` : `Jornada ${state.round}`}
+            </div>
           </div>
-          <span className="shrink-0 text-muted-foreground">vs</span>
-          <div className="flex justify-start">
-            <MatchTeam team={away} side="away" />
+          {isCup && <div className="mt-2 text-xs text-white/55">O teu jogo da Liga já terminou. Agora é a tua vez na Taça.</div>}
+
+          {stadiumOpen && (
+            <StadiumModal
+              team={{ ...home, stadiumImage: homeStadiumImage }}
+              onClose={() => setStadiumOpen(false)}
+            />
+          )}
+
+          <div className="mx-auto my-6 grid max-w-4xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:my-8 sm:gap-6">
+            <div className="flex min-w-0 justify-end">
+              <MatchTeam team={home} side="home" size={68} />
+            </div>
+            <div className="flex flex-col items-center gap-1">
+              <span className="font-club-name text-xl font-black italic text-white/35 sm:text-3xl">VS</span>
+              <span className="h-7 w-px bg-gradient-to-b from-transparent via-white/25 to-transparent" />
+            </div>
+            <div className="flex min-w-0 justify-start">
+              <MatchTeam team={away} side="away" size={68} />
+            </div>
           </div>
-        </div>
 
-        <StartingLineups home={home} away={away} state={state} onPlayerClick={onPlayerClick} />
+          <StartingLineups home={home} away={away} state={state} onPlayerClick={onPlayerClick} />
 
-        {!ok && <p className="mb-3 mt-4 text-sm text-destructive">Precisas de 11 jogadores disponíveis no onze. Jogadores expulsos ficam fora do próximo jogo, seja Liga ou Taça.</p>}
-        <div className="mt-4 flex flex-wrap justify-center gap-2">
-          <button className={btn} disabled={!ok} onClick={startMatch}>Jogar jogo</button>
-          <button className={btn2} disabled={!ok} onClick={simulateMatch}>Simular jogo</button>
+          {!ok && <p className="mb-3 mt-4 rounded-lg border border-red-400/30 bg-red-500/10 px-3 py-2 text-sm text-red-200">Precisas de 11 jogadores disponíveis no onze. Jogadores expulsos ficam fora do próximo jogo, seja Liga ou Taça.</p>}
+          <div className="mt-6 flex flex-wrap justify-center gap-2.5">
+            <button className="min-w-40 rounded-lg px-6 py-3 text-sm font-black text-[#17251A] shadow-lg transition-transform hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-40" style={{ backgroundColor: home.primaryColor || "#E2D52B" }} disabled={!ok} onClick={startMatch}>Jogar jogo</button>
+            <button className="min-w-36 rounded-lg border border-white/20 bg-white/5 px-5 py-3 text-sm font-semibold text-white/85 shadow-sm backdrop-blur-sm transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40" disabled={!ok} onClick={simulateMatch}>Simular jogo</button>
+          </div>
         </div>
       </div>
     );
