@@ -2142,8 +2142,6 @@ function Calendar({ state }: { state: GameState }) {
     const played = isPlayed(entry);
     const home = state.teams[homeId] as Team;
     const away = state.teams[awayId] as Team;
-    const isHome = homeId === team.id;
-    const opponent = isHome ? away : home;
     const score = played ? `${homeGoals}-${awayGoals}` : "vs";
     const id = entry === currentEntry ? "calendar-current-round" : undefined;
     return (
