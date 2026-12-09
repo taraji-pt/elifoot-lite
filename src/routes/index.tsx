@@ -2525,12 +2525,13 @@ function CupView({ state }: { state: GameState }) {
                         <div className={`flex min-w-0 items-center gap-1.5 ${side === "away" ? "flex-row-reverse text-right" : ""}`}>
                           <span className="shrink-0">
                             {team.id === state.userTeamId ? (
-                              <TeamIdentityWithFlag team={team} size={22} />
+                              <TeamIdentityWithFlag team={team} size={22} reverse={side === "away"} />
                             ) : (
                               <ClickableTeamIdentityWithFlag
                                 team={team}
                                 size={22}
                                 className="max-w-full"
+                                reverse={side === "away"}
                                 onClick={() => setViewTeamId(team.id)}
                                 title={`Ver plantel de ${team.name}`}
                               />
