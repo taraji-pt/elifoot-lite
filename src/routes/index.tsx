@@ -1044,18 +1044,19 @@ function CelebrationPopup({ state }: { state: GameState }) {
   const celebration = state.celebration;
   if (!celebration) return null;
   const team = state.teams[celebration.teamId] as Team;
-  const title =
-    celebration.type === "double"
-      ? "DOBRADINHA!"
-      : celebration.type === "league"
-        ? "CAMPEÕES!"
-        : celebration.type === "cup"
-          ? "VENCEDORES DA TAÇA!"
-          : "SUBIDA DE DIVISÃO!";
+  const title = celebration.type === "double" ? "DOBRADINHA!" : celebration.type === "league" ? "CAMPEÕES!" : celebration.type === "cup" ? "VENCEDORES DA TAÇA!" : "SUBIDA DE DIVISÃO!";
+  const celebratesTitle = celebration.type === "league" || celebration.type === "cup" || celebration.type === "double";
+  const confettiColors = ["#f5c542", "#f97316", "#22c55e", "#3b82f6", "#ec4899", "#a78bfa"];
 
   return (
     <div className="game-modal-backdrop fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/70 p-4">
-      <div className="game-modal-panel max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-xl border border-primary bg-card p-6 text-center shadow-2xl">
+      {celebratesTitle && <>
+        <style>{`@keyframes trophy-confetti-fall { 0% { transform: translate3d(0,-12vh,0) rotate(0deg); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate3d(var(--confetti-drift),110vh,0) rotate(var(--confetti-spin)); opacity: 0.9; } } @media (prefers-reduced-motion: reduce) { .trophy-confetti { animation: none !important; display: none; } }`}</style>
+        <div className="pointer-events-none fixed inset-0 z-[1] overflow-hidden" aria-hidden="true">
+          {Array.from({ length: 42 }, (_, i) => <span key={i} className="trophy-confetti absolute top-0 h-2.5 w-1.5 rounded-[1px]" style={{ left: `${(i * 47 + 9) % 100}%`, backgroundColor: confettiColors[i % confettiColors.length], animation: `trophy-confetti-fall ${2.6 + (i % 7) * 0.22}s linear ${(i % 11) * 0.17}s infinite`, ["--confetti-drift"]: `${(i % 2 ? 1 : -1) * (18 + (i % 5) * 9)}px`, ["--confetti-spin"]: `${(i % 2 ? 1 : -1) * (360 + (i % 4) * 180)}deg` } as React.CSSProperties} />)}
+        </div>
+      </>}
+      <div className="game-modal-panel relative z-[2] mt-8 max-h-[calc(100dvh-4rem)] w-full max-w-md overflow-y-auto rounded-xl border border-primary bg-card p-6 text-center shadow-2xl">
         <div className="text-5xl">{celebration.type === "double" ? "🏆🏆" : celebration.type === "promotion" ? "⬆️🏆" : "🏆"}</div>
         <div className="mt-3 text-2xl font-black tracking-wide text-primary">{title}</div>
         <div className="mt-2 text-lg font-semibold">{team?.name}</div>
@@ -2441,107 +2442,84 @@ function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: 
 function CupView({ state }: { state: GameState }) {
   const cup = state.cup;
   const [viewTeamId, setViewTeamId] = useState<number | null>(null);
+  const [highlightTeamId, setHighlightTeamId] = useState<number | null>(null);
+  const currentRoundIndex = cup.rounds.findIndex((round) => round.ties.some((tie) => tie.winnerId === null));
+  const displayedRounds = [...cup.rounds].map((round, index) => ({ round, index })).reverse();
+
   return (
     <div className="space-y-4">
-      {cup.winnerId !== null && (
-        <div className={`${card} text-center`}>
-          🏆 Vencedor: <TeamIdentity team={state.teams[cup.winnerId] as Team} bold />
-        </div>
-      )}
-      <p className="text-xs text-muted-foreground">
-        Eliminatórias disputadas nas jornadas {GAME_CONFIG.cupRounds.join(", ")}.
-      </p>
-      {[...cup.rounds].reverse().map((round, i) => (
-        <div key={i} className={card}>
-          <div className="mb-2 font-semibold">{round.name}</div>
-          <div className={round.ties.length === 1 ? "mx-auto grid w-full max-w-2xl gap-3" : "grid gap-3 sm:grid-cols-2 sm:gap-5"}>
-            {(round.ties.length === 1 ? [0] : [0, 1]).map((half) => {
-              const start = Math.floor(round.ties.length / 2) * half;
-              const end = half === 0 ? Math.ceil(round.ties.length / 2) : round.ties.length;
-              const ties = round.ties.slice(start, end);
-              return (
-                <div key={half} className="rounded-lg border border-border/70 bg-background/20 p-2.5 sm:p-3">
-                  <div className="space-y-1.5">
-                    {ties.map((tie, j) => {
-                      const h = state.teams[tie.homeId] as Team;
-                      const a = state.teams[tie.awayId] as Team;
-              const mine = tie.homeId === state.userTeamId || tie.awayId === state.userTeamId;
-              let penaltyClass = "";
-              if (tie.penalties) {
-                const userWon = tie.winnerId === state.userTeamId;
-                const userInvolved = tie.homeId === state.userTeamId || tie.awayId === state.userTeamId;
-                if (userWon) penaltyClass = "text-green-600 dark:text-green-400 font-bold";
-                else if (userInvolved) penaltyClass = "text-red-600 dark:text-red-400 font-bold";
-              }
-              const score = tie.homeGoals === null
-                ? "–"
-                : String(tie.homeGoals) + "-" + String(tie.awayGoals) + (tie.penalties ? " (p)" : "");
-              const userAdvanced = mine && tie.winnerId === state.userTeamId;
-              const userEliminated = mine && tie.winnerId !== null && tie.winnerId !== state.userTeamId;
-              const userOutcome = mine && tie.winnerId !== null
-                ? tie.winnerId === state.userTeamId
-                  ? tie.penalties ? "✓ Ganhou nos penáltis" : "✓ Ganhou aos 90'"
-                  : tie.penalties ? "✕ Perdeu nos penáltis" : "✕ Perdeu aos 90'"
-                : null;
-              return (
-                <div
-                  key={j}
-                  className={`rounded px-2 py-1 text-sm ${mine ? "bg-primary/10" : ""}`}
-                >
-                  <div className="grid grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)] items-center gap-2">
-                    <div className={`min-w-0 ${tie.winnerId === h.id ? "font-bold" : ""}`}>
-                      {h.id === state.userTeamId ? (
-                        <TeamIdentityWithFlag team={h} size={20} className="w-full justify-start" />
-                      ) : (
-                        <ClickableTeamIdentityWithFlag
-                          team={h}
-                          size={20}
-                          className="w-full"
-                          onClick={() => setViewTeamId(h.id)}
-                          title={`Ver plantel de ${h.name}`}
-                        />
-                      )}
-                    </div>
-                    <span className={`w-14 text-center font-mono-num ${penaltyClass}`}>
-                      {score}
-                    </span>
-                    <div className={`min-w-0 flex justify-end ${tie.winnerId === a.id ? "font-bold" : ""}`}>
-                      {a.id === state.userTeamId ? (
-                        <TeamIdentityWithFlag team={a} size={20} className="w-full justify-end" reverse />
-                      ) : (
-                        <ClickableTeamIdentityWithFlag
-                          team={a}
-                          size={20}
-                          reverse
-                          className="w-full"
-                          onClick={() => setViewTeamId(a.id)}
-                          title={`Ver plantel de ${a.name}`}
-                        />
-                      )}
-                    </div>
-                  </div>
-                      {userOutcome && (
-                        <div className={`mt-1 text-center text-xs font-bold ${userAdvanced ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400"}`}>
-                          {userOutcome}
-                        </div>
-                      )}
-                    </div>
-                    );
-                  })}
-                  </div>
-                </div>
-              );
-            })}
+      <div className="relative overflow-hidden rounded-xl border border-amber-500/30 bg-gradient-to-br from-amber-500/10 via-card to-card p-4">
+        <div className="pointer-events-none absolute -right-5 -top-8 text-8xl opacity-[0.08]" aria-hidden="true">🏆</div>
+        <div className="relative flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div className="text-[10px] font-black uppercase tracking-[0.24em] text-amber-600 dark:text-amber-400">Competição a eliminar</div>
+            <div className="mt-1 text-2xl font-black tracking-tight">A Taça</div>
+            <div className="mt-1 text-xs text-muted-foreground">Eliminatórias disputadas nas jornadas {GAME_CONFIG.cupRounds.join(", ")}.</div>
           </div>
+          {cup.winnerId !== null && state.teams[cup.winnerId] && (
+            <div className="flex items-center gap-3 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 shadow-sm">
+              <span className="text-3xl">🏆</span>
+              <div><div className="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">Ergueu a Taça</div><TeamIdentity team={state.teams[cup.winnerId] as Team} bold /></div>
+            </div>
+          )}
+          {cup.winnerId === null && currentRoundIndex >= 0 && (
+            <div className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">Em disputa</div>
+              <div className="text-sm font-bold">{cup.rounds[currentRoundIndex]?.name}</div>
+            </div>
+          )}
         </div>
-      ))}
-      {viewTeamId !== null && state.teams[viewTeamId] && (
-        <TeamSquadModal
-          state={state}
-          team={state.teams[viewTeamId] as Team}
-          onClose={() => setViewTeamId(null)}
-        />
-      )}
+        <div className="relative mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-amber-500/20 pt-2 text-[10px] text-muted-foreground">
+          <span className="inline-flex items-center gap-1"><i className="h-2 w-2 rounded-full bg-amber-500" /> Apurado</span>
+          <span className="inline-flex items-center gap-1"><i className="h-2 w-2 rounded-full bg-muted-foreground/40" /> Eliminado</span>
+          <span className="ml-auto">Passa o cursor sobre uma equipa para seguir o seu percurso</span>
+        </div>
+      </div>
+      {displayedRounds.map(({ round, index }) => {
+        const isCurrent = index === currentRoundIndex;
+        const isComplete = round.ties.every((tie) => tie.winnerId !== null);
+        return (
+          <section key={index} className={`overflow-hidden rounded-xl border ${isCurrent ? "border-amber-500/60 bg-amber-500/[0.035] shadow-sm shadow-amber-500/5" : "border-border bg-card"}`}>
+            <div className={`flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2.5 ${isCurrent ? "border-amber-500/30 bg-amber-500/10" : "border-border bg-background/30"}`}>
+              <div className="flex items-center gap-2"><span className={`h-2 w-2 rounded-full ${isCurrent ? "bg-amber-500 shadow-[0_0_0_3px_rgba(245,158,11,0.15)]" : isComplete ? "bg-muted-foreground/40" : "bg-primary/60"}`} /><h3 className="text-sm font-black tracking-wide">{round.name}</h3></div>
+              {isCurrent ? <span className="rounded-full bg-amber-500 px-2.5 py-1 text-[9px] font-black uppercase tracking-wider text-black">Em jogo</span> : isComplete ? <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Concluída</span> : <span className="text-[10px] text-muted-foreground">Por disputar</span>}
+            </div>
+            <div className={`grid gap-2.5 p-3 ${round.ties.length === 1 ? "mx-auto w-full max-w-2xl" : "sm:grid-cols-2"}`}>
+              {round.ties.map((tie, j) => {
+                const h = state.teams[tie.homeId] as Team;
+                const a = state.teams[tie.awayId] as Team;
+                const involved = highlightTeamId === h.id || highlightTeamId === a.id;
+                const pathMatch = highlightTeamId !== null && involved;
+                const dimmed = highlightTeamId !== null && !involved;
+                const homeWon = tie.winnerId === h.id;
+                const awayWon = tie.winnerId === a.id;
+                const mine = tie.homeId === state.userTeamId || tie.awayId === state.userTeamId;
+                const score = tie.homeGoals === null ? "–" : `${tie.homeGoals}-${tie.awayGoals}`;
+                const userOutcome = mine && tie.winnerId !== null ? tie.winnerId === state.userTeamId ? (tie.penalties ? "Apurou-se nos penáltis" : "Apurou-se") : (tie.penalties ? "Eliminado nos penáltis" : "Eliminado") : null;
+                const teamButton = (team: Team, side: "home" | "away", won: boolean) => {
+                  const identity = <span className={`flex min-w-0 items-center gap-2 ${side === "away" ? "flex-row-reverse text-right" : ""} ${won ? "font-black" : "font-medium"} ${tie.winnerId !== null && !won ? "opacity-45 grayscale" : ""}`}><TeamBadge team={team} size={26} /><span className="min-w-0 truncate">{team.name}</span>{won && <span className="text-[10px] text-amber-500" aria-label="Apurado">●</span>}</span>;
+                  const highlightProps = { onMouseEnter: () => setHighlightTeamId(team.id), onMouseLeave: () => setHighlightTeamId(null), onFocus: () => setHighlightTeamId(team.id), onBlur: () => setHighlightTeamId(null) };
+                  return team.id === state.userTeamId ? <span {...highlightProps} className="min-w-0 cursor-default">{identity}</span> : (
+                    <button type="button" className={`min-w-0 rounded-md px-1 py-1 text-left transition-colors hover:bg-amber-500/10 focus:outline-none focus:ring-2 focus:ring-amber-500/50 ${side === "away" ? "text-right" : ""}`} {...highlightProps} onClick={() => setViewTeamId(team.id)} title={`Ver plantel de ${team.name} · realçar percurso`}>{identity}</button>
+                  );
+                };
+                return (
+                  <div key={j} className={`rounded-lg border p-2.5 transition-all duration-200 ${pathMatch ? "border-amber-500 bg-amber-500/10 shadow-md shadow-amber-500/10 scale-[1.01]" : mine ? "border-primary/30 bg-primary/[0.045]" : "border-border/70 bg-background/35"} ${dimmed ? "opacity-30" : "opacity-100"}`}>
+                    <div className="grid grid-cols-[minmax(0,1fr)_54px_minmax(0,1fr)] items-center gap-1.5">
+                      {teamButton(h, "home", homeWon)}
+                      <div className="text-center"><div className={`font-mono-num text-sm font-black ${tie.penalties ? "text-amber-600 dark:text-amber-400" : ""}`}>{score}</div>{tie.penalties && <div className="mt-0.5 text-[8px] font-black uppercase tracking-wider text-amber-600 dark:text-amber-400">Pen.</div>}</div>
+                      {teamButton(a, "away", awayWon)}
+                    </div>
+                    {userOutcome && <div className={`mt-1.5 text-center text-[10px] font-bold ${tie.winnerId === state.userTeamId ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400"}`}>{userOutcome}</div>}
+                    {tie.penalties && <div className="mt-1 text-center text-[9px] font-semibold text-amber-700 dark:text-amber-300">Decidido nas grandes penalidades</div>}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })}
+      {viewTeamId !== null && state.teams[viewTeamId] && <TeamSquadModal state={state} team={state.teams[viewTeamId] as Team} onClose={() => setViewTeamId(null)} />}
     </div>
   );
 }
