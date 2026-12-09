@@ -1117,8 +1117,9 @@ function Squad({ state, team, onPlayerClick }: { state: GameState; team: Team; o
     { position: "GR", slots: 1, label: "Guarda-redes" },
   ];
   return (
-    <div className={card}>
-      <div className="mb-3 grid items-stretch gap-3 lg:grid-cols-2">
+    <>
+      <div className={card}>
+      <div className="grid items-stretch gap-3 lg:grid-cols-2">
       <section aria-label="Resumo visual do onze" className="flex min-w-0 flex-col rounded-lg border border-border/70 bg-background/30 p-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div><div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Onze inicial</div><div className="mt-0.5 text-lg font-black">{selectedFormationName}</div></div>
@@ -1171,6 +1172,12 @@ function Squad({ state, team, onPlayerClick }: { state: GameState; team: Team; o
         <p className="mt-2 text-xs text-muted-foreground">Escolhe uma formação para selecionar automaticamente os melhores jogadores disponíveis em cada posição. Podes depois ajustar o onze manualmente.</p>
       </section>
       </div>
+      </div>
+      <div className={card}>
+      <div className="mb-3 flex items-center justify-between gap-2">
+        <h3 className="text-sm font-bold uppercase tracking-wider">Jogadores do plantel</h3>
+        <span className="text-xs text-muted-foreground">{squad.length} jogadores</span>
+      </div>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="text-sm">Titulares disponíveis: <b>{activeLineup.length}/11</b> · GR {counts.GR} · DEF {counts.DEF} · MED {counts.MED} · AV {counts.AV}</div>
         <span className="text-xs text-muted-foreground">Selecciona a linha do jogador para o pôr/tirar do onze. Usa ⓘ para abrir a ficha.</span>
@@ -1196,7 +1203,8 @@ function Squad({ state, team, onPlayerClick }: { state: GameState; team: Team; o
           );
         })}
       </div>
-    </div>
+      </div>
+    </>
   );
 }
 
