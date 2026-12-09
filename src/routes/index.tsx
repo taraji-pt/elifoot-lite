@@ -447,7 +447,6 @@ function StartingLineups({ home, away, state, onPlayerClick }: { home: Team; awa
     return (
       <section className="min-w-0 overflow-hidden rounded-xl border border-white/15 bg-black/20 text-left shadow-lg backdrop-blur-sm">
         <div className="flex items-center gap-2 border-b border-white/10 px-3 py-3 sm:px-4">
-          <TeamBadge team={team} size={30} />
           <div className="min-w-0 flex-1">
             <div className="truncate text-xs font-black uppercase tracking-[0.14em] text-white">{team.name}</div>
             <div className="mt-0.5 text-[9px] font-semibold uppercase tracking-wider text-white/45">{side === "home" ? "Equipa da casa" : "Equipa visitante"}</div>
@@ -1374,10 +1373,7 @@ function Match({ state, onPlayerClick }: { state: GameState; onPlayerClick: (pla
     const ok = availableCount === 11;
     return (
       <div className="relative isolate overflow-hidden rounded-2xl border border-white/15 bg-[#10251B] p-3 text-center shadow-2xl sm:p-5 lg:p-7">
-        {homeStadiumImage && (
-          <img src={stadiumImageSrc({ ...home, stadiumImage: homeStadiumImage })} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25" onError={(e) => { e.currentTarget.style.display = "none"; }} />
-        )}
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(255,255,255,0.10),transparent_55%),linear-gradient(180deg,rgba(5,18,12,0.78),rgba(7,23,15,0.94))]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(255,255,255,0.12),transparent_52%),radial-gradient(ellipse_at_0%_55%,rgba(25,92,57,0.30),transparent_48%),radial-gradient(ellipse_at_100%_55%,rgba(25,92,57,0.24),transparent_48%),linear-gradient(135deg,#10251B_0%,#183728_48%,#0B1C14_100%)]" />
         <div className="pointer-events-none absolute inset-y-0 left-0 w-1/3 opacity-20" style={{ background: `linear-gradient(90deg, ${home.primaryColor}, transparent)` }} />
         <div className="pointer-events-none absolute inset-y-0 right-0 w-1/3 opacity-20" style={{ background: `linear-gradient(270deg, ${away.primaryColor}, transparent)` }} />
         <div className="relative z-10">
@@ -1413,7 +1409,7 @@ function Match({ state, onPlayerClick }: { state: GameState; onPlayerClick: (pla
 
           {!ok && <p className="mb-3 mt-4 rounded-lg border border-red-400/30 bg-red-500/10 px-3 py-2 text-sm text-red-200">Precisas de 11 jogadores disponíveis no onze. Jogadores expulsos ficam fora do próximo jogo, seja Liga ou Taça.</p>}
           <div className="mt-6 flex flex-wrap justify-center gap-2.5">
-            <button className="min-w-40 rounded-lg px-6 py-3 text-sm font-black text-[#17251A] shadow-lg transition-transform hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-40" style={{ backgroundColor: home.primaryColor || "#E2D52B" }} disabled={!ok} onClick={startMatch}>Jogar jogo</button>
+            <button className="min-w-40 rounded-lg bg-[#E2D52B] px-6 py-3 text-sm font-black text-[#17251A] shadow-lg transition-transform hover:-translate-y-0.5 hover:bg-[#F0E34A] hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-40" disabled={!ok} onClick={startMatch}>Jogar jogo</button>
             <button className="min-w-36 rounded-lg border border-white/20 bg-white/5 px-5 py-3 text-sm font-semibold text-white/85 shadow-sm backdrop-blur-sm transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40" disabled={!ok} onClick={simulateMatch}>Simular jogo</button>
           </div>
         </div>
