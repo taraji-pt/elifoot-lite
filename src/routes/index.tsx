@@ -1718,22 +1718,20 @@ function Standings({ state }: { state: GameState }) {
     <div className="space-y-4">
     <div className={card}>
       <DivisionPicker value={division} onChange={setDivision} />
-      {userRow && (
-        <div className="mt-3 grid gap-2 sm:grid-cols-2">
-          {aboveRow && (
-            <div className="rounded-md border border-border bg-background/50 px-3 py-2 text-xs">
-              <span className="text-muted-foreground">Lugar imediatamente acima</span>
-              <div className="mt-0.5 font-semibold">{aboveRow.points - userRow.points} {aboveRow.points - userRow.points === 1 ? "ponto" : "pontos"} de diferença</div>
-            </div>
-          )}
-          {promotionRow && (
-            <div className="rounded-md border border-green-500/30 bg-green-500/5 px-3 py-2 text-xs">
-              <span className="text-muted-foreground">Próxima posição de promoção</span>
-              <div className="mt-0.5 font-semibold text-green-700 dark:text-green-300">{promotionRow.points - userRow.points} {promotionRow.points - userRow.points === 1 ? "ponto" : "pontos"} para alcançar</div>
-            </div>
-          )}
-        </div>
-      )}
+      <div className="mt-3 grid min-h-[58px] grid-cols-1 gap-2 sm:grid-cols-2">
+        {aboveRow && userRow ? (
+          <div className="rounded-md border border-border bg-background/50 px-3 py-2 text-xs">
+            <span className="text-muted-foreground">Lugar imediatamente acima</span>
+            <div className="mt-0.5 font-semibold">{aboveRow.points - userRow.points} {aboveRow.points - userRow.points === 1 ? "ponto" : "pontos"} de diferença</div>
+          </div>
+        ) : <div aria-hidden="true" className="invisible rounded-md border px-3 py-2 text-xs" />}
+        {promotionRow && userRow ? (
+          <div className="rounded-md border border-green-500/30 bg-green-500/5 px-3 py-2 text-xs">
+            <span className="text-muted-foreground">Próxima posição de promoção</span>
+            <div className="mt-0.5 font-semibold text-green-700 dark:text-green-300">{promotionRow.points - userRow.points} {promotionRow.points - userRow.points === 1 ? "ponto" : "pontos"} para alcançar</div>
+          </div>
+        ) : <div aria-hidden="true" className="invisible rounded-md border px-3 py-2 text-xs" />}
+      </div>
       <div className="mt-3 overflow-x-auto">
         <table className="w-full min-w-[420px] text-sm">
           <thead className="text-left text-[11px] text-muted-foreground">
