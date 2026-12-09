@@ -445,15 +445,8 @@ function StartingLineups({ home, away, state, onPlayerClick }: { home: Team; awa
     const players = playersFor(team);
     const reverse = side === "away";
     return (
-      <section className="min-w-0 overflow-hidden rounded-xl border border-white/15 bg-black/20 text-left shadow-lg backdrop-blur-sm">
-        <div className="flex items-center gap-2 border-b border-white/10 px-3 py-3 sm:px-4">
-          <div className="min-w-0 flex-1">
-            <div className="truncate text-xs font-black uppercase tracking-[0.14em] text-white">{team.name}</div>
-            <div className="mt-0.5 text-[9px] font-semibold uppercase tracking-wider text-white/45">{side === "home" ? "Equipa da casa" : "Equipa visitante"}</div>
-          </div>
-          <span className="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[9px] font-bold tracking-wider text-white/55">11 INICIAIS</span>
-        </div>
-        <ol className="space-y-0.5 p-2 sm:p-3">
+      <section className="min-w-0 overflow-hidden rounded-xl border border-white/15 bg-black/20 p-2 text-left shadow-lg backdrop-blur-sm sm:p-3">
+        <ol className="space-y-0.5">
           {players.map((player, index) => (
             <li key={player.id} className={`flex min-w-0 items-center gap-2 rounded-md px-2 py-2 transition-colors hover:bg-white/5 ${reverse ? "flex-row-reverse text-right" : ""}`}>
               <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-white/5 font-mono-num text-[10px] font-bold text-white/45">{String(index + 1).padStart(2, "0")}</span>
