@@ -1361,7 +1361,6 @@ function Match({ state, onPlayerClick }: { state: GameState; onPlayerClick: (pla
           className="pointer-events-none absolute inset-0"
           style={{
             background: `linear-gradient(90deg, ${home.primaryColor} 0%, ${home.primaryColor} 18%, #10251B 50%, ${away.primaryColor} 82%, ${away.primaryColor} 100%)`,
-        textShadow: "0 1px 4px rgba(0,0,0,0.9), 0 0 9px rgba(0,0,0,0.5)",
           }}
           aria-hidden="true"
         />
@@ -1539,6 +1538,7 @@ function Match({ state, onPlayerClick }: { state: GameState; onPlayerClick: (pla
       className="rounded-2xl border border-white/20 px-4 py-5 text-center text-white shadow-lg sm:px-6 sm:py-7"
       style={{
         background: `linear-gradient(90deg, ${home.primaryColor} 0%, ${home.primaryColor} 18%, #10251B 50%, ${away.primaryColor} 82%, ${away.primaryColor} 100%)`,
+        textShadow: "0 1px 4px rgba(0,0,0,0.9), 0 0 9px rgba(0,0,0,0.5)",
       }}
     >
       <div className="mb-4 flex flex-wrap items-center justify-center gap-2">
