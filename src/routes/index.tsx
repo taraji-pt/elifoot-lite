@@ -2041,7 +2041,7 @@ function TopScorers({
             const row = rows[0];
             return (
               <article className="relative flex min-w-0 items-center gap-4 overflow-hidden rounded-xl border border-amber-500/50 bg-gradient-to-r from-amber-500/15 to-amber-500/5 p-4 shadow-sm sm:p-5">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-amber-300/70 bg-gradient-to-br from-amber-300 to-amber-600 p-1 shadow-md" role="img" aria-label="Chuteira dourada">
+                <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full border border-amber-300/70 bg-gradient-to-br from-amber-300 to-amber-600 p-0.5 shadow-md sm:h-28 sm:w-28" role="img" aria-label="Chuteira dourada">
                   <img src={`${import.meta.env.BASE_URL}assets/golden-boot.webp`} alt="" className="h-full w-full object-contain" />
                 </div>
                 <div className="min-w-0 flex-1">
