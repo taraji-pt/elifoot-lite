@@ -2040,7 +2040,6 @@ function TopScorers({
     <section className={card}>
       <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
         <div>
-          <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">Produção ofensiva</div>
           <h3 className="mt-0.5 text-lg font-black">⚽ Melhores marcadores</h3>
         </div>
         <span className="rounded-full border border-border bg-background/60 px-2.5 py-1 text-[10px] font-semibold text-muted-foreground">Liga + Taça</span>
@@ -2051,14 +2050,8 @@ function TopScorers({
             const row = rows[0];
             return (
               <article className="relative flex min-w-0 items-center gap-4 overflow-hidden rounded-xl border border-amber-500/50 bg-gradient-to-r from-amber-500/15 to-amber-500/5 p-4 shadow-sm sm:p-5">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-amber-300/70 bg-gradient-to-br from-amber-300 to-amber-600 shadow-md" role="img" aria-label="Chuteira dourada">
-                  <svg viewBox="0 0 64 64" className="h-8 w-8" aria-hidden="true">
-                    <path d="M12 38c5-1 10-5 13-13l8 5c4 3 8 5 13 6l8 2c4 1 6 4 6 8 0 3-2 5-6 5H12c-5 0-8-2-8-6 0-3 3-6 8-7Z" fill="#FFF8DB" stroke="#8A4B08" strokeWidth="2.5" strokeLinejoin="round"/>
-                    <path d="m25 25 6 5m-10-1 6 5m-10-1 6 5" fill="none" stroke="#B7791F" strokeWidth="2.5" strokeLinecap="round"/>
-                    <path d="M33 31c4 3 8 5 13 6" fill="none" stroke="#8A4B08" strokeWidth="2" strokeLinecap="round"/>
-                    <path d="M12 48h43" stroke="#8A4B08" strokeWidth="2" strokeLinecap="round"/>
-                    <path d="m18 52-2 4m12-4-1 4m13-4v4m12-4 2 4" stroke="#8A4B08" strokeWidth="2" strokeLinecap="round"/>
-                  </svg>
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-amber-300/70 bg-gradient-to-br from-amber-300 to-amber-600 p-1 shadow-md" role="img" aria-label="Chuteira dourada">
+                  <img src="/assets/golden-boot.webp" alt="" className="h-full w-full object-contain" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="mb-1 text-[10px] font-black uppercase tracking-[0.16em] text-amber-700 dark:text-amber-300">Melhor marcador</div>
