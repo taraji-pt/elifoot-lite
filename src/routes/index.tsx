@@ -445,7 +445,7 @@ function StartingLineups({ home, away, state, onPlayerClick }: { home: Team; awa
     const players = playersFor(team);
     const reverse = side === "away";
     return (
-      <section className="min-w-0 overflow-hidden rounded-xl border border-white/15 bg-black/20 p-2 text-left shadow-lg backdrop-blur-sm sm:p-3">
+      <section className="min-w-0 overflow-hidden rounded-xl border border-white/15 bg-black/20 p-2 text-left shadow-lg backdrop-blur-sm sm:p-3" style={{ textShadow: "0 1px 3px rgba(0,0,0,0.95), 0 0 8px rgba(0,0,0,0.55)" }}>
         <ol className="space-y-0.5">
           {players.map((player, index) => (
             <li key={player.id} className={`flex min-w-0 items-center gap-2 rounded-md px-2 py-2 transition-colors hover:bg-white/5 ${reverse ? "flex-row-reverse text-right" : ""}`}>
@@ -481,11 +481,11 @@ function MatchTeam({ team, side, size = 50 }: { team: Team; side: "home" | "away
       {side === "home" ? (
         <>
           <TeamBadge team={team} size={size} />
-          <span className="font-club-name min-w-0 text-left text-xl leading-none sm:text-2xl">{team.name}</span>
+          <span className="font-club-name min-w-0 text-left text-xl leading-none sm:text-2xl" style={{ textShadow: "0 2px 5px rgba(0,0,0,0.95), 0 0 10px rgba(0,0,0,0.65)" }}>{team.name}</span>
         </>
       ) : (
         <>
-          <span className="font-club-name min-w-0 text-right text-xl leading-none sm:text-2xl">{team.name}</span>
+          <span className="font-club-name min-w-0 text-right text-xl leading-none sm:text-2xl" style={{ textShadow: "0 2px 5px rgba(0,0,0,0.95), 0 0 10px rgba(0,0,0,0.65)" }}>{team.name}</span>
           <TeamBadge team={team} size={size} />
         </>
       )}
@@ -1535,7 +1535,7 @@ function Match({ state, onPlayerClick }: { state: GameState; onPlayerClick: (pla
 
   const scoreboard = (
     <div
-      className="rounded-2xl border border-white/20 px-4 py-5 text-center text-white shadow-lg sm:px-6 sm:py-7"
+      className="rounded-2xl border border-white/20 px-4 py-5 text-center text-white shadow-lg sm:px-6 sm:py-7" style={{ textShadow: "0 1px 4px rgba(0,0,0,0.9), 0 0 9px rgba(0,0,0,0.5)" }}
       style={{
         background: `linear-gradient(90deg, ${home.primaryColor} 0%, ${home.primaryColor} 18%, #10251B 50%, ${away.primaryColor} 82%, ${away.primaryColor} 100%)`,
       }}
