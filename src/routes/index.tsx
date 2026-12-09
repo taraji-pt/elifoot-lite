@@ -1550,12 +1550,17 @@ function Match({ state, onPlayerClick }: { state: GameState; onPlayerClick: (pla
   );
 
   const scoreboard = (
-    <div className="rounded-2xl border border-border bg-card px-4 py-5 text-center shadow-sm sm:px-6 sm:py-7">
+    <div
+      className="rounded-2xl border border-white/20 px-4 py-5 text-center text-white shadow-lg sm:px-6 sm:py-7"
+      style={{
+        background: `linear-gradient(90deg, ${home.primaryColor} 0%, ${home.primaryColor} 18%, #10251B 50%, ${away.primaryColor} 82%, ${away.primaryColor} 100%)`,
+      }}
+    >
       <div className="mb-4 flex flex-wrap items-center justify-center gap-2">
-        <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary">
+        <span className="rounded-full border border-white/15 bg-black/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
           {match.competition === "cup" ? "🏆 Taça" : "Liga"} · {match.competition === "cup" ? state.cup.rounds[state.cup.currentRound]?.name ?? "Eliminatória" : "Jornada " + state.round}
         </span>
-        <span className={"rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider " + (halftime ? "bg-amber-500/15 text-amber-700 dark:text-amber-300" : match.finished && phaseComplete ? "bg-muted text-muted-foreground" : "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300")}>
+        <span className={"rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider " + (halftime ? "bg-amber-500/15 text-amber-700 dark:text-amber-300" : match.finished && phaseComplete ? "bg-black/20 text-white/80" : "bg-emerald-500/20 text-white")}>
           {match.finished ? phaseComplete ? "Final" : "2.ª parte" : halftime ? "Intervalo" : "Em jogo · 1.ª parte"}
         </span>
       </div>
@@ -1563,24 +1568,24 @@ function Match({ state, onPlayerClick }: { state: GameState; onPlayerClick: (pla
         <div className="min-w-0 flex-1 text-right"><MatchTeam team={home} side="home" /></div>
         <div className="flex shrink-0 flex-col items-center">
           <div className={"font-mono-num text-5xl font-black leading-none tracking-tight sm:text-6xl " + cupOutcomeClass + (flashEvent && lastVisibleEvent === flashEvent && parseEvent(flashEvent).kind === "G" ? " animate-pulse" : "")}>
-            {shownScore.home}<span className="mx-1.5 text-muted-foreground/50">:</span>{shownScore.away}
+            {shownScore.home}<span className="mx-1.5 text-white/55">:</span>{shownScore.away}
           </div>
-          <div className="mt-2 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Resultado</div>
+          <div className="mt-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white/65">Resultado</div>
         </div>
         <div className="min-w-0 flex-1 text-left"><MatchTeam team={away} side="away" /></div>
       </div>
-      <div className="mx-auto flex max-w-md items-center justify-center gap-3 rounded-xl bg-muted/60 px-4 py-3">
+      <div className="mx-auto flex max-w-md items-center justify-center gap-3 rounded-xl border border-white/10 bg-black/20 px-4 py-3">
         <div className="text-left">
           <div className="font-mono-num text-3xl font-black leading-none">{halftime ? "HT" : match.finished && phaseComplete ? "90′" : currentMinute + "′"}</div>
-          <div className="mt-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">{halftime ? "Descanso" : match.finished && phaseComplete ? "Apito final" : "Minuto de jogo"}</div>
+          <div className="mt-1 text-[10px] font-bold uppercase tracking-wider text-white/65">{halftime ? "Descanso" : match.finished && phaseComplete ? "Apito final" : "Minuto de jogo"}</div>
         </div>
-        <div className="h-9 w-px bg-border" />
+        <div className="h-9 w-px bg-white/25" />
         <div className="min-w-0 flex-1 text-left">
-          <div className="mb-1 flex justify-between text-[10px] font-medium text-muted-foreground"><span>1.ª parte</span><span>2.ª parte</span></div>
-          <div className="h-2 overflow-hidden rounded-full bg-background">
+          <div className="mb-1 flex justify-between text-[10px] font-medium text-white/65"><span>1.ª parte</span><span>2.ª parte</span></div>
+          <div className="h-2 overflow-hidden rounded-full bg-white/15">
             <div className="h-full rounded-full bg-primary transition-all duration-300" style={{ width: Math.max(0, Math.min(100, currentMinute / 90 * 100)) + "%" }} />
           </div>
-          <div className="mt-1 text-[10px] text-muted-foreground">{halftime ? "Primeira parte concluída" : match.finished && phaseComplete ? "Partida concluída" : Math.round(phaseElapsed / 10000 * 100) + "% desta parte"}</div>
+          <div className="mt-1 text-[10px] text-white/65">{halftime ? "Primeira parte concluída" : match.finished && phaseComplete ? "Partida concluída" : Math.round(phaseElapsed / 10000 * 100) + "% desta parte"}</div>
         </div>
       </div>
       {flashEvent && parseEvent(flashEvent).kind === "G" && (
