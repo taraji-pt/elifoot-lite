@@ -2449,7 +2449,7 @@ function CupView({ state }: { state: GameState }) {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-500/25 bg-gradient-to-r from-amber-500/[0.07] to-transparent px-3 py-2">
-        <p className="text-xs text-muted-foreground">Eliminatórias disputadas nas jornadas {GAME_CONFIG.cupRounds.join(", ")}.</p>
+        <p className="text-[10px] text-muted-foreground sm:text-xs">Eliminatórias disputadas nas jornadas {GAME_CONFIG.cupRounds.join(", ")}.</p>
         {cup.winnerId !== null && state.teams[cup.winnerId] ? (
           <div className="flex items-center gap-2 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-1.5">
             <span className="text-xl">🏆</span>
@@ -2458,7 +2458,7 @@ function CupView({ state }: { state: GameState }) {
         ) : currentRoundIndex >= 0 ? (
           <div className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-1.5">
             <span className="text-[10px] font-bold uppercase tracking-wide text-amber-700 dark:text-amber-300">Em disputa: </span>
-            <span className="text-xs font-black">{cup.rounds[currentRoundIndex]?.name}</span>
+            <span className="text-[10px] font-black sm:text-xs">{cup.rounds[currentRoundIndex]?.name}</span>
           </div>
         ) : null}
       </div>
@@ -2468,7 +2468,7 @@ function CupView({ state }: { state: GameState }) {
         return (
           <section key={index} className={`overflow-hidden rounded-xl border ${isCurrent ? "border-amber-500/60 bg-amber-500/[0.035] shadow-sm shadow-amber-500/5" : "border-border bg-card"}`}>
             <div className={`flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2.5 ${isCurrent ? "border-amber-500/30 bg-amber-500/10" : "border-border bg-background/30"}`}>
-              <div className="flex items-center gap-2"><span className={`h-2 w-2 rounded-full ${isCurrent ? "bg-amber-500 shadow-[0_0_0_3px_rgba(245,158,11,0.15)]" : isComplete ? "bg-muted-foreground/40" : "bg-primary/60"}`} /><h3 className="text-sm font-black tracking-wide">{round.name}</h3></div>
+              <div className="flex items-center gap-2"><span className={`h-2 w-2 rounded-full ${isCurrent ? "bg-amber-500 shadow-[0_0_0_3px_rgba(245,158,11,0.15)]" : isComplete ? "bg-muted-foreground/40" : "bg-primary/60"}`} /><h3 className="text-[11px] font-black tracking-wide sm:text-xs">{round.name}</h3></div>
               {isCurrent ? <span className="rounded-full bg-amber-500 px-2.5 py-1 text-[9px] font-black uppercase tracking-wider text-black">Em jogo</span> : isComplete ? <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Concluída</span> : <span className="text-[10px] text-muted-foreground">Por disputar</span>}
             </div>
             <div className={`grid gap-2.5 p-3 ${round.ties.length === 1 ? "mx-auto w-full max-w-2xl" : "sm:grid-cols-2"}`}>
@@ -2484,7 +2484,7 @@ function CupView({ state }: { state: GameState }) {
                 const score = tie.homeGoals === null ? "–" : `${tie.homeGoals}-${tie.awayGoals}`;
                 const userOutcome = mine && tie.winnerId !== null ? tie.winnerId === state.userTeamId ? (tie.penalties ? "Apurou-se nos penáltis" : "Apurou-se") : (tie.penalties ? "Eliminado nos penáltis" : "Eliminado") : null;
                 const teamButton = (team: Team, side: "home" | "away", won: boolean) => {
-                  const identity = <span className={`flex min-w-0 items-center gap-2 ${side === "away" ? "flex-row-reverse text-right" : ""} ${won ? "font-black" : "font-medium"} ${tie.winnerId !== null && !won ? "opacity-45 grayscale" : ""}`}><span className={side === "home" ? "-rotate-12" : "rotate-12"}><TeamBadge team={team} size={26} /></span><span className="min-w-0 truncate">{team.name}</span>{won && <span className="text-[10px] text-amber-500" aria-label="Apurado">●</span>}</span>;
+                  const identity = <span className={`flex min-w-0 items-center gap-2 text-[10px] sm:text-xs ${side === "away" ? "flex-row-reverse text-right" : ""} ${won ? "font-black" : "font-medium"} ${tie.winnerId !== null && !won ? "opacity-45 grayscale" : ""}`}><span className={side === "home" ? "-rotate-12" : "rotate-12"}><TeamBadge team={team} size={26} /></span><span className="min-w-0 truncate">{team.name}</span>{won && <span className="text-[10px] text-amber-500" aria-label="Apurado">●</span>}</span>;
                   const highlightProps = { onMouseEnter: () => setHighlightTeamId(team.id), onMouseLeave: () => setHighlightTeamId(null), onFocus: () => setHighlightTeamId(team.id), onBlur: () => setHighlightTeamId(null) };
                   return team.id === state.userTeamId ? <span {...highlightProps} className="min-w-0 cursor-default">{identity}</span> : (
                     <button type="button" className={`min-w-0 rounded-md px-1 py-1 text-left transition-colors hover:bg-amber-500/10 focus:outline-none focus:ring-2 focus:ring-amber-500/50 ${side === "away" ? "text-right" : ""}`} {...highlightProps} onClick={() => setViewTeamId(team.id)} title={`Ver plantel de ${team.name} · realçar percurso`}>{identity}</button>
