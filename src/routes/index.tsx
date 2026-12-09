@@ -1646,8 +1646,6 @@ function Match({ state, onPlayerClick }: { state: GameState; onPlayerClick: (pla
       {halftime ? (
         <div className="grid items-start gap-4 lg:grid-cols-2">
           <section className="space-y-3 rounded-2xl border border-border bg-muted/20 p-3 sm:p-4">
-            <div className="flex items-center justify-between gap-2">
-            </div>
             {scoreboard}
             {timeline}
           </section>
