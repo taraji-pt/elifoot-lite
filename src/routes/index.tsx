@@ -2448,32 +2448,19 @@ function CupView({ state }: { state: GameState }) {
 
   return (
     <div className="space-y-4">
-      <div className="relative overflow-hidden rounded-xl border border-amber-500/30 bg-gradient-to-br from-amber-500/10 via-card to-card p-4">
-        <div className="pointer-events-none absolute -right-5 -top-8 text-8xl opacity-[0.08]" aria-hidden="true">🏆</div>
-        <div className="relative flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div className="text-[10px] font-black uppercase tracking-[0.24em] text-amber-600 dark:text-amber-400">Competição a eliminar</div>
-            <div className="mt-1 text-2xl font-black tracking-tight">A Taça</div>
-            <div className="mt-1 text-xs text-muted-foreground">Eliminatórias disputadas nas jornadas {GAME_CONFIG.cupRounds.join(", ")}.</div>
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-500/25 bg-gradient-to-r from-amber-500/[0.07] to-transparent px-3 py-2">
+        <p className="text-xs text-muted-foreground">Eliminatórias disputadas nas jornadas {GAME_CONFIG.cupRounds.join(", ")}.</p>
+        {cup.winnerId !== null && state.teams[cup.winnerId] ? (
+          <div className="flex items-center gap-2 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-1.5">
+            <span className="text-xl">🏆</span>
+            <div><div className="text-[9px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">Ergueu a Taça</div><TeamIdentity team={state.teams[cup.winnerId] as Team} bold /></div>
           </div>
-          {cup.winnerId !== null && state.teams[cup.winnerId] && (
-            <div className="flex items-center gap-3 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 shadow-sm">
-              <span className="text-3xl">🏆</span>
-              <div><div className="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">Ergueu a Taça</div><TeamIdentity team={state.teams[cup.winnerId] as Team} bold /></div>
-            </div>
-          )}
-          {cup.winnerId === null && currentRoundIndex >= 0 && (
-            <div className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">Em disputa</div>
-              <div className="text-sm font-bold">{cup.rounds[currentRoundIndex]?.name}</div>
-            </div>
-          )}
-        </div>
-        <div className="relative mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-amber-500/20 pt-2 text-[10px] text-muted-foreground">
-          <span className="inline-flex items-center gap-1"><i className="h-2 w-2 rounded-full bg-amber-500" /> Apurado</span>
-          <span className="inline-flex items-center gap-1"><i className="h-2 w-2 rounded-full bg-muted-foreground/40" /> Eliminado</span>
-          <span className="ml-auto">Passa o cursor sobre uma equipa para seguir o seu percurso</span>
-        </div>
+        ) : currentRoundIndex >= 0 ? (
+          <div className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-1.5">
+            <span className="text-[10px] font-bold uppercase tracking-wide text-amber-700 dark:text-amber-300">Em disputa: </span>
+            <span className="text-xs font-black">{cup.rounds[currentRoundIndex]?.name}</span>
+          </div>
+        ) : null}
       </div>
       {displayedRounds.map(({ round, index }) => {
         const isCurrent = index === currentRoundIndex;
@@ -2497,7 +2484,7 @@ function CupView({ state }: { state: GameState }) {
                 const score = tie.homeGoals === null ? "–" : `${tie.homeGoals}-${tie.awayGoals}`;
                 const userOutcome = mine && tie.winnerId !== null ? tie.winnerId === state.userTeamId ? (tie.penalties ? "Apurou-se nos penáltis" : "Apurou-se") : (tie.penalties ? "Eliminado nos penáltis" : "Eliminado") : null;
                 const teamButton = (team: Team, side: "home" | "away", won: boolean) => {
-                  const identity = <span className={`flex min-w-0 items-center gap-2 ${side === "away" ? "flex-row-reverse text-right" : ""} ${won ? "font-black" : "font-medium"} ${tie.winnerId !== null && !won ? "opacity-45 grayscale" : ""}`}><TeamBadge team={team} size={26} /><span className="min-w-0 truncate">{team.name}</span>{won && <span className="text-[10px] text-amber-500" aria-label="Apurado">●</span>}</span>;
+                  const identity = <span className={`flex min-w-0 items-center gap-2 ${side === "away" ? "flex-row-reverse text-right" : ""} ${won ? "font-black" : "font-medium"} ${tie.winnerId !== null && !won ? "opacity-45 grayscale" : ""}`}><span className={side === "home" ? "-rotate-12" : "rotate-12"}><TeamBadge team={team} size={26} /></span><span className="min-w-0 truncate">{team.name}</span>{won && <span className="text-[10px] text-amber-500" aria-label="Apurado">●</span>}</span>;
                   const highlightProps = { onMouseEnter: () => setHighlightTeamId(team.id), onMouseLeave: () => setHighlightTeamId(null), onFocus: () => setHighlightTeamId(team.id), onBlur: () => setHighlightTeamId(null) };
                   return team.id === state.userTeamId ? <span {...highlightProps} className="min-w-0 cursor-default">{identity}</span> : (
                     <button type="button" className={`min-w-0 rounded-md px-1 py-1 text-left transition-colors hover:bg-amber-500/10 focus:outline-none focus:ring-2 focus:ring-amber-500/50 ${side === "away" ? "text-right" : ""}`} {...highlightProps} onClick={() => setViewTeamId(team.id)} title={`Ver plantel de ${team.name} · realçar percurso`}>{identity}</button>
