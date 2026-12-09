@@ -707,8 +707,8 @@ function Game({ state }: { state: GameState }) {
         />
       )}
 
-      <nav aria-label="Navegação da carreira" className="mt-4 -mx-1 overflow-x-auto overscroll-x-contain px-1 pb-2">
-        <div className="flex w-max min-w-full gap-1.5">
+      <nav aria-label="Navegação da carreira" className="mt-4 w-full pb-2">
+        <div className="flex w-full gap-1">
           {TABS.map(([id, label]) => {
             const selected = activeTab === id;
             const locked = Boolean(state.match) && id !== "jogo";
@@ -721,9 +721,9 @@ function Game({ state }: { state: GameState }) {
                 aria-disabled={locked}
                 title={locked ? "Disponível após terminar o jogo" : undefined}
                 onClick={() => setTab(id)}
-                className={selected
-                  ? "relative shrink-0 rounded-lg border-2 border-primary bg-primary px-4 py-2.5 text-sm font-extrabold text-primary-foreground shadow-md ring-2 ring-primary/25"
-                  : "shrink-0 rounded-lg border border-border bg-card/90 px-4 py-2.5 text-sm font-semibold text-muted-foreground transition-colors hover:border-primary/60 hover:bg-accent hover:text-foreground disabled:cursor-not-allowed disabled:opacity-35"}
+                className={`min-w-0 rounded-lg px-1.5 py-2.5 text-[10px] font-semibold sm:px-2 sm:text-xs ${["flex-[0.75]","flex-[0.65]","flex-[1.15]","flex-[0.95]","flex-[1.2]","flex-[0.55]","flex-[0.85]"][TABS.findIndex(([tabId]) => tabId === id)]} ${selected
+                  ? "relative border-2 border-primary bg-primary font-extrabold text-primary-foreground shadow-md ring-2 ring-primary/25"
+                  : "border border-border bg-card/90 text-muted-foreground transition-colors hover:border-primary/60 hover:bg-accent hover:text-foreground disabled:cursor-not-allowed disabled:opacity-35"}`}
               >
                 {label}
                 {locked && <span className="ml-1.5 text-[10px]" aria-hidden="true">🔒</span>}
@@ -1718,7 +1718,7 @@ function Standings({ state }: { state: GameState }) {
     <div className="space-y-4">
     <div className={card}>
       <DivisionPicker value={division} onChange={setDivision} />
-      <div className="mt-3 grid min-h-[58px] grid-cols-1 gap-2 sm:grid-cols-2">
+      <div className="mt-2 grid min-h-[32px] grid-cols-1 gap-2 sm:grid-cols-2">
         {aboveRow && userRow ? (
           <div className="rounded-md border border-border bg-background/50 px-3 py-2 text-xs">
             <span className="text-muted-foreground">Lugar imediatamente acima</span>
@@ -1732,7 +1732,7 @@ function Standings({ state }: { state: GameState }) {
           </div>
         ) : <div aria-hidden="true" className="invisible rounded-md border px-3 py-2 text-xs" />}
       </div>
-      <div className="mt-3 overflow-x-auto">
+      <div className="mt-2 overflow-x-auto">
         <table className="w-full min-w-[420px] text-sm">
           <thead className="text-left text-[11px] text-muted-foreground">
             <tr>
@@ -2099,9 +2099,9 @@ function TopScorers({
 
 function DivisionPicker({ value, onChange }: { value: number; onChange: (d: number) => void }) {
   return (
-    <div className="flex gap-1">
+    <div className="grid w-full grid-cols-4 gap-1">
       {Array.from({ length: GAME_CONFIG.numberOfDivisions }, (_, i) => i + 1).map((d) => (
-        <button key={d} className={d === value ? btn : btn2} onClick={() => onChange(d)}>
+        <button key={d} className={`${d === value ? btn : btn2} w-full px-2`} onClick={() => onChange(d)}>
           Div. {d}
         </button>
       ))}
