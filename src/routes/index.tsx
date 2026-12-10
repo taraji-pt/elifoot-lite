@@ -2294,9 +2294,9 @@ function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: 
         </div>
         <div className={`${card} flex min-w-0 flex-col justify-center`}>
           <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Jogadores no plantel</span>
-          <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <span className="font-mono-num text-xl font-black sm:text-2xl">{mine.length}<span className="ml-1 text-xs font-medium text-muted-foreground">/ 25</span></span>
-            <div className="flex flex-wrap gap-x-2.5 text-[10px] text-muted-foreground">
+          <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+            <span className="shrink-0 font-mono-num text-xl font-black sm:text-2xl">{mine.length}<span className="ml-1 text-lg font-bold text-muted-foreground sm:text-xl">/ 25</span></span>
+            <div className="flex flex-1 flex-wrap justify-end gap-x-2.5 text-right text-[10px] text-muted-foreground">
               {positionCounts.map(({ position, count }) => <span key={position}><b className="text-foreground">{position}</b> {count}</span>)}
             </div>
           </div>
