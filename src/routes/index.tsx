@@ -1944,54 +1944,48 @@ function PlayerProfileModal({ state, playerId, onClose }: { state: GameState; pl
         <section aria-labelledby="player-career-totals">
           <div className="mb-3 flex items-center justify-between gap-2">
             <div>
-              <div className="text-[10px] font-black uppercase tracking-[0.16em] text-primary">02 · Carreira</div>
+              <div className="text-[10px] font-black uppercase tracking-[0.16em] text-primary">Carreira</div>
               <h3 id="player-career-totals" className="text-lg font-black">Estatísticas totais</h3>
             </div>
             <span className="text-xs text-muted-foreground">{new Set(allRecords.map((record) => record.season)).size} épocas</span>
           </div>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-            <div className="rounded-lg border border-border bg-background/50 p-3"><div className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Presenças</div><div className="mt-1 font-mono-num text-2xl font-black">{totals.appearances}</div></div>
-            <div className="rounded-lg border border-border bg-background/50 p-3"><div className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Golos totais</div><div className="mt-1 font-mono-num text-2xl font-black">{totalGoals}</div><div className="text-[10px] text-muted-foreground">{totals.goalsLeague} Liga · {totals.goalsCup} Taça</div></div>
-            <div className="rounded-lg border border-border bg-background/50 p-3"><div className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Cartões amarelos</div><div className="mt-1 font-mono-num text-2xl font-black">{totals.yellowCards}</div></div>
-            <div className="rounded-lg border border-border bg-background/50 p-3"><div className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Cartões vermelhos</div><div className="mt-1 font-mono-num text-2xl font-black">{totals.redCards}</div></div>
+          <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
+            <div className="min-w-0 rounded-lg border border-border bg-background/50 px-1.5 py-2 text-center sm:px-2 sm:py-3"><div className="text-[8px] font-semibold uppercase tracking-tight text-muted-foreground sm:text-[10px]">Presenças</div><div className="mt-1 font-mono-num text-lg font-black sm:text-2xl">{totals.appearances}</div></div>
+            <div className="min-w-0 rounded-lg border border-border bg-background/50 px-1.5 py-2 text-center sm:px-2 sm:py-3"><div className="text-[8px] font-semibold uppercase tracking-tight text-muted-foreground sm:text-[10px]">Golos</div><div className="mt-1 font-mono-num text-lg font-black text-emerald-600 dark:text-emerald-400 sm:text-2xl">{totalGoals}</div><div className="text-[8px] text-muted-foreground sm:text-[10px]">{totals.goalsLeague} L · {totals.goalsCup} T</div></div>
+            <div className="min-w-0 rounded-lg border border-border bg-background/50 px-1.5 py-2 text-center sm:px-2 sm:py-3"><div className="text-[8px] font-semibold uppercase tracking-tight text-muted-foreground sm:text-[10px]">🟨 Amarelos</div><div className="mt-1 font-mono-num text-lg font-black text-amber-500 sm:text-2xl">{totals.yellowCards}</div></div>
+            <div className="min-w-0 rounded-lg border border-border bg-background/50 px-1.5 py-2 text-center sm:px-2 sm:py-3"><div className="text-[8px] font-semibold uppercase tracking-tight text-muted-foreground sm:text-[10px]">🟥 Vermelhos</div><div className="mt-1 font-mono-num text-lg font-black text-red-600 dark:text-red-400 sm:text-2xl">{totals.redCards}</div></div>
           </div>
         </section>
 
         <section className="mt-6" aria-labelledby="player-club-history">
           <div className="mb-3">
-            <div className="text-[10px] font-black uppercase tracking-[0.16em] text-primary">03 · Percurso</div>
+            <div className="text-[10px] font-black uppercase tracking-[0.16em] text-primary">Percurso</div>
             <h3 id="player-club-history" className="text-lg font-black">Histórico por clube e época</h3>
-            <p className="mt-0.5 text-xs text-muted-foreground">Cada registo mostra os números acumulados nesse clube durante essa época.</p>
           </div>
           {allRecords.length ? (
-            <div className="space-y-2.5">
+            <div className="space-y-1.5">
               {[...allRecords].reverse().map((record, index) => {
                 const club = record.teamId === null ? undefined : state.teams[record.teamId];
                 return (
-                  <article key={`${record.season}-${record.teamId ?? "none"}-${index}`} className="overflow-hidden rounded-lg border border-border bg-background/40">
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-secondary/40 px-3 py-2">
-                      <div className="flex min-w-0 items-center gap-2">
-                        {club ? <TeamBadge team={club} size={25} /> : <span className="text-lg">⚽</span>}
-                        <div className="min-w-0">
-                          <div className="truncate text-sm font-bold">{record.teamName}</div>
-                          <div className="text-[10px] text-muted-foreground">{record.season}</div>
-                        </div>
-                      </div>
-                      <Flag code={club?.country ?? player.nationality} size={17} />
+                  <article key={`${record.season}-${record.teamId ?? "none"}-${index}`} className="rounded-lg border border-border bg-background/40 px-2.5 py-2 sm:px-3">
+                    <div className="flex min-w-0 items-center gap-2">
+                      <span className="w-[76px] shrink-0 font-mono-num text-xs font-black text-primary sm:w-[88px] sm:text-sm">{record.season}</span>
+                      {club ? <TeamBadge team={club} size={21} /> : <span className="text-base">⚽</span>}
+                      <span className="min-w-0 flex-1 truncate text-xs font-bold sm:text-sm">{record.teamName}</span>
+                      <Flag code={club?.country ?? player.nationality} size={15} />
                     </div>
-                    <div className="grid grid-cols-2 gap-px bg-border sm:grid-cols-5">
-                      <div className="bg-card px-3 py-2"><div className="text-[9px] font-bold uppercase tracking-wide text-muted-foreground">Presenças</div><div className="font-mono-num text-lg font-black">{record.appearances}</div></div>
-                      <div className="bg-card px-3 py-2"><div className="text-[9px] font-bold uppercase tracking-wide text-muted-foreground">Golos Liga</div><div className="font-mono-num text-lg font-black">{record.goalsLeague}</div></div>
-                      <div className="bg-card px-3 py-2"><div className="text-[9px] font-bold uppercase tracking-wide text-muted-foreground">Golos Taça</div><div className="font-mono-num text-lg font-black">{record.goalsCup}</div></div>
-                      <div className="bg-card px-3 py-2"><div className="text-[9px] font-bold uppercase tracking-wide text-muted-foreground">🟨 Amarelos</div><div className="font-mono-num text-lg font-black">{record.yellowCards ?? 0}</div></div>
-                      <div className="bg-card px-3 py-2"><div className="text-[9px] font-bold uppercase tracking-wide text-muted-foreground">🟥 Vermelhos</div><div className="font-mono-num text-lg font-black">{record.redCards ?? 0}</div></div>
+                    <div className="mt-1.5 grid grid-cols-5 gap-1 border-t border-border/70 pt-1.5">
+                      <div className="min-w-0"><div className="text-[8px] font-semibold uppercase tracking-tight text-muted-foreground">Jogos</div><div className="font-mono-num text-sm font-bold">{record.appearances}</div></div>
+                      <div className="min-w-0"><div className="text-[8px] font-semibold uppercase tracking-tight text-muted-foreground">Liga</div><div className="font-mono-num text-sm font-bold">{record.goalsLeague}</div></div>
+                      <div className="min-w-0"><div className="text-[8px] font-semibold uppercase tracking-tight text-muted-foreground">Taça</div><div className="font-mono-num text-sm font-bold">{record.goalsCup}</div></div>
+                      <div className="min-w-0"><div className="text-[8px] font-semibold uppercase tracking-tight text-amber-600 dark:text-amber-400">🟨</div><div className="font-mono-num text-sm font-bold text-amber-500">{record.yellowCards ?? 0}</div></div>
+                      <div className="min-w-0"><div className="text-[8px] font-semibold uppercase tracking-tight text-red-600 dark:text-red-400">🟥</div><div className="font-mono-num text-sm font-bold text-red-600 dark:text-red-400">{record.redCards ?? 0}</div></div>
                     </div>
                   </article>
                 );
               })}
             </div>
           ) : <p className="rounded-lg border border-dashed border-border p-4 text-sm text-muted-foreground">Ainda não há épocas concluídas registadas.</p>}
-          <div className="mt-3 text-[11px] text-muted-foreground">Os jogos incluem Liga e Taça. As presenças contam sempre que o jogador entra em campo.</div>
         </section>
       </div>
     </div>,
