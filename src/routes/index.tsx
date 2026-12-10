@@ -496,42 +496,54 @@ function MatchTeam({ team, side, size = 50 }: { team: Team; side: "home" | "away
 function CoachOffers({ state }: { state: GameState }) {
   const { takeOffer, rejectOffers, deleteSave } = useGame();
   if (state.careerOver) {
-    return (
-      <div className={`${card} mt-4 border-destructive`}>
-        <div className="text-lg font-bold">Fim de carreira</div>
-        <p className="text-sm text-muted-foreground">O teu clube caiu fora das divisões e ninguém te quis contratar.</p>
-        <button className={`${btn} mt-3`} onClick={deleteSave}>Novo jogo</button>
-      </div>
+    return createPortal(
+      <div className="game-modal-backdrop fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/70 p-4" role="dialog" aria-modal="true" aria-labelledby="career-over-title">
+        <section className="game-modal-panel w-full max-w-md rounded-xl border border-destructive bg-card p-5 shadow-2xl">
+          <div id="career-over-title" className="text-xl font-bold">Fim de carreira</div>
+          <p className="mt-2 text-sm text-muted-foreground">O teu clube caiu fora das divisões e ninguém te quis contratar.</p>
+          <button className={`${btn} mt-4 w-full`} onClick={deleteSave}>Novo jogo</button>
+        </section>
+      </div>,
+      document.body,
     );
   }
   if (!state.offers.length) return null;
-  return (
-    <div className={`${card} mt-4 border-primary`}>
-      <div className="text-lg font-bold">Propostas de treinador para {seasonLabel(state.seasonYear)}</div>
-      {state.offersMandatory && (
-        <p className="text-sm text-destructive">O teu clube caiu fora das divisões: tens de aceitar uma proposta.</p>
-      )}
-      <div className="mt-3 grid gap-2 sm:grid-cols-3">
-        {state.offers.map((id) => {
-          const t = state.teams[id];
-          if (!t) return null;
-          return (
-            <div key={id} className="rounded-md border border-border p-3">
-              <TeamIdentityWithFlag team={t} />
-              <div className="mt-2 text-xs text-muted-foreground">
-                {divisionLabel(t.division)} · Rating {teamRating(t, state.players)} · {formatMoney(t.budget)}
+  return createPortal(
+    <div className="game-modal-backdrop fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/70 p-4" role="dialog" aria-modal="true" aria-labelledby="coach-offers-title">
+      <section className="game-modal-panel my-auto w-full max-w-3xl rounded-xl border border-primary bg-card p-4 shadow-2xl sm:p-6">
+        <div className="border-b border-border pb-3">
+          <div className="text-[10px] font-bold uppercase tracking-wider text-primary">Nova época · {seasonLabel(state.seasonYear)}</div>
+          <h2 id="coach-offers-title" className="mt-1 text-xl font-bold">Propostas para treinador</h2>
+          <p className="mt-1 text-sm text-muted-foreground">Recebeste convites de outros clubes para assumir o comando técnico.</p>
+          {state.offersMandatory && (
+            <p className="mt-2 text-sm font-medium text-destructive">O teu clube caiu fora das divisões: tens de aceitar uma proposta para continuar a carreira.</p>
+          )}
+        </div>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {state.offers.map((id) => {
+            const t = state.teams[id];
+            if (!t) return null;
+            return (
+              <div key={id} className="flex flex-col rounded-lg border border-border p-3">
+                <TeamIdentityWithFlag team={t} />
+                <div className="mt-2 text-xs text-muted-foreground">
+                  {divisionLabel(t.division)} · Rating {teamRating(t, state.players)} · {formatMoney(t.budget)}
+                </div>
+                <button className={`${btn} mt-3 w-full`} onClick={() => takeOffer(id)}>Aceitar convite</button>
               </div>
-              <button className={`${btn} mt-2 w-full`} onClick={() => takeOffer(id)}>Aceitar convite</button>
-            </div>
-          );
-        })}
-      </div>
-      {!state.offersMandatory && (
-        <button className={`${btn2} mt-3`} onClick={rejectOffers}>
-          Recusar e continuar no {userTeam(state).name}
-        </button>
-      )}
-    </div>
+            );
+          })}
+        </div>
+        {!state.offersMandatory && (
+          <div className="mt-4 flex justify-end border-t border-border pt-3">
+            <button className={btn2} onClick={rejectOffers}>
+              Recusar convites e continuar no {userTeam(state).name}
+            </button>
+          </div>
+        )}
+      </section>
+    </div>,
+    document.body,
   );
 }
 
