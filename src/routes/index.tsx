@@ -71,10 +71,6 @@ function Landing({ onEnter }: { onEnter: () => void }) {
       <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `linear-gradient(90deg, rgba(5,12,8,.88) 0%, rgba(5,12,8,.55) 52%, rgba(5,12,8,.2) 100%), url("${background}")` }} />
       <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20" />
       <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-7xl flex-col justify-between px-6 py-8 sm:px-12 sm:py-10 lg:px-20">
-        <div className="flex items-center justify-between gap-4">
-          <div className="text-xs font-black uppercase tracking-[0.32em] text-lime-300">Football management · 2026</div>
-          <span className="rounded-full border border-white/25 bg-black/20 px-3 py-1.5 text-xs font-bold tracking-widest text-white/85">V1.0</span>
-        </div>
         <div className="max-w-3xl py-20">
           <div className="mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.3em] text-lime-300">
             <span className="h-px w-10 bg-lime-300" /> A tua equipa. A tua história.
@@ -91,7 +87,7 @@ function Landing({ onEnter }: { onEnter: () => void }) {
         </div>
         <footer className="flex flex-wrap items-end justify-between gap-4 border-t border-white/20 pt-5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/65 sm:text-xs">
           <span>© 2026 Tiago Terraquente</span>
-          <span>Mini Elifoot · Versão 1.0</span>
+          <span>Versão 1.0</span>
         </footer>
       </div>
     </main>
@@ -235,7 +231,7 @@ function Start() {
             <div className="mt-6 flex justify-start"><button type="button" onClick={() => setStep(3)} className="rounded-md border border-white/20 px-4 py-3 text-sm font-bold text-white/70 hover:bg-white/10">← Voltar à imagem</button></div>
           </section>
         )}
-        <p className="mt-6 text-center text-[10px] font-semibold uppercase tracking-[0.18em] text-white/35">© 2026 Tiago Terraquente · Mini Elifoot v1.0</p>
+        <p className="mt-6 text-center text-[10px] font-semibold uppercase tracking-[0.18em] text-white/35">© 2026 Tiago Terraquente · v1.0</p>
       </div>
     </div>
   );
