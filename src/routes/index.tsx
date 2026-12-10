@@ -928,7 +928,7 @@ function SeasonReviewBanner({ state }: { state: GameState }) {
   const reserveCount = Object.values(state.teams).filter((t) => t.division === 0).length;
   const lastDivisionRelegationSpots = Math.min(relegationSpots, reserveCount);
 
-  return (
+  return createPortal(
     <div className="game-modal-backdrop fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/70 p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="season-review-title">
       <section className="game-modal-panel my-auto max-h-[calc(100dvh-1.5rem)] w-full max-w-5xl overflow-y-auto rounded-xl border border-border bg-background p-3 shadow-2xl sm:max-h-[calc(100dvh-2.5rem)] sm:p-5">
         <div className="mx-auto max-w-4xl">
