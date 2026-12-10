@@ -2657,13 +2657,14 @@ function History({ state }: { state: GameState }) {
               const cupPerformance = item.cupPerformance ?? (wonCup ? "Vencedor" : "—");
               const wonDivision = item.division > 0 && item.position === 1;
               const divisionTone = trophyTone[trophyGroups[item.division - 1]?.tone ?? "gold"];
+              const divisionTextTone = divisionTone.split(" ").filter((className) => className.startsWith("text-")).join(" ");
               return (
                 <div key={`${item.season}-${item.clubId ?? item.club}-${index}`} className="overflow-x-auto rounded-lg border border-border bg-background/35 p-2">
                   <div className="flex min-w-[570px] items-center gap-1.5">
                     <div className="flex h-12 w-[88px] shrink-0 items-center justify-center rounded-md border border-border bg-card px-2">
                       <span className="font-mono-num text-xs font-black">{item.season}</span>
                     </div>
-                    <div className={`flex h-12 w-[82px] shrink-0 items-center justify-center rounded-md border px-2 ${divisionTone}`}>
+                    <div className={`flex h-12 w-[82px] shrink-0 items-center justify-center rounded-md border px-2 ${wonDivision ? divisionTone : `border-border bg-card ${divisionTextTone}`}`}>
                       <span className="text-xs font-black">{item.division > 0 ? `Div. ${item.division}` : "Fora"}</span>
                     </div>
                     <div className="flex h-12 min-w-0 flex-1 items-center gap-2 rounded-md border border-border bg-card px-2">
