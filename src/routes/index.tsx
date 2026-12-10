@@ -429,7 +429,7 @@ function MatchStadium({ team, imageSrc, onClick, showBackdrop = true }: { team: 
   );
 }
 
-function StartingLineups({ home, away, state, onPlayerClick, gradient }: { home: Team; away: Team; state: GameState; onPlayerClick: (playerId: number) => void; gradient: string }) {
+function StartingLineups({ home, away, state, onPlayerClick }: { home: Team; away: Team; state: GameState; onPlayerClick: (playerId: number) => void }) {
   const playersFor = (team: Team) =>
     team.lineup
       .map((id) => state.players[id])
@@ -455,17 +455,10 @@ function StartingLineups({ home, away, state, onPlayerClick, gradient }: { home:
   };
 
   return (
-    <>
-      <div className="-mx-3 flex items-center justify-center gap-3 px-3 py-3 sm:-mx-5 sm:px-5 lg:-mx-7 lg:px-7" style={{ background: gradient }}>
-        <span className="h-px flex-1 bg-white/25" />
-        <span className="rounded-md border border-white/15 bg-[#10251B] px-3 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-white/75 shadow-sm">Onze inicial</span>
-        <span className="h-px flex-1 bg-white/25" />
-      </div>
-      <div className="mx-auto mt-3 grid max-w-5xl gap-3 md:grid-cols-2">
-        {renderList(home, "home")}
-        {renderList(away, "away")}
-      </div>
-    </>
+    <div className="mx-auto mt-3 grid max-w-5xl gap-3 md:grid-cols-2">
+      {renderList(home, "home")}
+      {renderList(away, "away")}
+    </div>
   );
 }
 
@@ -1459,7 +1452,7 @@ function Match({ state, onPlayerClick }: { state: GameState; onPlayerClick: (pla
     const ok = availableCount === 11;
     return (
       <div className="relative isolate overflow-hidden rounded-2xl border border-white/15 bg-[#10251B] p-3 text-center shadow-2xl sm:p-5 lg:p-7">
-        <div className="relative z-10 -mx-3 -mt-3 px-3 pt-3 sm:-mx-5 sm:-mt-5 sm:px-5 sm:pt-5 lg:-mx-7 lg:-mt-7 lg:px-7 lg:pt-7">
+        <div className="relative z-10 -mx-3 -mt-3 px-3 pb-3 pt-3 sm:-mx-5 sm:-mt-5 sm:px-5 sm:pb-3 sm:pt-5 lg:-mx-7 lg:-mt-7 lg:px-7 lg:pb-3 lg:pt-7">
           <div
             className="pointer-events-none absolute inset-0"
             style={{
@@ -1495,10 +1488,15 @@ function Match({ state, onPlayerClick }: { state: GameState; onPlayerClick: (pla
               <MatchTeam team={away} side="away" size={68} />
             </div>
           </div>
+          <div className="mx-auto mt-1 flex max-w-5xl items-center justify-center gap-3">
+            <span className="h-px flex-1 bg-white/25" />
+            <span className="rounded-md border border-white/15 bg-[#10251B] px-3 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-white/75 shadow-sm">Onzes iniciais</span>
+            <span className="h-px flex-1 bg-white/25" />
+          </div>
           </div>
         </div>
 
-        <StartingLineups home={home} away={away} state={state} onPlayerClick={onPlayerClick} gradient={`linear-gradient(90deg, ${home.primaryColor} 0%, ${home.primaryColor} 18%, #10251B 50%, ${away.primaryColor} 82%, ${away.primaryColor} 100%)`} />
+        <StartingLineups home={home} away={away} state={state} onPlayerClick={onPlayerClick} />
 
         <div className="relative z-10">
           {!ok && <p className="mb-3 mt-4 rounded-lg border border-red-400/30 bg-red-500/10 px-3 py-2 text-sm text-red-200">Precisas de 11 jogadores disponíveis no onze. Jogadores expulsos ficam fora do próximo jogo, seja Liga ou Taça.</p>}
