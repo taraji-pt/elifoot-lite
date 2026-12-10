@@ -6218,7 +6218,8 @@ export const TEAMS: TeamSeed[] = [{
     "capacity": 52000,
     "founded": 1906,
     "rating": 78,
-    "badge": "",
+    "badge": "/assets/badges/club_402.png",
+    "stadiumImage": "/assets/stadiums/estadio-jose-alvalade.jpg",
     "primaryColor": "#186239",
     "secondaryColor": "#FFFFFF",
     "players": [
