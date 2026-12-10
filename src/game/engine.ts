@@ -41,7 +41,7 @@ export function orderPlayerClubIdsByTransferHistory(
 
   for (const { transfer } of transfers) {
     if (available.has(transfer.fromTeamId) && !ordered.includes(transfer.fromTeamId)) ordered.push(transfer.fromTeamId);
-    if (available.has(transfer.toTeamId) && !ordered.includes(transfer.toTeamId)) ordered.push(transfer.toTeamId);
+    if (transfer.toTeamId !== null && available.has(transfer.toTeamId) && !ordered.includes(transfer.toTeamId)) ordered.push(transfer.toTeamId);
   }
 
   return [...ordered, ...clubIds.filter((clubId) => !ordered.includes(clubId))];
@@ -801,5 +801,7 @@ export function sellPlayer(state: GameState, playerId: number): string {
   if (team.lineup.length < 11) team.lineup = bestLineup(team.playerIds, state.players);
   team.budget += player.transferValue;
   state.freeAgents = [...state.freeAgents, playerId];
-  return `${player.name} vendido por €${player.transferValue.toLocaleString("pt-PT")}.`;
+  state.transferHistory ??= [];
+  state.transferHistory.push({ round: state.round, seasonYear: state.seasonYear, playerId, playerName: player.name, fromTeamId: team.id, toTeamId: null, amount: player.transferValue, counteroffered: false });
+  return `${player.name} vendido para o mercado livre por €${player.transferValue.toLocaleString("pt-PT")}.`;
 }
