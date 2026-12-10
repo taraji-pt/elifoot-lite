@@ -1068,6 +1068,7 @@ function CelebrationPopup({ state }: { state: GameState }) {
           <>
             <div className="text-5xl">{celebration.type === "double" ? "🏆🏆" : celebration.type === "promotion" ? "⬆️🏆" : "🏆"}</div>
             <div className="mt-3 text-2xl font-black tracking-wide text-primary">{title}</div>
+            {celebration.type === "double" && <div className="mt-4 flex justify-center"><TeamBadge team={team} size={76} /></div>}
             <div className="mt-2 text-lg font-semibold">{team?.name}</div>
             <div className="mt-1 text-sm text-muted-foreground">{celebration.season}</div>
             <div className="mt-4 space-y-1 text-sm">
