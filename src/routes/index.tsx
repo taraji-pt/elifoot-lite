@@ -2731,7 +2731,7 @@ function CupView({ state }: { state: GameState }) {
                   const identity = <span className={`flex min-w-0 items-center gap-2 text-[10px] sm:text-xs ${side === "away" ? "flex-row-reverse text-right" : ""} ${won ? "font-black" : "font-medium"} ${tie.winnerId !== null && !won ? "opacity-45 grayscale" : ""}`}><span className={side === "home" ? "-rotate-12" : "rotate-12"}><TeamBadge team={team} size={26} /></span><span className="min-w-0 truncate">{team.name}</span>{won && <span className="text-[10px] text-amber-500" aria-label="Apurado">●</span>}</span>;
                   const highlightProps = { onMouseEnter: () => setHighlightTeamId(team.id), onMouseLeave: () => setHighlightTeamId(null), onFocus: () => setHighlightTeamId(team.id), onBlur: () => setHighlightTeamId(null) };
                   return team.id === state.userTeamId ? <span {...highlightProps} className="min-w-0 cursor-default">{identity}</span> : (
-                    <button type="button" className={`min-w-0 rounded-md px-1 py-1 text-left transition-colors hover:bg-amber-500/10 focus:outline-none focus:ring-2 focus:ring-amber-500/50 ${side === "away" ? "text-right" : ""}`} {...highlightProps} onClick={() => setViewTeamId(team.id)} title={`Ver plantel de ${team.name} · realçar percurso`}>{identity}</button>
+                    <button type="button" className={`min-w-0 rounded-md px-1 py-1 text-left transition-colors hover:bg-white/[0.06] focus:outline-none focus:ring-2 focus:ring-primary/60 ${side === "away" ? "text-right" : ""}`} {...highlightProps} onClick={() => setViewTeamId(team.id)} title={`Ver plantel de ${team.name} · realçar percurso`}>{identity}</button>
                   );
                 };
                 return (

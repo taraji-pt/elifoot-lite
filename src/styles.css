@@ -317,16 +317,7 @@ button[class*="bg-primary"] {
   background-color: var(--brand-lime);
   color: #142015;
 }
-button[class*="bg-yellow-"],
-button[class*="bg-amber-"] {
-  background-color: var(--brand-lime);
-  color: #142015;
-  border-color: transparent;
-}
-button[class*="bg-yellow-"]:hover,
-button[class*="bg-amber-"]:hover {
-  filter: brightness(1.06);
-}
+/* Amber/yellow remain semantic competition colours; they are not mapped to the lime brand accent. */
 button[class*="bg-green-"],
 button[class*="bg-emerald-"] {
   border-color: rgba(187,244,81,.32);
