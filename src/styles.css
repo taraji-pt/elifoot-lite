@@ -452,7 +452,12 @@ button[class*="bg-emerald-"] {
   white-space: nowrap;
 }
 .editor-player-table th button { color: inherit; font: inherit; text-transform: inherit; letter-spacing: inherit; }
-.editor-player-table td { padding: .45rem .4rem; border-top: 1px solid rgba(255,255,255,.07); vertical-align: middle; }
+.editor-player-table td { padding: .28rem .35rem; border-top: 1px solid rgba(255,255,255,.07); vertical-align: middle; }
+.editor-player-table td input,
+.editor-player-table td select { min-height: 2rem; padding-top: .2rem; padding-bottom: .2rem; font-size: .78rem; }
+.editor-player-table td label { gap: .35rem; }
+.editor-player-table td .player-nationality-select { min-width: 130px; }
+.editor-player-table td .player-name-input { min-width: 135px; }
 .editor-player-table tr:hover td { background: rgba(255,255,255,.018); }
 .editor-player-table input, .editor-player-table select { min-width: 0; }
 .editor-player-table .player-name-input { min-width: 150px; }
