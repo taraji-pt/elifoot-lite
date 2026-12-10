@@ -1057,15 +1057,26 @@ function CelebrationPopup({ state }: { state: GameState }) {
         </div>
       </>}
       <div className="game-modal-panel relative z-[2] mt-8 max-h-[calc(100dvh-4rem)] w-full max-w-md overflow-y-auto rounded-xl border border-primary bg-card p-6 text-center shadow-2xl">
-        <div className="text-5xl">{celebration.type === "double" ? "🏆🏆" : celebration.type === "promotion" ? "⬆️🏆" : "🏆"}</div>
-        <div className="mt-3 text-2xl font-black tracking-wide text-primary">{title}</div>
-        <div className="mt-2 text-lg font-semibold">{team?.name}</div>
-        <div className="mt-1 text-sm text-muted-foreground">{celebration.season}</div>
-        <div className="mt-4 space-y-1 text-sm">
-          {(celebration.type === "league" || celebration.type === "double") && <div>🏆 Campeão da Liga</div>}
-          {(celebration.type === "cup" || celebration.type === "double") && <div>🏆 Vencedor da Taça</div>}
-          {celebration.type === "promotion" && <div>⬆️ Subida de divisão</div>}
-        </div>
+        {celebration.type === "cup" ? (
+          <>
+            <div className="text-2xl font-black tracking-wide text-primary">{title}</div>
+            <div className="mt-4 flex justify-center"><TeamBadge team={team} size={76} /></div>
+            <div className="mt-3 text-lg font-semibold">{team?.name}</div>
+            <div className="mt-1 text-sm text-muted-foreground">{celebration.season}</div>
+          </>
+        ) : (
+          <>
+            <div className="text-5xl">{celebration.type === "double" ? "🏆🏆" : celebration.type === "promotion" ? "⬆️🏆" : "🏆"}</div>
+            <div className="mt-3 text-2xl font-black tracking-wide text-primary">{title}</div>
+            <div className="mt-2 text-lg font-semibold">{team?.name}</div>
+            <div className="mt-1 text-sm text-muted-foreground">{celebration.season}</div>
+            <div className="mt-4 space-y-1 text-sm">
+              {(celebration.type === "league" || celebration.type === "double") && <div>🏆 Campeão da Liga</div>}
+              {celebration.type === "double" && <div>🏆 Vencedor da Taça</div>}
+              {celebration.type === "promotion" && <div>⬆️ Subida de divisão</div>}
+            </div>
+          </>
+        )}
         <button className={btn + " mt-6"} onClick={dismissCelebration}>Continuar</button>
       </div>
     </div>
