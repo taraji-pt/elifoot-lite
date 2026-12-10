@@ -2294,21 +2294,21 @@ function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: 
         </div>
         <div className={`${card} flex min-w-0 flex-col justify-center`}>
           <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Jogadores no plantel</span>
-          <span className="mt-1 font-mono-num text-xl font-black sm:text-2xl">{mine.length}<span className="ml-1 text-xs font-medium text-muted-foreground">/ 25</span></span>
-          <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-muted-foreground">
-            {positionCounts.map(({ position, count }) => <span key={position}><b className="text-foreground">{position}</b> {count}</span>)}
+          <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span className="font-mono-num text-xl font-black sm:text-2xl">{mine.length}<span className="ml-1 text-xs font-medium text-muted-foreground">/ 25</span></span>
+            <div className="flex flex-wrap gap-x-2.5 text-[10px] text-muted-foreground">
+              {positionCounts.map(({ position, count }) => <span key={position}><b className="text-foreground">{position}</b> {count}</span>)}
+            </div>
           </div>
         </div>
       </section>
 
-      <section className={`${card} overflow-hidden`} aria-labelledby="transfer-history-title">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 id="transfer-history-title" className="font-semibold">Histórico de transferências</h3>
-            <p className="text-[11px] text-muted-foreground">Movimentos registados nesta carreira</p>
-          </div>
+      <details className={`${card} group overflow-hidden`}>
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+          <span className="flex items-center gap-2 font-semibold"><span className="text-muted-foreground transition-transform group-open:rotate-90">›</span>Histórico de transferências</span>
           <span className="rounded-md bg-background/60 px-2 py-1 text-[10px] font-semibold text-muted-foreground">{transferRecords.length} {transferRecords.length === 1 ? "transferência" : "transferências"}</span>
-        </div>
+        </summary>
+        <div className="mt-3 border-t border-border pt-3">
         {transferRecords.length ? (
           <div className="max-h-72 overflow-y-auto">
             <div className="min-w-[520px]">
@@ -2331,13 +2331,13 @@ function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: 
             </div>
           </div>
         ) : <p className="rounded-lg border border-dashed border-border p-4 text-xs text-muted-foreground">Ainda não há transferências registadas nesta carreira.</p>}
-      </section>
+        </div>
+      </details>
 
       <section className={`${card} flex flex-col`} aria-labelledby="transfer-market-title">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 id="transfer-market-title" className="font-semibold">Mercado</h3>
-            <p className="text-[11px] text-muted-foreground">Pesquisa e consulta de jogadores disponíveis</p>
           </div>
           <span className={`rounded-md px-2.5 py-1 text-[10px] font-bold ${marketOpen ? "bg-green-500/10 text-green-600 dark:text-green-400" : "bg-muted text-muted-foreground"}`}>{marketOpen ? "Janela aberta" : "Mercado fechado"}</span>
         </div>
@@ -2420,17 +2420,8 @@ function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: 
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 id="my-squad-title" className="font-semibold">O meu plantel</h3>
-            <p className="text-[11px] text-muted-foreground">Jogadores por posição, rating e valor de mercado</p>
           </div>
           <span className="rounded-md bg-background/60 px-2 py-1 text-xs font-bold">{mine.length} / 25 jogadores</span>
-        </div>
-        <div className="mb-3 grid grid-cols-4 gap-1.5 sm:gap-2">
-          {positionCounts.map(({ position, count }) => (
-            <div key={position} className="rounded-lg border border-border bg-background/40 px-2 py-2 text-center">
-              <div className="text-[10px] font-bold text-muted-foreground">{position}</div>
-              <div className="font-mono-num text-lg font-black">{count}</div>
-            </div>
-          ))}
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[500px] text-sm">
