@@ -1974,7 +1974,7 @@ function PlayerProfileModal({ state, playerId, onClose }: { state: GameState; pl
                         {club ? <TeamBadge team={club} size={25} /> : <span className="text-lg">⚽</span>}
                         <div className="min-w-0">
                           <div className="truncate text-sm font-bold">{record.teamName}</div>
-                          <div className="text-[10px] text-muted-foreground">{record.season}{club ? ` · ${divisionLabel(club.division)}` : ""}</div>
+                          <div className="text-[10px] text-muted-foreground">{record.season}</div>
                         </div>
                       </div>
                       <Flag code={club?.country ?? player.nationality} size={17} />
