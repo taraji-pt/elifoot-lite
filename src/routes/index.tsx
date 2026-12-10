@@ -455,8 +455,8 @@ function StartingLineups({ home, away, state, onPlayerClick, gradient }: { home:
   };
 
   return (
-    <div className="-mx-3 px-3 py-5 sm:-mx-5 sm:px-5 lg:-mx-7 lg:px-7" style={{ background: gradient }}>
-      <div className="mx-auto flex max-w-5xl items-center justify-center gap-3">
+    <>
+      <div className="-mx-3 flex items-center justify-center gap-3 px-3 py-3 sm:-mx-5 sm:px-5 lg:-mx-7 lg:px-7" style={{ background: gradient }}>
         <span className="h-px flex-1 bg-white/25" />
         <span className="rounded-md border border-white/15 bg-[#10251B] px-3 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-white/75 shadow-sm">Onze inicial</span>
         <span className="h-px flex-1 bg-white/25" />
@@ -465,7 +465,7 @@ function StartingLineups({ home, away, state, onPlayerClick, gradient }: { home:
         {renderList(home, "home")}
         {renderList(away, "away")}
       </div>
-    </div>
+    </>
   );
 }
 
