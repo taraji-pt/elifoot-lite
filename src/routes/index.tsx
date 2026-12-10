@@ -57,16 +57,50 @@ const card = "rounded-lg border border-border bg-card p-4";
 
 function App() {
   const { ready, state } = useGame();
+  const [entered, setEntered] = useState(false);
   if (!ready) return <div className="min-h-screen bg-background" />;
+  if (state) return <div className="min-h-screen bg-background text-foreground"><Game state={state} /></div>;
+  if (!entered) return <Landing onEnter={() => setEntered(true)} />;
+  return <Start />;
+}
+
+function Landing({ onEnter }: { onEnter: () => void }) {
+  const background = "https://unsplash.com/photos/kzduobHvW0o/download?force=true&w=2400";
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      {state ? <Game state={state} /> : <Start />}
-    </div>
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#101812] text-white">
+      <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `linear-gradient(90deg, rgba(5,12,8,.88) 0%, rgba(5,12,8,.55) 52%, rgba(5,12,8,.2) 100%), url("${background}")` }} />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20" />
+      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-7xl flex-col justify-between px-6 py-8 sm:px-12 sm:py-10 lg:px-20">
+        <div className="flex items-center justify-between gap-4">
+          <div className="text-xs font-black uppercase tracking-[0.32em] text-lime-300">Football management · 2026</div>
+          <span className="rounded-full border border-white/25 bg-black/20 px-3 py-1.5 text-xs font-bold tracking-widest text-white/85">V1.0</span>
+        </div>
+        <div className="max-w-3xl py-20">
+          <div className="mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.3em] text-lime-300">
+            <span className="h-px w-10 bg-lime-300" /> A tua equipa. A tua história.
+          </div>
+          <h1 className="text-6xl font-black uppercase leading-[0.88] tracking-[-0.065em] sm:text-8xl lg:text-[7.5rem]">
+            Mini<br /><span className="text-lime-300">Elifoot</span>
+          </h1>
+          <p className="mt-7 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
+            Constrói o plantel. Escolhe a táctica. Vive cada jornada. Leva o teu clube até ao topo.
+          </p>
+          <button type="button" onClick={onEnter} className="group mt-10 inline-flex items-center gap-5 rounded-sm bg-lime-300 px-7 py-4 text-sm font-black uppercase tracking-[0.16em] text-[#142015] transition hover:bg-lime-200">
+            Entrar no jogo <span className="text-xl transition-transform group-hover:translate-x-1">→</span>
+          </button>
+        </div>
+        <footer className="flex flex-wrap items-end justify-between gap-4 border-t border-white/20 pt-5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/65 sm:text-xs">
+          <span>© 2026 Tiago Terraquente</span>
+          <span>Mini Elifoot · Versão 1.0</span>
+        </footer>
+      </div>
+    </main>
   );
 }
 
 function Start() {
   const { newGame, saveExists, load } = useGame();
+  const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [careerImage, setCareerImage] = useState<string | null>(null);
   const [careerImageBusy, setCareerImageBusy] = useState(false);
   const [careerImageError, setCareerImageError] = useState<string | null>(null);
@@ -90,158 +124,122 @@ function Start() {
   const preview = useMemo(() => previewDivisions(seeds), [seeds]);
   const active = preview.filter((p) => p.division > 0).length;
   const reserve = preview.length - active;
-  const toggle = (code: string) =>
-    setSelected((cur) => (cur.includes(code) ? cur.filter((c) => c !== code) : [...cur, code]));
+  const toggle = (code: string) => setSelected((cur) => (cur.includes(code) ? cur.filter((c) => c !== code) : [...cur, code]));
   const list = preview.filter((p) => p.division === division && (!clubSearch.trim() || p.seed.name.toLowerCase().includes(clubSearch.trim().toLowerCase())));
   const enough = active >= GAME_CONFIG.teamsPerDivision * GAME_CONFIG.numberOfDivisions;
+  const canContinueCountries = enough && invalidTeams.length === 0;
+  const steps = [
+    { number: 1, label: "Época" },
+    { number: 2, label: "Países" },
+    { number: 3, label: "Imagem" },
+    { number: 4, label: "Clube" },
+  ] as const;
+  const stepTitle = ["", "Define o início da tua história", "Escolhe o universo do jogo", "Dá uma identidade à carreira", "Escolhe o clube que vais liderar"][step];
   return (
-    <div className="mx-auto max-w-5xl px-4 py-7 sm:py-10">
-      <div className="flex items-start justify-between gap-4">
-        <h1 className="text-4xl font-bold tracking-tight">
-          Mini <span className="text-primary">Elifoot</span>
-        </h1>
-        <Link to="/editor" className={btn2}>Editor de clubes</Link>
-      </div>
-      <p className="mt-2 text-muted-foreground">
-        Configura a tua carreira numa única página: define a época, escolhe os países, personaliza a imagem e seleciona o clube.
-      </p>
-      {saveExists && (
-        <button className={`${btn} mt-6`} onClick={load}>
-          Continuar jogo guardado
-        </button>
-      )}
-      <div className="mt-7 grid grid-cols-2 gap-2 sm:grid-cols-4">{["1 · Época", "2 · Países", "3 · Imagem", "4 · Clube"].map((step) => <div key={step} className="rounded-lg border border-border bg-card px-3 py-2 text-center text-xs font-semibold text-muted-foreground">{step}</div>)}</div>
-      <h2 className="mt-7 flex items-center gap-2 text-sm font-semibold uppercase text-muted-foreground"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs text-primary-foreground">1</span> Época inicial</h2>
-      <div className="mt-2 max-w-xs rounded-lg border border-border bg-card p-3">
-        <label className="block text-sm font-medium" htmlFor="starting-season">Ano de início</label>
-        <input
-          id="starting-season"
-          type="number"
-          inputMode="numeric"
-          min={1800}
-          max={9998}
-          step={1}
-          value={startingSeason}
-          onChange={(e) => setStartingSeason(e.target.value)}
-          className="mt-1 w-full rounded-md border border-border bg-background px-3 py-2 font-mono-num text-lg"
-          aria-invalid={!validSeason}
-        />
-        <p className="mt-1 text-xs text-muted-foreground">
-          A carreira começa em {validSeason ? seasonLabel(seasonYear) : "—"} e avança automaticamente no final de cada época.
-        </p>
-        {!validSeason && <p className="mt-1 text-xs text-destructive">Introduz um ano entre 1800 e 9998.</p>}
-      </div>
-      <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="flex items-center gap-2 text-sm font-semibold uppercase text-muted-foreground"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs text-primary-foreground">2</span> Países <span className="font-normal normal-case">· {selected.length} selecionados</span></h2>
-        <button type="button" className={btn2} onClick={() => setSelected((current) => current.length === countries.length ? [] : countries.map((c) => c.code))}>
-          {selected.length === countries.length ? "Desselecionar todos" : "Selecionar todos"}
-        </button>
-      </div>
-      <input className="mt-3 w-full rounded-md border border-border bg-background px-3 py-2 text-sm sm:max-w-sm" placeholder="Pesquisar país…" aria-label="Pesquisar país" value={countrySearch} onChange={(e) => setCountrySearch(e.target.value)} />
-      <div className="mt-2 grid max-h-72 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-2">
-        {filteredCountries.map((c) => (
-          <button
-            key={c.code}
-            onClick={() => toggle(c.code)}
-            className={`${selected.includes(c.code) ? btn : btn2} flex w-full items-center justify-start gap-3 rounded-md px-4 py-3 text-left`}
-          >
-            <Flag code={c.code} size={20} />
-            <span className="flex-1 font-semibold">{COUNTRIES[c.code]?.name ?? c.code}</span>
-            <span className="font-mono-num text-xs opacity-70">{c.count}</span>
-          </button>
-        ))}
-      </div>
-      <p className="mt-2 text-sm text-muted-foreground">
-        {active} nas divisões · {reserve} de fora (mercado, Taça e acesso à {GAME_CONFIG.numberOfDivisions}.ª divisão)
-      </p>
-      {!enough && (
-        <p className="mt-2 text-sm text-destructive">
-          São precisos {activeSlots()} clubes. Seleciona mais países ou cria clubes no editor.
-        </p>
-      )}
-      {invalidTeams.length > 0 && (
-        <div className="mt-3 rounded-md border border-destructive/50 bg-destructive/10 px-3 py-2 text-sm text-destructive">
-          <b>Há {invalidTeams.length} clube(s) com plantel incompleto.</b>{" "}
-          Cada clube precisa de pelo menos 11 jogadores definidos na base de dados.
-          Nenhum jogador aleatório será criado.
-          <div className="mt-1 text-xs">
-            {invalidTeams.slice(0, 8).map((t) => t.name + " (" + (t.players?.length ?? 0) + "/11)").join(" · ")}
-            {invalidTeams.length > 8 ? " · +" + (invalidTeams.length - 8) + " outros" : ""}
+    <div className="min-h-screen bg-[#101812] px-4 py-6 text-foreground sm:px-6 sm:py-10">
+      <div className="mx-auto max-w-5xl">
+        <div className="mb-8 flex items-center justify-between gap-3">
+          <button type="button" onClick={() => setStep(1)} className="text-left text-xl font-black uppercase tracking-tight text-white">Mini <span className="text-lime-300">Elifoot</span></button>
+          <div className="flex items-center gap-3">
+            {saveExists && <button className="rounded-md border border-white/20 px-3 py-2 text-xs font-bold text-white hover:bg-white/10" onClick={load}>Continuar jogo guardado</button>}
+            <Link to="/editor" className="rounded-md border border-white/20 px-3 py-2 text-xs font-bold text-white hover:bg-white/10">Editor de clubes</Link>
           </div>
         </div>
-      )}
-      <h2 className="mt-7 flex items-center gap-2 text-sm font-semibold uppercase text-muted-foreground"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs text-primary-foreground">3</span> Imagem da carreira <span className="font-normal normal-case">· opcional</span></h2>
-          <div className="mt-2 rounded-lg border border-border bg-card p-3">
-            <div className="flex flex-wrap items-center gap-3">
-              <label className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-border bg-secondary px-3 py-2 text-sm hover:bg-accent">
-                📷 {careerImageBusy ? "A comprimir…" : careerImage ? "Trocar imagem" : "Escolher imagem"}
-                <input
-                  type="file"
-                  accept="image/jpeg,image/png,image/webp"
-                  className="hidden"
-                  disabled={careerImageBusy}
-                  onChange={async (e) => {
-                    const file = e.target.files?.[0];
-                    e.target.value = "";
-                    if (!file) return;
-                    setCareerImageError(null);
-                    setCareerImageBusy(true);
-                    try {
-                      setCareerImage(await compressCareerImage(file));
-                    } catch (error) {
-                      console.error(error);
-                      setCareerImageError("Não foi possível processar essa imagem. Escolhe uma fotografia JPG, PNG ou WebP.");
-                    } finally {
-                      setCareerImageBusy(false);
-                    }
-                  }}
-                />
-              </label>
-              {careerImage && (
-                <>
-                  <span className="text-xs text-muted-foreground">Imagem pronta e comprimida</span>
-                  <button className={btn2} onClick={() => setCareerImage(null)} disabled={careerImageBusy}>Remover</button>
-                </>
-              )}
-            </div>
-            {careerImageError && <div className="mt-2 text-xs text-destructive">{careerImageError}</div>}
-            {careerImage && (
-              <div className="mt-3 h-28 overflow-hidden rounded-md border border-border bg-background">
-                <img src={careerImage} alt="" className="h-full w-full object-cover opacity-70" />
-              </div>
-            )}
-            <p className="mt-2 text-xs text-muted-foreground">A imagem é redimensionada e comprimida para ficar leve no jogo.</p>
-          </div>
 
-          <h2 className="mt-7 flex items-center gap-2 text-sm font-semibold uppercase text-muted-foreground"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs text-primary-foreground">4</span> Escolhe o teu clube</h2>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {Array.from({ length: GAME_CONFIG.numberOfDivisions }, (_, i) => i + 1).map((d) => (
-              <button key={d} className={d === division ? btn : btn2} onClick={() => setDivision(d)}>
-                Divisão {d}
-              </button>
+        <div className="mb-8">
+          <div className="mb-2 flex items-end justify-between gap-4">
+            <div>
+              <p className="text-[10px] font-black uppercase tracking-[0.25em] text-lime-300">Nova carreira · Passo {step} de 4</p>
+              <h1 className="mt-2 text-2xl font-black tracking-tight text-white sm:text-4xl">{stepTitle}</h1>
+            </div>
+            <span className="font-mono-num text-sm font-bold text-white/45">0{step}/04</span>
+          </div>
+          <div className="h-1 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-lime-300 transition-all duration-500" style={{ width: `${step * 25}%` }} /></div>
+          <div className="mt-4 grid grid-cols-4 gap-2">
+            {steps.map((item) => (
+              <div key={item.number} className={`border-t-2 pt-2 text-[10px] font-bold uppercase tracking-wider sm:text-xs ${step === item.number ? "border-lime-300 text-lime-300" : step > item.number ? "border-lime-300/50 text-white/65" : "border-white/15 text-white/35"}`}>
+                <span className="mr-1.5">{step > item.number ? "✓" : `0${item.number}`}</span>{item.label}
+              </div>
             ))}
           </div>
-          <input className="mt-3 w-full rounded-md border border-border bg-background px-3 py-2 text-sm" placeholder="Pesquisar clube…" aria-label="Pesquisar clube" value={clubSearch} onChange={(e) => setClubSearch(e.target.value)} />
-          <div className="mt-3 grid gap-2 sm:grid-cols-2">
-            {list.map(({ seed: t }) => (
-              <button
-                key={t.id}
-                onClick={() => newGame(t.id, seeds, careerImage, seasonYear)}
-                disabled={!enough || invalidTeams.length > 0 || !validSeason}
-                className={`${card} flex items-center justify-between text-left hover:border-primary disabled:cursor-not-allowed disabled:opacity-50`}
-              >
-                <TeamIdentity team={{ ...t, division, budget: 0, playerIds: [], lineup: [] }} />
-                <span className="text-right font-mono-num text-xs text-muted-foreground">
-                  Força {t.rating}
-                </span>
-              </button>
-            ))}
-            {!list.length && <p className="col-span-full rounded-lg border border-dashed border-border px-4 py-8 text-center text-sm text-muted-foreground">Não há clubes nesta divisão com esse nome.</p>}
-          </div>
+        </div>
+
+        {step === 1 && (
+          <section className="rounded-xl border border-white/10 bg-white/[0.06] p-5 sm:p-8">
+            <p className="mb-5 max-w-xl text-sm leading-relaxed text-white/65">Cada grande história começa numa época. Escolhe o ano em que o teu projecto desportivo arranca.</p>
+            <label className="block max-w-sm text-xs font-bold uppercase tracking-wider text-white/70" htmlFor="starting-season">Ano de início</label>
+            <input id="starting-season" type="number" inputMode="numeric" min={1800} max={9998} step={1} value={startingSeason} onChange={(e) => setStartingSeason(e.target.value)} className="mt-2 w-full max-w-sm rounded-lg border border-white/15 bg-black/20 px-4 py-4 font-mono-num text-3xl font-bold text-white outline-none focus:border-lime-300" aria-invalid={!validSeason} />
+            <p className="mt-3 text-sm text-white/55">A carreira começa em <b className="text-white">{validSeason ? seasonLabel(seasonYear) : "—"}</b> e avança automaticamente no final de cada época.</p>
+            {!validSeason && <p className="mt-2 text-sm text-red-300">Introduz um ano entre 1800 e 9998.</p>}
+            <div className="mt-8 flex justify-end"><button type="button" disabled={!validSeason} onClick={() => setStep(2)} className="rounded-md bg-lime-300 px-6 py-3 text-sm font-black uppercase tracking-wider text-[#142015] hover:bg-lime-200 disabled:cursor-not-allowed disabled:opacity-40">Continuar para países →</button></div>
+          </section>
+        )}
+
+        {step === 2 && (
+          <section className="rounded-xl border border-white/10 bg-white/[0.06] p-5 sm:p-8">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+              <p className="max-w-xl text-sm leading-relaxed text-white/65">Escolhe os países que vão compor o universo competitivo da tua carreira.</p>
+              <button type="button" className="rounded-md border border-white/20 px-3 py-2 text-xs font-bold text-white hover:bg-white/10" onClick={() => setSelected((current) => current.length === countries.length ? [] : countries.map((c) => c.code))}>{selected.length === countries.length ? "Desseleccionar todos" : "Seleccionar todos"}</button>
+            </div>
+            <input className="mb-3 w-full rounded-md border border-white/15 bg-black/20 px-3 py-2.5 text-sm text-white placeholder:text-white/35 sm:max-w-sm" placeholder="Pesquisar país…" aria-label="Pesquisar país" value={countrySearch} onChange={(e) => setCountrySearch(e.target.value)} />
+            <div className="grid max-h-80 gap-2 overflow-y-auto pr-1 sm:grid-cols-2">
+              {filteredCountries.map((c) => (
+                <button key={c.code} type="button" onClick={() => toggle(c.code)} className={`${selected.includes(c.code) ? "border-lime-300/70 bg-lime-300/10 text-white" : "border-white/10 bg-black/10 text-white/70 hover:bg-white/10"} flex w-full items-center gap-3 rounded-lg border px-3 py-3 text-left`}>
+                  <Flag code={c.code} size={20} /><span className="flex-1 text-sm font-semibold">{COUNTRIES[c.code]?.name ?? c.code}</span><span className="font-mono-num text-xs opacity-60">{c.count}</span>{selected.includes(c.code) && <span className="text-lime-300">✓</span>}
+                </button>
+              ))}
+            </div>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+              <p className="text-xs text-white/60"><b className="text-white">{active}</b> clubes nas divisões · {reserve} de fora</p>
+              <span className={`text-xs font-bold ${canContinueCountries ? "text-lime-300" : "text-amber-300"}`}>{canContinueCountries ? "Universo competitivo válido" : "Selecção ainda incompleta"}</span>
+            </div>
+            {!enough && <p className="mt-2 text-sm text-amber-200">São precisos {activeSlots()} clubes. Selecciona mais países ou cria clubes no editor.</p>}
+            {invalidTeams.length > 0 && <div className="mt-2 rounded-md border border-red-400/30 bg-red-400/10 p-3 text-sm text-red-200"><b>Há {invalidTeams.length} clube(s) com plantel incompleto.</b> Cada clube precisa de pelo menos 11 jogadores definidos. {invalidTeams.slice(0, 8).map((t) => t.name + " (" + (t.players?.length ?? 0) + "/11)").join(" · ")}{invalidTeams.length > 8 ? " · +" + (invalidTeams.length - 8) + " outros" : ""}</div>}
+            <div className="mt-8 flex items-center justify-between gap-3"><button type="button" onClick={() => setStep(1)} className="rounded-md border border-white/20 px-4 py-3 text-sm font-bold text-white/70 hover:bg-white/10">← Voltar</button><button type="button" disabled={!canContinueCountries} onClick={() => setStep(3)} className="rounded-md bg-lime-300 px-6 py-3 text-sm font-black uppercase tracking-wider text-[#142015] hover:bg-lime-200 disabled:cursor-not-allowed disabled:opacity-40">Continuar para imagem →</button></div>
+          </section>
+        )}
+
+        {step === 3 && (
+          <section className="rounded-xl border border-white/10 bg-white/[0.06] p-5 sm:p-8">
+            <p className="mb-5 max-w-xl text-sm leading-relaxed text-white/65">Personaliza a tua carreira com uma fotografia. É opcional — podes avançar sem imagem e escolhê-la mais tarde, se necessário.</p>
+            <div className="flex flex-wrap items-center gap-3">
+              <label className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-lime-300 px-4 py-3 text-sm font-black text-[#142015] hover:bg-lime-200">
+                {careerImageBusy ? "A comprimir…" : careerImage ? "Trocar imagem" : "Escolher imagem"}
+                <input type="file" accept="image/jpeg,image/png,image/webp" className="hidden" disabled={careerImageBusy} onChange={async (e) => {
+                  const file = e.target.files?.[0]; e.target.value = ""; if (!file) return;
+                  setCareerImageError(null); setCareerImageBusy(true);
+                  try { setCareerImage(await compressCareerImage(file)); }
+                  catch (error) { console.error(error); setCareerImageError("Não foi possível processar essa imagem. Escolhe uma fotografia JPG, PNG ou WebP."); }
+                  finally { setCareerImageBusy(false); }
+                }} />
+              </label>
+              {careerImage && <button type="button" className="rounded-md border border-white/20 px-3 py-3 text-sm font-bold text-white hover:bg-white/10" onClick={() => setCareerImage(null)} disabled={careerImageBusy}>Remover imagem</button>}
+            </div>
+            {careerImageError && <p className="mt-3 text-sm text-red-300">{careerImageError}</p>}
+            {careerImage && <div className="mt-5 h-48 overflow-hidden rounded-lg border border-white/10 bg-black/20 sm:h-64"><img src={careerImage} alt="Pré-visualização da imagem da carreira" className="h-full w-full object-cover" /></div>}
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-3"><button type="button" onClick={() => setStep(2)} className="rounded-md border border-white/20 px-4 py-3 text-sm font-bold text-white/70 hover:bg-white/10">← Voltar</button><div className="flex flex-wrap gap-2"><button type="button" disabled={careerImageBusy} onClick={() => { setCareerImage(null); setStep(4); }} className="rounded-md border border-white/20 px-4 py-3 text-sm font-bold text-white/75 hover:bg-white/10">Avançar sem imagem</button><button type="button" disabled={careerImageBusy} onClick={() => setStep(4)} className="rounded-md bg-lime-300 px-6 py-3 text-sm font-black uppercase tracking-wider text-[#142015] hover:bg-lime-200 disabled:opacity-40">Continuar para clube →</button></div></div>
+          </section>
+        )}
+
+        {step === 4 && (
+          <section className="rounded-xl border border-white/10 bg-white/[0.06] p-5 sm:p-8">
+            <p className="mb-5 text-sm leading-relaxed text-white/65">Está tudo preparado. Escolhe o clube que vais liderar e começa a construir a tua história.</p>
+            <div className="mb-4 flex flex-wrap items-center gap-2">
+              {Array.from({ length: GAME_CONFIG.numberOfDivisions }, (_, i) => i + 1).map((d) => <button key={d} type="button" className={`rounded-md px-4 py-2 text-sm font-bold ${d === division ? "bg-lime-300 text-[#142015]" : "border border-white/15 text-white/65 hover:bg-white/10"}`} onClick={() => setDivision(d)}>Divisão {d}</button>)}
+            </div>
+            <input className="mb-3 w-full rounded-md border border-white/15 bg-black/20 px-3 py-2.5 text-sm text-white placeholder:text-white/35" placeholder="Pesquisar clube…" aria-label="Pesquisar clube" value={clubSearch} onChange={(e) => setClubSearch(e.target.value)} />
+            <div className="grid max-h-[55vh] gap-2 overflow-y-auto pr-1 sm:grid-cols-2">
+              {list.map(({ seed: t }) => <button key={t.id} type="button" onClick={() => newGame(t.id, seeds, careerImage, seasonYear)} className="flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-black/10 p-4 text-left text-white transition hover:border-lime-300/70 hover:bg-lime-300/10"><TeamIdentity team={{ ...t, division, budget: 0, playerIds: [], lineup: [] }} /><span className="shrink-0 text-right font-mono-num text-xs text-lime-300">Força {t.rating}</span></button>)}
+              {!list.length && <p className="col-span-full rounded-lg border border-dashed border-white/20 px-4 py-8 text-center text-sm text-white/55">Não há clubes nesta divisão com esse nome.</p>}
+            </div>
+            <div className="mt-6 flex justify-start"><button type="button" onClick={() => setStep(3)} className="rounded-md border border-white/20 px-4 py-3 text-sm font-bold text-white/70 hover:bg-white/10">← Voltar à imagem</button></div>
+          </section>
+        )}
+        <p className="mt-6 text-center text-[10px] font-semibold uppercase tracking-[0.18em] text-white/35">© 2026 Tiago Terraquente · Mini Elifoot v1.0</p>
+      </div>
     </div>
   );
 }
-
 function divisionLabel(d: number) {
   return d === 0 ? "Fora das divisões" : `Divisão ${d}`;
 }
