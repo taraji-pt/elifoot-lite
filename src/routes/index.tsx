@@ -1371,7 +1371,7 @@ function Match({ state, onPlayerClick }: { state: GameState; onPlayerClick: (pla
     }
     const firstEvents = match.events.filter((e) => e.startsWith("1|"));
     const secondEvents = match.events.filter((e) => e.startsWith("2|"));
-    const phaseElapsed = Math.min(10000, elapsedMs);
+    const phaseElapsed = match.instantSimulation ? 10000 : Math.min(10000, elapsedMs);
     const simulatedMinute = match.finished
       ? 46 + Math.floor((phaseElapsed / 10000) * 44)
       : 1 + Math.floor((phaseElapsed / 10000) * 44);
@@ -1400,7 +1400,7 @@ function Match({ state, onPlayerClick }: { state: GameState; onPlayerClick: (pla
 
     const firstEvents = match.events.filter((e) => e.startsWith("1|"));
     const secondEvents = match.events.filter((e) => e.startsWith("2|"));
-    const phaseElapsed = Math.min(10000, elapsedMs);
+    const phaseElapsed = match.instantSimulation ? 10000 : Math.min(10000, elapsedMs);
     const simulatedMinute = match.finished
       ? 46 + Math.floor((phaseElapsed / 10000) * 44)
       : 1 + Math.floor((phaseElapsed / 10000) * 44);
@@ -1521,7 +1521,7 @@ function Match({ state, onPlayerClick }: { state: GameState; onPlayerClick: (pla
 
   const firstEvents = match.events.filter((e) => e.startsWith("1|"));
   const secondEvents = match.events.filter((e) => e.startsWith("2|"));
-  const phaseElapsed = Math.min(10000, elapsedMs);
+  const phaseElapsed = match.instantSimulation ? 10000 : Math.min(10000, elapsedMs);
   const phaseComplete = phaseElapsed >= 10000;
   const simulatedMinute = match.finished
     ? 46 + Math.floor((phaseElapsed / 10000) * 44)
