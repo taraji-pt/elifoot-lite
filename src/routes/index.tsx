@@ -2184,8 +2184,7 @@ function Calendar({ state }: { state: GameState }) {
   };
   return (
     <div className={`${card} w-full`}>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div />
+      <div className="flex justify-end">
         <button className={btn2} disabled={!currentEntry} onClick={() => document.getElementById("calendar-current-round")?.scrollIntoView({ behavior: "smooth", block: "center" })}>Ir para jornada atual ↓</button>
       </div>
       {recent.length > 0 && (
