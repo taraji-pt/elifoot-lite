@@ -2613,7 +2613,7 @@ function History({ state }: { state: GameState }) {
                 )}
                 <div
                   className={`mt-1 flex h-[52px] items-end justify-center leading-none drop-shadow-sm ${won ? "" : "grayscale opacity-30"} ${group.key === "cup" ? "grayscale brightness-125" : ""}`}
-                  style={{ fontSize: ({ "division-1": 52, "division-2": 50, "division-3": 48, "division-4": 46, cup: 52 } as Record<string, number>)[group.key] ?? 48 }}
+                  style={{ fontSize: ({ "division-1": 52, "division-2": 48, "division-3": 44, "division-4": 40, cup: 52 } as Record<string, number>)[group.key] ?? 48 }}
                   aria-label={won ? "Troféu conquistado" : "Troféu por conquistar"}
                 >🏆</div>
                 <div className="mt-3 text-sm font-black">{group.label}</div>
