@@ -2246,11 +2246,27 @@ function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: 
   const [marketSeed] = useState(() => Math.random());
   const [marketPage, setMarketPage] = useState(0);
   const [comparisonPlayerId, setComparisonPlayerId] = useState<number | null>(null);
+  const [historySort, setHistorySort] = useState<{ key: "seasonYear" | "round" | "playerName" | "from" | "to" | "amount"; direction: "asc" | "desc" }>({ key: "seasonYear", direction: "desc" });
   useEffect(() => setMarketPage(0), [pos, search, minRating, maxValue, maxPrice]);
   const team = userTeam(state);
   const marketOpen = [1, 2, 3, 4, 10, 11].includes(state.round);
   const proposals = state.transferProposals ?? [];
-  const transferRecords = [...(state.transferHistory ?? [])].reverse();
+  const transferRecords = [...(state.transferHistory ?? [])].sort((a, b) => {
+    const fromA = state.teams[a.fromTeamId]?.name ?? "";
+    const fromB = state.teams[b.fromTeamId]?.name ?? "";
+    const toA = a.toTeamId === null ? "Mercado livre" : state.teams[a.toTeamId]?.name ?? "";
+    const toB = b.toTeamId === null ? "Mercado livre" : state.teams[b.toTeamId]?.name ?? "";
+    let comparison = 0;
+    switch (historySort.key) {
+      case "seasonYear": comparison = a.seasonYear - b.seasonYear; break;
+      case "round": comparison = a.round - b.round; break;
+      case "playerName": comparison = a.playerName.localeCompare(b.playerName, "pt"); break;
+      case "from": comparison = fromA.localeCompare(fromB, "pt"); break;
+      case "to": comparison = toA.localeCompare(toB, "pt"); break;
+      case "amount": comparison = a.amount - b.amount; break;
+    }
+    return (historySort.direction === "asc" ? 1 : -1) * comparison;
+  });
   const mine = sortSquad(getPlayers(team.playerIds, state.players));
   const positionCounts = (["GR", "DEF", "MED", "AV"] as Position[]).map((position) => ({
     position,
@@ -2328,28 +2344,42 @@ function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: 
         </summary>
         <div className="mt-3 border-t border-border pt-3">
         {transferRecords.length ? (
-          <div className="max-h-72 overflow-y-auto">
-            <div className="min-w-[520px]">
-              <div className="grid grid-cols-[58px_minmax(130px,1.2fr)_minmax(115px,1fr)_minmax(115px,1fr)_100px] gap-2 border-b border-border px-2 pb-2 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
-                <span>Época</span><span>Jogador</span><span>Origem</span><span>Destino</span><span className="text-right">Valor</span>
-              </div>
-              {transferRecords.map((record, index) => {
-                const from = state.teams[record.fromTeamId];
-                const to = state.teams[record.toTeamId];
-                return (
-                  <div key={`${record.seasonYear}-${record.round}-${record.playerId}-${index}`} className="grid grid-cols-[58px_minmax(130px,1.2fr)_minmax(115px,1fr)_minmax(115px,1fr)_100px] items-center gap-2 border-b border-border/60 px-2 py-2 text-xs last:border-0">
-                    <span className="font-mono-num text-muted-foreground">{String(record.seasonYear).slice(-2)}/{String(record.seasonYear + 1).slice(-2)}</span>
-                    <span className="min-w-0 truncate font-semibold" title={record.playerName}>{record.playerName}</span>
-                    <span className="flex min-w-0 items-center gap-1.5">{from && <TeamBadge team={from} size={18} />}<span className="truncate">{from?.name ?? "—"}</span></span>
-                    <span className="flex min-w-0 items-center gap-1.5">{to && <TeamBadge team={to} size={18} />}<span className="truncate">{to?.name ?? "—"}</span></span>
-                    <span className="text-right font-mono-num font-bold">{formatMoney(record.amount)}</span>
-                  </div>
-                );
-              })}
-            </div>
+          <div className="max-h-80 overflow-auto">
+            <table className="w-full min-w-[720px] text-xs">
+              <thead className="sticky top-0 z-10 bg-card text-left text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
+                <tr>
+                  {([
+                    ["seasonYear", "Época"], ["round", "Jornada"], ["playerName", "Jogador"],
+                    ["from", "Origem"], ["to", "Destino"], ["amount", "Valor"],
+                  ] as const).map(([key, label]) => (
+                    <th key={key} className={`border-b border-border px-2 py-2 ${key === "amount" ? "text-right" : ""}`}>
+                      <button type="button" className="inline-flex items-center gap-1 hover:text-foreground" onClick={() => setHistorySort((current) => ({ key, direction: current.key === key && current.direction === "desc" ? "asc" : "desc" }))}>
+                        {label}<span aria-hidden="true">{historySort.key === key ? historySort.direction === "asc" ? "↑" : "↓" : "↕"}</span>
+                      </button>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {transferRecords.map((record, index) => {
+                  const from = state.teams[record.fromTeamId];
+                  const to = record.toTeamId === null ? null : state.teams[record.toTeamId];
+                  return (
+                    <tr key={`${record.seasonYear}-${record.round}-${record.playerId}-${index}`} className="border-b border-border/60 last:border-0 hover:bg-accent/40">
+                      <td className="whitespace-nowrap px-2 py-2 font-mono-num text-muted-foreground">{String(record.seasonYear).slice(-2)}/{String(record.seasonYear + 1).slice(-2)}</td>
+                      <td className="px-2 py-2 font-mono-num text-muted-foreground">{record.round}</td>
+                      <td className="max-w-40 truncate px-2 py-2 font-semibold" title={record.playerName}>{record.playerName}</td>
+                      <td className="px-2 py-2"><span className="flex min-w-0 items-center gap-1.5">{from && <TeamBadge team={from} size={18} />}<span className="truncate">{from?.name ?? "—"}</span></span></td>
+                      <td className="px-2 py-2"><span className="flex min-w-0 items-center gap-1.5">{to ? <><TeamBadge team={to} size={18} /><span className="truncate">{to.name}</span></> : <span className="italic text-muted-foreground">Mercado livre</span>}</span></td>
+                      <td className="whitespace-nowrap px-2 py-2 text-right font-mono-num font-bold">{formatMoney(record.amount)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
         ) : <p className="rounded-lg border border-dashed border-border p-4 text-xs text-muted-foreground">Ainda não há transferências registadas nesta carreira.</p>}
-        </div>
+                </div>
       </details>
 
       <section className={`${card} flex flex-col`} aria-labelledby="transfer-market-title">
