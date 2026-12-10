@@ -2237,31 +2237,29 @@ function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: 
   const marketOpen = [1, 2, 3, 4, 10, 11].includes(state.round);
   const proposals = state.transferProposals ?? [];
   const transferRecords = [...(state.transferHistory ?? [])].reverse();
+  const mine = sortSquad(getPlayers(team.playerIds, state.players));
+  const positionCounts = (["GR", "DEF", "MED", "AV"] as Position[]).map((position) => ({
+    position,
+    count: mine.filter((player) => player.position === position).length,
+  }));
 
   const market = useMemo(() => {
     const query = search.trim().toLocaleLowerCase("pt");
     const ratingMin = minRating === "" ? null : Number(minRating);
     const valueMax = maxValue === "" ? null : Number(maxValue);
-
     const filtered = marketPlayers(state)
       .filter(({ player }) => !query || player.name.toLocaleLowerCase("pt").includes(query))
       .filter(({ player }) => pos === "ALL" || player.position === pos)
       .filter(({ player }) => ratingMin === null || player.rating >= ratingMin)
       .filter(({ player }) => valueMax === null || player.transferValue <= valueMax)
       .filter(({ player }) => !maxPrice || player.transferValue <= team.budget);
-
-    // Sem filtros, apresenta uma montra aleatória e estável de 40 jogadores.
-    // Qualquer pesquisa/filtro explícito consulta o universo completo.
-    const hasExplicitFilter = Boolean(
-      query || pos !== "ALL" || minRating !== "" || maxValue !== "" || !maxPrice,
-    );
+    const hasExplicitFilter = Boolean(query || pos !== "ALL" || minRating !== "" || maxValue !== "" || !maxPrice);
     if (hasExplicitFilter) {
       return filtered.sort((a, b) =>
         b.player.rating - a.player.rating ||
         a.player.name.localeCompare(b.player.name, "pt"),
       );
     }
-
     return filtered
       .sort((a, b) => {
         const scoreA = ((a.player.id * 9301 + Math.floor(marketSeed * 100000) * 49297) % 233280);
@@ -2271,69 +2269,87 @@ function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: 
       .slice(0, 50);
   }, [state, pos, search, minRating, maxValue, maxPrice, team.budget, marketSeed]);
 
-  const mine = sortSquad(getPlayers(team.playerIds, state.players));
   const pageSize = 10;
   const totalPages = Math.max(1, Math.ceil(market.length / pageSize));
   const currentPage = Math.min(marketPage, totalPages - 1);
   const pagePlayers = market.slice(currentPage * pageSize, (currentPage + 1) * pageSize);
   return (
-    <>
+    <div className="space-y-4">
       {proposals.map((proposal) => {
         const player = state.players[proposal.playerId];
         const seller = state.teams[proposal.sellerTeamId];
         if (!player || !seller || proposal.counterAmount === undefined) return null;
         return (
-          <div key={proposal.playerId} className={`${card} mb-3 flex flex-wrap items-center justify-between gap-3`}>
+          <div key={proposal.playerId} className={`${card} flex flex-wrap items-center justify-between gap-3`}>
             <div className="text-sm"><b>{seller.name}</b> contrapõe <b className="text-primary">{formatMoney(proposal.counterAmount)}</b> por {player.name} (proposta inicial: {formatMoney(proposal.amount)})</div>
             <div className="flex gap-2"><button className={btn} onClick={() => acceptCounter(player.id)}>Aceitar</button><button className={btn2} onClick={() => rejectCounter(player.id)}>Recusar</button></div>
           </div>
         );
       })}
-      <div className={`${card} mb-4 overflow-hidden`}>
-        <div className="mb-2 flex items-center justify-between gap-3">
-          <div className="font-semibold">Histórico de transferências</div>
-          {transferRecords.length > 1 && <span className="text-[10px] uppercase tracking-wider text-muted-foreground">Mercado em movimento</span>}
+
+      <section className="grid grid-cols-2 gap-2 sm:gap-3" aria-label="Resumo do clube">
+        <div className={`${card} flex min-w-0 flex-col justify-center`}>
+          <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Orçamento disponível</span>
+          <span className="mt-1 truncate font-mono-num text-xl font-black text-green-600 dark:text-green-400 sm:text-2xl">{formatMoney(team.budget)}</span>
+        </div>
+        <div className={`${card} flex min-w-0 flex-col justify-center`}>
+          <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Jogadores no plantel</span>
+          <span className="mt-1 font-mono-num text-xl font-black sm:text-2xl">{mine.length}<span className="ml-1 text-xs font-medium text-muted-foreground">/ 25</span></span>
+          <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-muted-foreground">
+            {positionCounts.map(({ position, count }) => <span key={position}><b className="text-foreground">{position}</b> {count}</span>)}
+          </div>
+        </div>
+      </section>
+
+      <section className={`${card} overflow-hidden`} aria-labelledby="transfer-history-title">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 id="transfer-history-title" className="font-semibold">Histórico de transferências</h3>
+            <p className="text-[11px] text-muted-foreground">Movimentos registados nesta carreira</p>
+          </div>
+          <span className="rounded-md bg-background/60 px-2 py-1 text-[10px] font-semibold text-muted-foreground">{transferRecords.length} {transferRecords.length === 1 ? "transferência" : "transferências"}</span>
         </div>
         {transferRecords.length ? (
-          <div className="transfer-ticker relative overflow-hidden" aria-label="Histórico recente de transferências; faixa em movimento contínuo">
-            <style>{`
-              @keyframes transferTicker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-              .transfer-ticker-track { display: flex; width: max-content; animation: transferTicker 48s linear infinite; }
-              .transfer-ticker:hover .transfer-ticker-track, .transfer-ticker:focus-within .transfer-ticker-track { animation-play-state: paused; }
-              @media (prefers-reduced-motion: reduce) { .transfer-ticker-track { animation: none; } }
-            `}</style>
-            <div className="transfer-ticker-track">
-              {[0, 1].map((copy) => (
-                <div key={copy} className="flex shrink-0 items-center">
-                  {transferRecords.slice(0, 20).map((record, i) => {
-                    const from = state.teams[record.fromTeamId];
-                    const to = state.teams[record.toTeamId];
-                    return (
-                      <div key={`${copy}-${record.seasonYear}-${record.round}-${record.playerId}-${i}`} className="mx-2 flex shrink-0 items-center gap-2 rounded-md border border-border/70 bg-background/50 px-3 py-2 text-xs">
-                        <span className="max-w-36 truncate font-semibold" title={record.playerName}>{record.playerName}</span>
-                        <span className="flex items-center gap-1.5 text-muted-foreground">
-                          {from ? <><TeamBadge team={from} size={18} /><span className="max-w-28 truncate">{from.name}</span></> : "Clube"}
-                        </span>
-                        <span className="text-primary">→</span>
-                        <span className="flex items-center gap-1.5 text-muted-foreground">
-                          {to ? <><TeamBadge team={to} size={18} /><span className="max-w-28 truncate">{to.name}</span></> : "Clube"}
-                        </span>
-                        <span className="whitespace-nowrap font-mono-num font-bold">{formatMoney(record.amount)}</span>
-                        {record.counteroffered && <span className="whitespace-nowrap text-[10px] text-muted-foreground">Contraproposta</span>}
-                      </div>
-                    );
-                  })}
-                </div>
-              ))}
+          <div className="max-h-72 overflow-y-auto">
+            <div className="min-w-[520px]">
+              <div className="grid grid-cols-[58px_minmax(130px,1.2fr)_minmax(115px,1fr)_minmax(115px,1fr)_100px] gap-2 border-b border-border px-2 pb-2 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
+                <span>Época</span><span>Jogador</span><span>Origem</span><span>Destino</span><span className="text-right">Valor</span>
+              </div>
+              {transferRecords.map((record, index) => {
+                const from = state.teams[record.fromTeamId];
+                const to = state.teams[record.toTeamId];
+                return (
+                  <div key={`${record.seasonYear}-${record.round}-${record.playerId}-${index}`} className="grid grid-cols-[58px_minmax(130px,1.2fr)_minmax(115px,1fr)_minmax(115px,1fr)_100px] items-center gap-2 border-b border-border/60 px-2 py-2 text-xs last:border-0">
+                    <span className="font-mono-num text-muted-foreground">{String(record.seasonYear).slice(-2)}/{String(record.seasonYear + 1).slice(-2)}</span>
+                    <span className="min-w-0 truncate font-semibold" title={record.playerName}>{record.playerName}</span>
+                    <span className="flex min-w-0 items-center gap-1.5">{from && <TeamBadge team={from} size={18} />}<span className="truncate">{from?.name ?? "—"}</span></span>
+                    <span className="flex min-w-0 items-center gap-1.5">{to && <TeamBadge team={to} size={18} />}<span className="truncate">{to?.name ?? "—"}</span></span>
+                    <span className="text-right font-mono-num font-bold">{formatMoney(record.amount)}</span>
+                  </div>
+                );
+              })}
             </div>
           </div>
-        ) : <p className="text-xs text-muted-foreground">Ainda não há transferências registadas nesta carreira.</p>}
-      </div>
-      <div className="grid items-stretch gap-4 lg:grid-cols-2">
-      <div className={`${card} flex flex-col`}>        <div className="mb-2 flex flex-wrap items-center justify-between gap-2"><span className="font-semibold">Mercado</span><span className={`text-xs ${marketOpen ? "text-green-600" : "text-muted-foreground"}`}>{marketOpen ? "Janela aberta" : "Mercado fechado"}</span></div>
-        <div className="mb-3 space-y-2">
+        ) : <p className="rounded-lg border border-dashed border-border p-4 text-xs text-muted-foreground">Ainda não há transferências registadas nesta carreira.</p>}
+      </section>
+
+      <section className={`${card} flex flex-col`} aria-labelledby="transfer-market-title">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 id="transfer-market-title" className="font-semibold">Mercado</h3>
+            <p className="text-[11px] text-muted-foreground">Pesquisa e consulta de jogadores disponíveis</p>
+          </div>
+          <span className={`rounded-md px-2.5 py-1 text-[10px] font-bold ${marketOpen ? "bg-green-500/10 text-green-600 dark:text-green-400" : "bg-muted text-muted-foreground"}`}>{marketOpen ? "Janela aberta" : "Mercado fechado"}</span>
+        </div>
+        {!marketOpen && (
+          <div className="mb-3 flex items-start gap-2 rounded-lg border border-border bg-background/50 px-3 py-2.5 text-xs text-muted-foreground">
+            <span aria-hidden="true">🔒</span>
+            <span>Podes continuar a consultar jogadores e aplicar filtros. As operações de compra e apresentação de propostas ficam disponíveis na próxima janela de transferências.</span>
+          </div>
+        )}
+        <div className="mb-3 space-y-2.5">
           <input
-            className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
+            className="w-full rounded-md border border-border bg-background px-3 py-2.5 text-sm"
             placeholder="🔎 Procurar jogador..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -2345,123 +2361,102 @@ function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: 
               </button>
             ))}
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 border-t border-border/70 pt-2.5">
             <label className="flex items-center gap-1 text-xs text-muted-foreground">
               Rating ≥
-              <input
-                type="number"
-                min="0"
-                max="100"
-                className="w-16 rounded-md border border-border bg-background px-2 py-1 text-sm text-foreground"
-                value={minRating}
-                onChange={(e) => setMinRating(e.target.value)}
-              />
+              <input type="number" min="0" max="100" className="w-16 rounded-md border border-border bg-background px-2 py-1.5 text-sm text-foreground" value={minRating} onChange={(e) => setMinRating(e.target.value)} />
             </label>
             <label className="flex items-center gap-1 text-xs text-muted-foreground">
               Valor ≤
-              <input
-                type="number"
-                min="0"
-                className="w-28 rounded-md border border-border bg-background px-2 py-1 text-sm text-foreground"
-                placeholder="€"
-                value={maxValue}
-                onChange={(e) => setMaxValue(e.target.value)}
-              />
+              <input type="number" min="0" className="w-28 rounded-md border border-border bg-background px-2 py-1.5 text-sm text-foreground" placeholder="€" value={maxValue} onChange={(e) => setMaxValue(e.target.value)} />
             </label>
-            <label className="flex items-center gap-1 text-xs">
+            <label className="flex items-center gap-1.5 text-xs">
               <input type="checkbox" checked={maxPrice} onChange={(e) => setMaxPrice(e.target.checked)} />
               Só os que posso pagar
             </label>
-            <button
-              className={btn2}
-              onClick={() => {
-                setSearch("");
-                setMinRating("");
-                setMaxValue("");
-                setPos("ALL");
-              }}
-            >
-              Limpar filtros
-            </button>
+            <button className={btn2} onClick={() => { setSearch(""); setMinRating(""); setMaxValue(""); setPos("ALL"); setMaxPrice(true); }}>Limpar filtros</button>
           </div>
         </div>
-        <div className="flex-1">
-          <table className="w-full table-fixed text-sm">
-          <thead className="text-left text-xs text-muted-foreground">
-            <tr>
-              <th className="pr-3">Pos.</th>
-              <th className="w-[38%] pr-2">Jogador / Clube</th>
-              <th className="text-left">Rating</th>
-              <th className="text-right">Valor</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            {pagePlayers.map(({ player, teamId }) => (
-              <tr key={player.id} className="border-t border-border">
-                <td className="py-1.5 pr-3 font-mono-num text-xs">{player.position}</td>
-                                <td className="pr-2">
-                  <div className="min-w-0">
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[560px] table-fixed text-sm">
+            <thead className="text-left text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
+              <tr><th className="w-14 pb-2">Pos.</th><th className="w-[42%] pb-2 pr-2">Jogador / Clube</th><th className="w-20 pb-2">Rating</th><th className="pb-2 text-right">Valor</th><th className="w-24 pb-2"></th></tr>
+            </thead>
+            <tbody>
+              {pagePlayers.map(({ player, teamId }) => (
+                <tr key={player.id} className="border-t border-border">
+                  <td className="py-2 pr-2 font-mono-num text-xs">{player.position}</td>
+                  <td className="py-2 pr-2">
                     <div className="flex min-w-0 items-center gap-2">
-                      <Flag code={player.nationality} size={16} />
-                      <button type="button" className="truncate text-left font-medium hover:underline" onClick={() => onPlayerClick(player.id)}>{player.name}</button>
+                      <Flag code={player.nationality} size={17} />
+                      <button type="button" className="truncate text-left font-semibold hover:underline" onClick={() => onPlayerClick(player.id)}>{player.name}</button>
                     </div>
-                    <div className="mt-0.5 flex min-w-0 items-center gap-2 text-xs text-muted-foreground">
-                      {teamId ? (
-                        <>
-                          <TeamBadge team={state.teams[teamId] as Team} size={16} />
-                          <span className="truncate">{state.teams[teamId]?.name}</span>
-                        </>
-                      ) : "Livre"}
+                    <div className="mt-0.5 flex min-w-0 items-center gap-1.5 pl-6 text-[11px] text-muted-foreground">
+                      {teamId ? <><TeamBadge team={state.teams[teamId] as Team} size={15} /><span className="truncate">{state.teams[teamId]?.name}</span></> : "Livre"}
                     </div>
-                  </div>
-                </td>
-                <td className="text-left font-mono-num">{player.rating}</td>
-                <td className="text-right font-mono-num text-xs">{formatMoney(player.transferValue)}</td>
-                <td className="pl-2 text-right">
-                  {teamId ? <button className={btn2} disabled={!marketOpen} onClick={() => { const raw = window.prompt(`Proposta por ${player.name} (referência: ${formatMoney(player.transferValue)})`, String(player.transferValue)); if (raw !== null) { const amount = Number(raw.replace(/[^0-9]/g, "")); if (amount > 0) propose(player.id, amount); } }}>Propor</button> : <button className={btn2} disabled={!marketOpen} onClick={() => buy(player.id)}>Comprar</button>}
-                </td>
-              </tr>
-            ))}
-          </tbody>
+                  </td>
+                  <td className="py-2 font-mono-num font-bold">{player.rating}</td>
+                  <td className="py-2 text-right font-mono-num text-xs">{formatMoney(player.transferValue)}</td>
+                  <td className="py-2 pl-2 text-right">
+                    {teamId ? <button className={btn2} disabled={!marketOpen} onClick={() => { const raw = window.prompt(`Proposta por ${player.name} (referência: ${formatMoney(player.transferValue)})`, String(player.transferValue)); if (raw !== null) { const amount = Number(raw.replace(/[^0-9]/g, "")); if (amount > 0) propose(player.id, amount); } }}>Propor</button> : <button className={btn2} disabled={!marketOpen} onClick={() => buy(player.id)}>Comprar</button>}
+                  </td>
+                </tr>
+              ))}
+              {!pagePlayers.length && <tr><td colSpan={5} className="py-8 text-center text-sm text-muted-foreground">Não foram encontrados jogadores com estes filtros.</td></tr>}
+            </tbody>
           </table>
         </div>
-        <div className="mt-3 flex items-center justify-between border-t border-border pt-3 text-xs">
-          <span className="text-muted-foreground">
-            {market.length === 0 ? "Nenhum jogador encontrado" : `A mostrar ${currentPage * pageSize + 1}–${Math.min((currentPage + 1) * pageSize, market.length)} de ${market.length}`}
-          </span>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 text-xs">
+          <span className="text-muted-foreground">{market.length === 0 ? "Nenhum jogador encontrado" : `A mostrar ${currentPage * pageSize + 1}–${Math.min((currentPage + 1) * pageSize, market.length)} de ${market.length}`}</span>
           <div className="flex items-center gap-1">
             <button className={btn2} disabled={currentPage === 0} onClick={() => setMarketPage((p) => Math.max(0, p - 1))}>Anterior</button>
             <span className="px-2 text-muted-foreground">{currentPage + 1}/{totalPages}</span>
             <button className={btn2} disabled={currentPage >= totalPages - 1} onClick={() => setMarketPage((p) => Math.min(totalPages - 1, p + 1))}>Seguinte</button>
           </div>
         </div>
-      </div>
-      <div className={card}>
-        <div className="mb-2 font-semibold">O meu plantel ({mine.length})</div>
-        <table className="w-full text-sm">
-          <tbody>
-            {mine.map((p) => (
-              <tr key={p.id} className="border-t border-border">
-                <td className="py-1.5 font-mono-num text-xs">{p.position}</td>
-                <td>
-                  <span className="inline-flex items-center gap-1">
-                    <Flag code={p.nationality} size={16} />
-                    <button type="button" className="text-left hover:underline" onClick={() => onPlayerClick(p.id)}>{p.name}</button>
-                  </span>
-                </td>
-                <td className="text-right font-mono-num">{p.rating}</td>
-                <td className="text-right font-mono-num text-xs">{formatMoney(p.transferValue)}</td>
-                <td className="pl-2 text-right">
-                  <button className={btn2} onClick={() => sell(p.id)}>Vender</button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      </div>
-    </>
+      </section>
+
+      <section className={`${card} overflow-hidden`} aria-labelledby="my-squad-title">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 id="my-squad-title" className="font-semibold">O meu plantel</h3>
+            <p className="text-[11px] text-muted-foreground">Jogadores por posição, rating e valor de mercado</p>
+          </div>
+          <span className="rounded-md bg-background/60 px-2 py-1 text-xs font-bold">{mine.length} / 25 jogadores</span>
+        </div>
+        <div className="mb-3 grid grid-cols-4 gap-1.5 sm:gap-2">
+          {positionCounts.map(({ position, count }) => (
+            <div key={position} className="rounded-lg border border-border bg-background/40 px-2 py-2 text-center">
+              <div className="text-[10px] font-bold text-muted-foreground">{position}</div>
+              <div className="font-mono-num text-lg font-black">{count}</div>
+            </div>
+          ))}
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[500px] text-sm">
+            <thead className="text-left text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
+              <tr><th className="pb-2">Pos.</th><th className="pb-2">Jogador</th><th className="pb-2 text-right">Rating</th><th className="pb-2 text-right">Valor</th><th className="pb-2"></th></tr>
+            </thead>
+            <tbody>
+              {mine.map((player) => (
+                <tr key={player.id} className="border-t border-border">
+                  <td className="py-2 font-mono-num text-xs">{player.position}</td>
+                  <td className="py-2">
+                    <span className="inline-flex min-w-0 items-center gap-1.5">
+                      <Flag code={player.nationality} size={17} />
+                      <button type="button" className="truncate text-left font-medium hover:underline" onClick={() => onPlayerClick(player.id)}>{player.name}</button>
+                    </span>
+                  </td>
+                  <td className="py-2 text-right font-mono-num font-bold">{player.rating}</td>
+                  <td className="py-2 text-right font-mono-num text-xs">{formatMoney(player.transferValue)}</td>
+                  <td className="py-2 pl-2 text-right"><button className={btn2} onClick={() => sell(player.id)}>Vender</button></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
   );
 }
 
