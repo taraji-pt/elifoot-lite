@@ -429,7 +429,7 @@ function MatchStadium({ team, imageSrc, onClick, showBackdrop = true }: { team: 
   );
 }
 
-function StartingLineups({ home, away, state, onPlayerClick }: { home: Team; away: Team; state: GameState; onPlayerClick: (playerId: number) => void }) {
+function StartingLineups({ home, away, state, onPlayerClick, gradient }: { home: Team; away: Team; state: GameState; onPlayerClick: (playerId: number) => void; gradient: string }) {
   const playersFor = (team: Team) =>
     team.lineup
       .map((id) => state.players[id])
@@ -455,13 +455,16 @@ function StartingLineups({ home, away, state, onPlayerClick }: { home: Team; awa
   };
 
   return (
-    <div className="mx-auto mt-7 max-w-5xl">
-      <div className="mb-3 flex items-center justify-center gap-3">
-        <span className="h-px flex-1 bg-gradient-to-r from-transparent to-white/20" />
-        <span className="text-[10px] font-black uppercase tracking-[0.22em] text-white/55">Onze inicial</span>
-        <span className="h-px flex-1 bg-gradient-to-l from-transparent to-white/20" />
+    <div className="mx-auto max-w-5xl">
+      <div
+        className="-mx-3 flex items-center justify-center gap-3 px-3 py-3 sm:-mx-5 sm:px-5 lg:-mx-7 lg:px-7"
+        style={{ background: gradient }}
+      >
+        <span className="h-px flex-1 bg-white/25" />
+        <span className="rounded-md border border-white/15 bg-[#10251B] px-3 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-white/75 shadow-sm">Onze inicial</span>
+        <span className="h-px flex-1 bg-white/25" />
       </div>
-      <div className="grid gap-3 md:grid-cols-2">
+      <div className="mt-3 grid gap-3 md:grid-cols-2">
         {renderList(home, "home")}
         {renderList(away, "away")}
       </div>
@@ -1498,7 +1501,7 @@ function Match({ state, onPlayerClick }: { state: GameState; onPlayerClick: (pla
           </div>
         </div>
 
-        <StartingLineups home={home} away={away} state={state} onPlayerClick={onPlayerClick} />
+        <StartingLineups home={home} away={away} state={state} onPlayerClick={onPlayerClick} gradient={`linear-gradient(90deg, ${home.primaryColor} 0%, ${home.primaryColor} 18%, #10251B 50%, ${away.primaryColor} 82%, ${away.primaryColor} 100%)`} />
 
         <div className="relative z-10">
           {!ok && <p className="mb-3 mt-4 rounded-lg border border-red-400/30 bg-red-500/10 px-3 py-2 text-sm text-red-200">Precisas de 11 jogadores disponíveis no onze. Jogadores expulsos ficam fora do próximo jogo, seja Liga ou Taça.</p>}
