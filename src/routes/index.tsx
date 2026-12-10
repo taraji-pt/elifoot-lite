@@ -847,23 +847,20 @@ function SeasonReviewBanner({ state }: { state: GameState }) {
           <div className="text-center">
             <div className="text-4xl">📋</div>
             <div className="mt-2 text-2xl font-black">Época {review.season} terminada</div>
-            <p className="mt-1 text-sm text-muted-foreground">
-              A época terminou. Revê agora a classificação final, a Taça e os resultados antes de começares a nova época.
-            </p>
           </div>
 
           <div className="mt-5 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-md border border-border bg-card p-3 text-center">
-              <div className="text-xs text-muted-foreground">Divisão</div>
-              <div className="text-xl font-bold">{review.userDivision}</div>
+            <div className="rounded-xl border border-border/80 bg-gradient-to-br from-card to-muted/50 p-4 text-center shadow-sm">
+              <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">Divisão</div>
+              <div className="mt-1 font-mono-num text-3xl font-black tracking-tight">{review.userDivision}</div>
             </div>
-            <div className="rounded-md border border-border bg-card p-3 text-center">
-              <div className="text-xs text-muted-foreground">Classificação</div>
-              <div className="text-xl font-bold">{review.userPosition}.º</div>
+            <div className="rounded-xl border border-primary/25 bg-gradient-to-br from-primary/10 via-card to-card p-4 text-center shadow-sm">
+              <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">Classificação</div>
+              <div className="mt-1 font-mono-num text-3xl font-black tracking-tight text-primary">{review.userPosition}.º</div>
             </div>
-            <div className="rounded-md border border-border bg-card p-3 text-center">
-              <div className="text-xs text-muted-foreground">Pontos</div>
-              <div className="text-xl font-bold">{review.userPoints}</div>
+            <div className="rounded-xl border border-border/80 bg-gradient-to-br from-card to-muted/50 p-4 text-center shadow-sm">
+              <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">Pontos</div>
+              <div className="mt-1 font-mono-num text-3xl font-black tracking-tight">{review.userPoints}</div>
             </div>
           </div>
 
@@ -957,31 +954,23 @@ function SeasonReviewBanner({ state }: { state: GameState }) {
             </div>
 
             <div className="space-y-4">
-              <div className="rounded-md border border-border bg-card p-3">
-                <div className="mb-2 font-semibold">Taça</div>
-                <div className="text-sm">
-                  <div className="text-xs text-muted-foreground">Vencedor</div>
-                  <div className="mt-1">
-                    {review.cupWinnerId !== null && state.teams[review.cupWinnerId] ? (
-                      <TeamIdentityWithFlag team={state.teams[review.cupWinnerId] as Team} size={20} />
-                    ) : (
-                      <span>—</span>
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              <div className="rounded-md border border-border bg-card p-3">
-                <div className="mb-2 font-semibold">Revisão</div>
-                <div className="text-sm text-muted-foreground">
-                  A época anterior mantém-se intacta enquanto este resumo estiver aberto.
-                  Podes consultar também o calendário e a Taça antes de avançar.
+              <div className="flex min-h-[220px] flex-col justify-center rounded-xl border border-amber-500/30 bg-gradient-to-br from-amber-500/10 via-card to-card p-5 shadow-sm">
+                <div className="mb-4 flex items-center gap-2 font-bold"><span className="text-2xl">🏆</span><span>Taça</span></div>
+                <div className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Vencedor</div>
+                <div className="mt-3 text-base font-semibold">
+                  {review.cupWinnerId !== null && state.teams[review.cupWinnerId] ? (
+                    <TeamIdentityWithFlag team={state.teams[review.cupWinnerId] as Team} size={32} />
+                  ) : (
+                    <span className="text-muted-foreground">—</span>
+                  )}
                 </div>
               </div>
             </div>
           </div>
 
-          <TopScorers state={state} division={review.userDivision} stats={review.scorers} />
+          <div className="mt-6">
+            <TopScorers state={state} division={review.userDivision} stats={review.scorers} />
+          </div>
 
           {(() => {
             const clubPrize = (review.prizes ?? []).find((prize) => prize.teamId === state.userTeamId);
@@ -994,7 +983,6 @@ function SeasonReviewBanner({ state }: { state: GameState }) {
                     <ul className="space-y-1 text-sm text-muted-foreground">
                       {clubPrize.awards.map((award) => <li key={award}>✓ {award}</li>)}
                     </ul>
-                    <p className="mt-2 text-xs text-muted-foreground">O valor já foi creditado no orçamento do clube.</p>
                   </>
                 ) : (
                   <div className="text-sm text-muted-foreground">O clube não recebeu prémios financeiros esta época.</div>
@@ -1010,7 +998,6 @@ function SeasonReviewBanner({ state }: { state: GameState }) {
             return (
               <div className="mt-4 rounded-md border border-border bg-card p-3">
                 <div className="mb-1 font-semibold">Evolução do plantel</div>
-                <p className="mb-3 text-xs text-muted-foreground">Ratings ajustados pela percentagem de jogos disputados, golos e desempenho colectivo. A presença conta se o jogador entrar em campo, mesmo como suplente. As alterações são aplicadas ao iniciar a nova época.</p>
                 {changes.length ? (
                   <div className="grid gap-1 sm:grid-cols-2">
                     {changes.map((item) => {
