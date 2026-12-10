@@ -2542,7 +2542,7 @@ function History({ state }: { state: GameState }) {
       key: "cup",
       label: "Taça",
       tone: "cup",
-      entries: chronological.filter((item) => item.cupWinner),
+      entries: chronological.filter((item) => item.cupWinner ?? item.note.includes("Taça")),
     },
   ];
   const trophyCount = trophyGroups.reduce((total, group) => total + group.entries.length, 0);
