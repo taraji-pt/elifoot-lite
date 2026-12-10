@@ -2426,9 +2426,10 @@ function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: 
           </div>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[700px] table-fixed text-sm">
+          <table className="w-full min-w-[860px] table-fixed text-sm">
+            <colgroup><col className="w-14" /><col /><col className="w-[88px]" /><col className="w-40" /><col className="w-40" /></colgroup>
             <thead className="text-left text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
-              <tr><th className="w-14 pb-2">Pos.</th><th className="w-auto pb-2 pr-2">Jogador / Clube</th><th className="w-16 pb-2">Rating</th><th className="w-28 pb-2 text-right">Valor</th><th className="w-36 pb-2"></th></tr>
+              <tr><th className="pb-2">Pos.</th><th className="pb-2 pr-2">Jogador / Clube</th><th className="pb-2 pr-3 text-right">Rating</th><th className="pb-2 pr-3 text-right">Valor</th><th className="pb-2"></th></tr>
             </thead>
             <tbody>
               {pagePlayers.map(({ player, teamId }) => (
@@ -2443,8 +2444,8 @@ function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: 
                       {teamId ? <><TeamBadge team={state.teams[teamId] as Team} size={15} /><span className="truncate">{state.teams[teamId]?.name}</span></> : "Livre"}
                     </div>
                   </td>
-                  <td className="py-2 font-mono-num font-bold">{player.rating}</td>
-                  <td className="py-2 text-right font-mono-num text-xs">{formatMoney(player.transferValue)}</td>
+                  <td className="py-2 pr-3 text-right font-mono-num font-bold">{player.rating}</td>
+                  <td className="py-2 pr-3 text-right font-mono-num text-xs whitespace-nowrap">{formatMoney(player.transferValue)}</td>
                   <td className="py-2 pl-2">
                     <div className="flex items-center justify-end gap-1 whitespace-nowrap">
                       <button className={comparisonPlayerId === player.id ? btn : btn2} aria-pressed={comparisonPlayerId === player.id} onClick={() => setComparisonPlayerId((current) => current === player.id ? null : player.id)}>Comparar</button>
@@ -2558,9 +2559,10 @@ function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: 
           <span className="rounded-md bg-background/60 px-2 py-1 text-xs font-bold">{mine.length} / 25 jogadores</span>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[500px] text-sm">
+          <table className="w-full min-w-[860px] table-fixed text-sm">
+            <colgroup><col className="w-14" /><col /><col className="w-[88px]" /><col className="w-40" /><col className="w-40" /></colgroup>
             <thead className="text-left text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
-              <tr><th className="pb-2">Pos.</th><th className="pb-2">Jogador</th><th className="pb-2 text-right">Rating</th><th className="pb-2 text-right">Valor</th><th className="pb-2"></th></tr>
+              <tr><th className="pb-2">Pos.</th><th className="pb-2 pr-2">Jogador</th><th className="pb-2 pr-3 text-right">Rating</th><th className="pb-2 pr-3 text-right">Valor</th><th className="pb-2"></th></tr>
             </thead>
             <tbody>
               {mine.map((player) => (
