@@ -2538,7 +2538,7 @@ function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: 
               {isProposal && <label className="mt-4 block text-sm font-medium">Valor da proposta (€)
                 <input type="number" min="1" step="10000" autoFocus className="mt-1 w-full rounded-md border border-border bg-background px-3 py-2 font-mono-num text-base" value={proposalAmount} onChange={(event) => setProposalAmount(event.target.value)} />
               </label>}
-              {!isProposal && {isBuy && <div className="mt-4 flex items-center justify-between rounded-lg bg-background/70 p-3 text-sm"><span>Valor a pagar</span><b className="font-mono-num">{formatMoney(amount)}</b></div>}}
+              {isBuy && <div className="mt-4 flex items-center justify-between rounded-lg bg-background/70 p-3 text-sm"><span>Valor a pagar</span><b className="font-mono-num">{formatMoney(amount)}</b></div>}
               {transferAction.type !== "sell" && <div className="mt-3 rounded-lg border border-border p-3">
                 <div className="flex justify-between gap-3 text-xs text-muted-foreground"><span>Orçamento atual</span><span className="font-mono-num">{formatMoney(team.budget)}</span></div>
                 <div className="mt-1 flex justify-between gap-3 text-sm font-semibold"><span>{isProposal ? "Orçamento após proposta" : "Orçamento após operação"}</span><span className={`font-mono-num ${budgetAfter < 0 ? "text-red-600" : "text-green-600 dark:text-green-400"}`}>{formatMoney(budgetAfter)}</span></div>
