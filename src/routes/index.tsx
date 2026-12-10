@@ -651,6 +651,12 @@ function Game({ state }: { state: GameState }) {
   const openPlayer = (playerId: number) => setViewPlayerId(playerId);
   const [showCareerImageSettings, setShowCareerImageSettings] = useState(false);
   const [stadiumOpen, setStadiumOpen] = useState(false);
+  const previousRoundRef = useRef(state.round);
+  const [showTransferWindowReminder, setShowTransferWindowReminder] = useState(false);
+  useEffect(() => {
+    if (previousRoundRef.current === 9 && state.round === 10) setShowTransferWindowReminder(true);
+    previousRoundRef.current = state.round;
+  }, [state.round]);
 
   useEffect(() => {
     if (!message) return;
@@ -779,6 +785,19 @@ function Game({ state }: { state: GameState }) {
           </div>
         </div>
       </header>
+
+      {showTransferWindowReminder && !state.match && (
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/35 bg-primary/10 px-4 py-3" role="status">
+          <div className="min-w-0">
+            <div className="text-sm font-bold">A janela de transferências reabriu</div>
+            <p className="mt-0.5 text-xs text-muted-foreground">Tens novamente acesso ao mercado nas jornadas 10 e 11.</p>
+          </div>
+          <div className="flex shrink-0 gap-2">
+            <button type="button" className={btn} onClick={() => { setTab("transferencias"); setShowTransferWindowReminder(false); }}>Ver mercado</button>
+            <button type="button" className={btn2} onClick={() => setShowTransferWindowReminder(false)} aria-label="Fechar aviso">✕</button>
+          </div>
+        </div>
+      )}
 
       {stadiumOpen && (
         <StadiumModal
