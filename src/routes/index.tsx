@@ -577,6 +577,12 @@ function Game({ state }: { state: GameState }) {
   const openPlayer = (playerId: number) => setViewPlayerId(playerId);
   const [showCareerImageSettings, setShowCareerImageSettings] = useState(false);
   const [stadiumOpen, setStadiumOpen] = useState(false);
+
+  useEffect(() => {
+    if (!message) return;
+    const timeout = window.setTimeout(() => setMessage(null), 4500);
+    return () => window.clearTimeout(timeout);
+  }, [message, setMessage]);
   const team = userTeam(state);
   const stadiumBackground = stadiumImageSrc(team);
   const activeTab: Tab = state.match ? "jogo" : tab;
@@ -733,11 +739,19 @@ function Game({ state }: { state: GameState }) {
         </div>
       </nav>
 
-      {message && (
-        <div className="mt-4 flex justify-between rounded-md border border-primary/50 bg-primary/10 px-3 py-2 text-sm">
-          {message}
-          <button onClick={() => setMessage(null)}>✕</button>
-        </div>
+      {message && createPortal(
+        <div className="pointer-events-none fixed inset-0 z-[100] flex items-center justify-center p-4" aria-live="assertive" aria-atomic="true">
+          <div className="pointer-events-auto w-full max-w-lg animate-in fade-in zoom-in-95 rounded-xl border border-primary/50 bg-card px-5 py-4 text-center text-sm shadow-2xl">
+            <div className="flex items-start justify-between gap-4">
+              <p className="flex-1 py-1 font-medium leading-relaxed">{message}</p>
+              <button type="button" className="shrink-0 rounded-md px-2 py-1 text-muted-foreground hover:bg-accent hover:text-foreground" onClick={() => setMessage(null)} aria-label="Fechar mensagem">✕</button>
+            </div>
+            <div className="mt-3 h-1 overflow-hidden rounded-full bg-muted">
+              <div className="h-full origin-left animate-[shrink_4.5s_linear_forwards] rounded-full bg-primary" />
+            </div>
+          </div>
+        </div>,
+        document.body,
       )}
 
       {state.celebration && <CelebrationPopup state={state} />}
