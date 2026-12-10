@@ -550,35 +550,99 @@ function CoachOffers({ state }: { state: GameState }) {
 function PlayerBids({ state }: { state: GameState }) {
   const { takeBid, refuseBid, counterBid } = useGame();
   const bids = state.bids ?? [];
-  if (!bids.length || state.match) return null;
-  return (
-    <>
-      {bids.map((b) => {
-        const p = state.players[b.playerId];
-        const t = state.teams[b.teamId];
-        if (!p || !t) return null;
-        return (
-          <div key={b.playerId} className={`${card} mt-4 flex flex-wrap items-center justify-between gap-3`}>
-            <div className="flex items-center gap-3 text-sm">
-              <TeamIdentityWithFlag team={t} size={32} />
-              <span>
-                O <b>{t.name}</b> oferece <b className="text-primary">{formatMoney(b.amount)}</b> por{" "}
-                <span className="inline-flex items-center gap-1 align-middle">
-                  <Flag code={p.nationality} size={16} />
-                  <b>{p.name}</b>
-                </span>{" "}
-                ({p.position}, {p.rating}) — valor {formatMoney(p.transferValue)}
-              </span>
-            </div>
-            <div className="flex gap-2">
-              <button className={btn} onClick={() => takeBid(b.playerId)}>Aceitar</button>
-              <button className={btn2} onClick={() => { const raw = window.prompt(`Contraproposta por ${p.name}`, String(Math.round(b.amount * 1.1))); if (raw !== null) { const amount = Number(raw.replace(/[^0-9]/g, "")); if (amount > 0) counterBid(b.playerId, amount); } }}>Contrapropor</button>
-              <button className={btn2} onClick={() => refuseBid(b.playerId)}>Recusar</button>
-            </div>
+  const [closed, setClosed] = useState(false);
+  const [editingPlayerId, setEditingPlayerId] = useState<number | null>(null);
+  const [counterAmount, setCounterAmount] = useState("");
+
+  useEffect(() => {
+    setClosed(false);
+    setEditingPlayerId(null);
+  }, [bids.map((bid) => bid.playerId).join(",")]);
+
+  if (!bids.length || state.match || closed) return null;
+
+  const submitCounter = (playerId: number) => {
+    const amount = Math.round(Number(counterAmount));
+    if (!Number.isFinite(amount) || amount <= 0) return;
+    counterBid(playerId, amount);
+    setEditingPlayerId(null);
+    setCounterAmount("");
+  };
+
+  return createPortal(
+    <div className="game-modal-backdrop fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/70 p-4" role="dialog" aria-modal="true" aria-labelledby="player-bids-title">
+      <section className="game-modal-panel my-auto max-h-[calc(100dvh-2rem)] w-full max-w-3xl overflow-y-auto rounded-xl border border-primary/40 bg-card p-4 shadow-2xl sm:p-6">
+        <div className="flex items-start justify-between gap-3 border-b border-border pb-3">
+          <div>
+            <div className="text-[10px] font-bold uppercase tracking-wider text-primary">Mercado de transferências</div>
+            <h2 id="player-bids-title" className="mt-1 text-xl font-bold">Propostas pelos teus jogadores</h2>
+            <p className="mt-1 text-sm text-muted-foreground">{bids.length} {bids.length === 1 ? "proposta pendente" : "propostas pendentes"}. Decide se aceitas, recusas ou apresentas uma contraproposta.</p>
           </div>
-        );
-      })}
-    </>
+          <button type="button" className={btn2} onClick={() => setClosed(true)} aria-label="Fechar propostas">✕</button>
+        </div>
+
+        <div className="mt-4 space-y-3">
+          {bids.map((bid) => {
+            const player = state.players[bid.playerId];
+            const club = state.teams[bid.teamId];
+            if (!player || !club) return null;
+            const editing = editingPlayerId === bid.playerId;
+            return (
+              <article key={bid.playerId} className="rounded-lg border border-border bg-background/50 p-3 sm:p-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <TeamIdentityWithFlag team={club} size={28} />
+                    <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+                      <span>Oferta por</span>
+                      <span className="inline-flex items-center gap-1 font-semibold">
+                        <Flag code={player.nationality} size={16} />
+                        {player.name}
+                      </span>
+                      <span className="text-muted-foreground">({player.position} · rating {player.rating})</span>
+                    </div>
+                    <div className="mt-1 text-xs text-muted-foreground">
+                      Valor de mercado: {formatMoney(player.transferValue)}
+                    </div>
+                  </div>
+                  <div className="shrink-0 rounded-lg border border-primary/25 bg-primary/5 px-3 py-2 text-right">
+                    <div className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">Proposta</div>
+                    <div className="font-mono-num text-lg font-black text-primary">{formatMoney(bid.amount)}</div>
+                  </div>
+                </div>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <button type="button" className={btn} onClick={() => takeBid(bid.playerId)}>Aceitar</button>
+                  <button type="button" className={btn2} onClick={() => {
+                    setEditingPlayerId(editing ? null : bid.playerId);
+                    setCounterAmount(String(Math.round(bid.amount * 1.1)));
+                  }}>{editing ? "Cancelar contraproposta" : "Contrapropor"}</button>
+                  <button type="button" className={btn2} onClick={() => refuseBid(bid.playerId)}>Recusar</button>
+                </div>
+                {editing && (
+                  <div className="mt-3 rounded-lg border border-primary/25 bg-primary/[0.04] p-3">
+                    <label className="block text-xs font-semibold" htmlFor={`counter-bid-${bid.playerId}`}>Valor da contraproposta (€)</label>
+                    <div className="mt-2 flex flex-wrap items-center gap-2">
+                      <input
+                        id={`counter-bid-${bid.playerId}`}
+                        type="number"
+                        min="1"
+                        step="1"
+                        inputMode="numeric"
+                        value={counterAmount}
+                        onChange={(event) => setCounterAmount(event.target.value)}
+                        className="min-w-0 flex-1 rounded-md border border-border bg-background px-3 py-2 font-mono-num text-sm"
+                      />
+                      <button type="button" className={btn} disabled={!Number.isFinite(Number(counterAmount)) || Number(counterAmount) <= 0} onClick={() => submitCounter(bid.playerId)}>Enviar contraproposta</button>
+                    </div>
+                    <p className="mt-1 text-[10px] text-muted-foreground">A proposta só é enviada quando confirmares este valor.</p>
+                  </div>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    </div>,
+    document.body,
   );
 }
 
@@ -850,6 +914,7 @@ function CareerImageSettings({ state, onClose }: { state: GameState; onClose: ()
 
 function SeasonReviewBanner({ state }: { state: GameState }) {
   const { continueSeason } = useGame();
+  const [viewTeamId, setViewTeamId] = useState<number | null>(null);
   const review = state.seasonReview;
   if (!review) return null;
 
@@ -864,12 +929,13 @@ function SeasonReviewBanner({ state }: { state: GameState }) {
   const lastDivisionRelegationSpots = Math.min(relegationSpots, reserveCount);
 
   return (
-    <div className="fixed inset-0 z-40 overflow-y-auto bg-background/95 px-4 py-6">
-      <div className="mx-auto max-w-4xl">
+    <div className="game-modal-backdrop fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/70 p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="season-review-title">
+      <section className="game-modal-panel my-auto max-h-[calc(100dvh-1.5rem)] w-full max-w-5xl overflow-y-auto rounded-xl border border-border bg-background p-3 shadow-2xl sm:max-h-[calc(100dvh-2.5rem)] sm:p-5">
+        <div className="mx-auto max-w-4xl">
         <div className={card}>
           <div className="text-center">
             <div className="text-4xl">📋</div>
-            <div className="mt-2 text-2xl font-black">Época {review.season} terminada</div>
+            <h2 id="season-review-title" className="mt-2 text-2xl font-black">Época {review.season} terminada</h2>
           </div>
 
           <div className="mt-5 grid gap-3 sm:grid-cols-3">
@@ -1045,8 +1111,13 @@ function SeasonReviewBanner({ state }: { state: GameState }) {
             </button>
           </div>
         </div>
-      </div>
-    </div>
+        </div>
+        {viewTeamId !== null && state.teams[viewTeamId] && (
+          <TeamSquadModal state={state} team={state.teams[viewTeamId] as Team} onClose={() => setViewTeamId(null)} />
+        )}
+      </section>
+    </div>,
+    document.body,
   );
 }
 function CelebrationPopup({ state }: { state: GameState }) {
