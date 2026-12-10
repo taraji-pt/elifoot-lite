@@ -2555,7 +2555,7 @@ function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: 
                 <div className="flex justify-between gap-3 text-xs text-muted-foreground"><span>Orçamento atual</span><span className="font-mono-num">{formatMoney(team.budget)}</span></div>
                 <div className="mt-1 flex justify-between gap-3 text-sm font-semibold"><span>{isProposal ? "Orçamento após proposta" : "Orçamento após operação"}</span><span className={`font-mono-num ${budgetAfter < 0 ? "text-red-600" : "text-green-600 dark:text-green-400"}`}>{formatMoney(budgetAfter)}</span></div>
               </div>}
-              {transferAction.type === "sell" && <p className="mt-4 rounded-lg bg-background/70 p-3 text-sm text-muted-foreground">{listedForTransfer.includes(player.id) ? "O jogador será retirado da lista de transferências. Continua no teu plantel." : "O jogador continua no teu plantel e disponível para jogar. Só sai quando aceitares uma proposta de outro clube."}</p>}
+              {transferAction.type === "sell" && listedForTransfer.includes(player.id) && <p className="mt-4 rounded-lg bg-background/70 p-3 text-sm text-muted-foreground">O jogador será retirado da lista de transferências. Continua no teu plantel.</p>}
               <div className="mt-4 flex justify-end gap-2">
                 <button type="button" className={btn2} onClick={() => setTransferAction(null)}>Cancelar</button>
                 <button type="button" className={btn} disabled={!validAmount || (transferAction.type !== "sell" && amount > team.budget)} onClick={() => { if (transferAction.type === "propose") propose(player.id, amount); else if (transferAction.type === "buy") buy(player.id); else sell(player.id); setTransferAction(null); }}>{confirmLabel}</button>
