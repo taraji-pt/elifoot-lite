@@ -2251,6 +2251,7 @@ function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: 
   const team = userTeam(state);
   const marketOpen = [1, 2, 3, 4, 10, 11].includes(state.round);
   const proposals = state.transferProposals ?? [];
+  const listedForTransfer = state.listedForTransfer ?? [];
   const transferRecords = [...(state.transferHistory ?? [])].sort((a, b) => {
     const fromA = state.teams[a.fromTeamId]?.name ?? "";
     const fromB = state.teams[b.fromTeamId]?.name ?? "";
@@ -2521,8 +2522,8 @@ function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: 
         const amount = isProposal ? Number(proposalAmount) : player.transferValue;
         const validAmount = Number.isSafeInteger(amount) && amount > 0;
         const budgetAfter = team.budget + (transferAction.type === "sell" ? amount : -amount);
-        const title = isProposal ? "Apresentar proposta" : isBuy ? "Confirmar contratação" : "Confirmar venda";
-        const confirmLabel = isProposal ? "Enviar proposta" : isBuy ? "Confirmar compra" : "Confirmar venda";
+        const title = isProposal ? "Apresentar proposta" : isBuy ? "Confirmar contratação" : listedForTransfer.includes(player.id) ? "Retirar do mercado" : "Colocar jogador à venda";
+        const confirmLabel = isProposal ? "Enviar proposta" : isBuy ? "Confirmar compra" : listedForTransfer.includes(player.id) ? "Retirar do mercado" : "Colocar à venda";
         return createPortal(
           <div className="game-modal-backdrop fixed inset-0 z-[90] flex items-start justify-center overflow-y-auto bg-black/70 p-4" role="dialog" aria-modal="true" aria-label={title} onClick={() => setTransferAction(null)}>
             <section className="game-modal-panel mt-8 w-full max-w-md rounded-xl border border-border bg-card p-4 shadow-2xl sm:p-5" onClick={(event) => event.stopPropagation()}>
@@ -2537,11 +2538,12 @@ function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: 
               {isProposal && <label className="mt-4 block text-sm font-medium">Valor da proposta (€)
                 <input type="number" min="1" step="10000" autoFocus className="mt-1 w-full rounded-md border border-border bg-background px-3 py-2 font-mono-num text-base" value={proposalAmount} onChange={(event) => setProposalAmount(event.target.value)} />
               </label>}
-              {!isProposal && <div className="mt-4 flex items-center justify-between rounded-lg bg-background/70 p-3 text-sm"><span>{isBuy ? "Valor a pagar" : "Valor a receber"}</span><b className="font-mono-num">{formatMoney(amount)}</b></div>}
-              <div className="mt-3 rounded-lg border border-border p-3">
+              {isBuy && <div className="mt-4 flex items-center justify-between rounded-lg bg-background/70 p-3 text-sm"><span>Valor a pagar</span><b className="font-mono-num">{formatMoney(amount)}</b></div>}
+              {transferAction.type !== "sell" && <div className="mt-3 rounded-lg border border-border p-3">
                 <div className="flex justify-between gap-3 text-xs text-muted-foreground"><span>Orçamento atual</span><span className="font-mono-num">{formatMoney(team.budget)}</span></div>
                 <div className="mt-1 flex justify-between gap-3 text-sm font-semibold"><span>{isProposal ? "Orçamento após proposta" : "Orçamento após operação"}</span><span className={`font-mono-num ${budgetAfter < 0 ? "text-red-600" : "text-green-600 dark:text-green-400"}`}>{formatMoney(budgetAfter)}</span></div>
-              </div>
+              </div>}
+              {transferAction.type === "sell" && <p className="mt-4 rounded-lg bg-background/70 p-3 text-sm text-muted-foreground">{listedForTransfer.includes(player.id) ? "O jogador será retirado da lista de transferências. Continua no teu plantel." : "O jogador continua no teu plantel e disponível para jogar. Só sai quando aceitares uma proposta de outro clube."}</p>}
               <div className="mt-4 flex justify-end gap-2">
                 <button type="button" className={btn2} onClick={() => setTransferAction(null)}>Cancelar</button>
                 <button type="button" className={btn} disabled={!validAmount || (transferAction.type !== "sell" && amount > team.budget)} onClick={() => { if (transferAction.type === "propose") propose(player.id, amount); else if (transferAction.type === "buy") buy(player.id); else sell(player.id); setTransferAction(null); }}>{confirmLabel}</button>
@@ -2576,7 +2578,7 @@ function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: 
                   </td>
                   <td className="py-2 text-right font-mono-num font-bold">{player.rating}</td>
                   <td className="py-2 text-right font-mono-num text-xs">{formatMoney(player.transferValue)}</td>
-                  <td className="py-2 pl-2 text-right"><button className={btn2} onClick={() => setTransferAction({ type: "sell", playerId: player.id })}>Vender</button></td>
+                  <td className="py-2 pl-2 text-right"><button className={listedForTransfer.includes(player.id) ? btn : btn2} onClick={() => setTransferAction({ type: "sell", playerId: player.id })}>{listedForTransfer.includes(player.id) ? "À venda" : "Vender"}</button></td>
                 </tr>
               ))}
             </tbody>

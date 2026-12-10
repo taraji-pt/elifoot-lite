@@ -311,16 +311,21 @@ export function advanceRound(state: GameState) {
 function generateBids(state: GameState) {
   if (!(TRANSFER_WINDOWS as readonly number[]).includes(state.round)) return [];
   const team = userTeam(state);
-  if (team.playerIds.length <= 12 || Math.random() > 0.4) return [];
-  const pid = shuffle(team.playerIds)[0] as number;
-  const player = state.players[pid];
-  if (!player) return [];
-  const amount = Math.round((player.transferValue * (0.9 + Math.random() * 0.5)) / 10000) * 10000;
-  const buyers = Object.values(state.teams).filter(
-    (t) => t.id !== team.id && t.budget >= amount,
-  );
-  const buyer = shuffle(buyers)[0];
-  return buyer ? [{ playerId: pid, teamId: buyer.id, amount }] : [];
+  const listed = (state.listedForTransfer ?? []).filter((id) => team.playerIds.includes(id) && state.players[id]);
+  const bids: Bid[] = [];
+  for (const playerId of listed) {
+    const player = state.players[playerId];
+    if (!player || Math.random() > 0.4) continue;
+    const amount = Math.round((player.transferValue * (0.9 + Math.random() * 0.5)) / 10000) * 10000;
+    const limits = { GR: 2, DEF: 6, MED: 6, AV: 6 };
+    const buyers = Object.values(state.teams).filter((club) =>
+      club.id !== team.id && club.budget >= amount && club.playerIds.length < 25 &&
+      club.playerIds.filter((id) => state.players[id]?.position === player.position).length < limits[player.position]
+    );
+    const buyer = shuffle(buyers)[0];
+    if (buyer) bids.push({ playerId, teamId: buyer.id, amount });
+  }
+  return bids;
 }
 
 
@@ -403,6 +408,9 @@ export function acceptBid(state: GameState, playerId: number): string {
   buyer.playerIds = [...buyer.playerIds, playerId];
   buyer.lineup = bestLineup(buyer.playerIds, state.players);
   state.bids = (state.bids ?? []).filter((b) => b.playerId !== playerId);
+  state.listedForTransfer = (state.listedForTransfer ?? []).filter((id) => id !== playerId);
+  state.transferHistory ??= [];
+  state.transferHistory.push({ round: state.round, seasonYear: state.seasonYear, playerId, playerName: player.name, fromTeamId: team.id, toTeamId: buyer.id, amount: bid.amount, counteroffered: false });
   return `${player.name} vendido ao ${buyer.name} por €${bid.amount.toLocaleString("pt-PT")}.`;
 }
 
@@ -429,6 +437,7 @@ export function counterBid(state: GameState, playerId: number, amount: number): 
   seller.budget += amount;
   buyer.budget -= amount;
   state.bids = (state.bids ?? []).filter((item) => item.playerId !== playerId);
+  state.listedForTransfer = (state.listedForTransfer ?? []).filter((id) => id !== playerId);
   state.transferHistory ??= [];
   state.transferHistory.push({ round: state.round, seasonYear: state.seasonYear, playerId, playerName: player.name, fromTeamId: seller.id, toTeamId: buyer.id, amount, counteroffered: true });
   return buyer.name + " aceitou a contraproposta. " + player.name + " vendido por €" + amount.toLocaleString("pt-PT") + ".";
@@ -792,16 +801,14 @@ export function buyPlayer(state: GameState, playerId: number): string {
 export function sellPlayer(state: GameState, playerId: number): string {
   const team = userTeam(state);
   const player = state.players[playerId];
-  if (!player) return "Jogador não encontrado.";
-  const validation = validateTransfer(state, playerId, null, team.id, player.transferValue);
-  if (validation) return validation;
-
-  team.playerIds = team.playerIds.filter((id) => id !== playerId);
-  team.lineup = team.lineup.filter((id) => id !== playerId);
-  if (team.lineup.length < 11) team.lineup = bestLineup(team.playerIds, state.players);
-  team.budget += player.transferValue;
-  state.freeAgents = [...state.freeAgents, playerId];
-  state.transferHistory ??= [];
-  state.transferHistory.push({ round: state.round, seasonYear: state.seasonYear, playerId, playerName: player.name, fromTeamId: team.id, toTeamId: null, amount: player.transferValue, counteroffered: false });
-  return `${player.name} vendido para o mercado livre por €${player.transferValue.toLocaleString("pt-PT")}.`;
+  if (!player || !team.playerIds.includes(playerId)) return "Jogador não encontrado no teu plantel.";
+  if (!(TRANSFER_WINDOWS as readonly number[]).includes(state.round)) return "Só podes colocar jogadores à venda durante as janelas de transferência.";
+  state.listedForTransfer ??= [];
+  if (state.listedForTransfer.includes(playerId)) {
+    state.listedForTransfer = state.listedForTransfer.filter((id) => id !== playerId);
+    state.bids = (state.bids ?? []).filter((bid) => bid.playerId !== playerId);
+    return player.name + " retirado do mercado de transferências.";
+  }
+  state.listedForTransfer.push(playerId);
+  return player.name + " colocado à venda. Continua no teu plantel até aceitares uma proposta.";
 }
