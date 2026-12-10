@@ -1072,10 +1072,7 @@ function CelebrationPopup({ state }: { state: GameState }) {
             {(celebration.type === "double" || celebration.type === "league") && <div className="mt-4 flex justify-center"><TeamBadge team={team} size={76} /></div>}
             <div className="mt-2 text-lg font-semibold">{team?.name}</div>
             <div className="mt-1 text-sm text-muted-foreground">{celebration.season}</div>
-            <div className="mt-4 space-y-1 text-sm">
-              {celebration.type === "double" && <div>🏆 Vencedor da Taça</div>}
-              {celebration.type === "promotion" && <div>⬆️ Subida de divisão</div>}
-            </div>
+            {celebration.type === "promotion" && <div className="mt-4 text-sm">⬆️ Subida de divisão</div>}
           </>
         )}
         <button className={btn + " mt-6"} onClick={dismissCelebration}>Continuar</button>
