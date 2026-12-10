@@ -222,6 +222,8 @@ export interface AiTransferRecord {
 export interface GameState {
   /** propostas de outros clubes pelos jogadores do utilizador */
   bids?: Bid[];
+  /** jogadores do utilizador colocados ativamente no mercado */
+  listedForTransfer?: number[];
   /** histórico de transferências entre clubes controlados pela IA */
   transferHistory?: AiTransferRecord[];
   transferProposals?: UserTransferProposal[];
