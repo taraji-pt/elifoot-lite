@@ -189,6 +189,8 @@ export interface SeasonSummary {
   leagueChampion?: boolean;
   cupWinner?: boolean;
   promoted?: boolean;
+  /** Desempenho do clube na Taça nesta época. */
+  cupPerformance?: string;
 }
 
 export interface Bid {

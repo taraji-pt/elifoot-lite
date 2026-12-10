@@ -641,6 +641,17 @@ export function continueAfterSeasonReview(state: GameState) {
               ? "Manteve a divisão. Venceu a Taça!"
               : "Manteve a divisão.";
 
+  const lastUserCupRound = [...state.cup.rounds].reverse().find((round) =>
+    round.ties.some((tie) => tie.homeId === state.userTeamId || tie.awayId === state.userTeamId),
+  );
+  const cupPerformance = cupWinner
+    ? "Vencedor"
+    : lastUserCupRound?.name === "Final"
+      ? "Finalista"
+      : lastUserCupRound
+        ? `Elim. · ${lastUserCupRound.name}`
+        : "—";
+
   state.history = [
     ...state.history,
     {
@@ -654,6 +665,7 @@ export function continueAfterSeasonReview(state: GameState) {
       leagueChampion,
       cupWinner,
       promoted: review.outcome === "promoted",
+      cupPerformance,
     },
   ];
 
