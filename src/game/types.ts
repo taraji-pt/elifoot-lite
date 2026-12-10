@@ -214,7 +214,7 @@ export interface AiTransferRecord {
   playerId: number;
   playerName: string;
   fromTeamId: number;
-  toTeamId: number;
+  toTeamId: number | null;
   amount: number;
   counteroffered: boolean;
 }
