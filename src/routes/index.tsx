@@ -2649,7 +2649,8 @@ function History({ state }: { state: GameState }) {
           <div className="space-y-2">
             {chronological.map((item, index) => {
               const team = item.clubId ? state.teams[item.clubId] as Team | undefined : undefined;
-              const cupPerformance = item.cupPerformance ?? (item.cupWinner ? "Vencedor" : "—");
+              const wonCup = item.cupWinner ?? item.note.includes("Taça");
+              const cupPerformance = item.cupPerformance ?? (wonCup ? "Vencedor" : "—");
               return (
                 <div key={`${item.season}-${item.clubId ?? item.club}-${index}`} className="overflow-x-auto rounded-lg border border-border bg-background/35 p-2">
                   <div className="flex min-w-[570px] items-center gap-1.5">
@@ -2668,9 +2669,9 @@ function History({ state }: { state: GameState }) {
                         <div className="text-[10px] text-muted-foreground">{item.points} pts <span className="mx-1">·</span><b className="text-foreground">{item.position}.º lugar</b></div>
                       </div>
                     </div>
-                    <div className={`flex h-12 w-[126px] shrink-0 flex-col items-center justify-center rounded-md border px-2 ${item.cupWinner ? "border-amber-500/40 bg-amber-500/10" : "border-border bg-card"}`}>
+                    <div className={`flex h-12 w-[126px] shrink-0 flex-col items-center justify-center rounded-md border px-2 ${wonCup ? "border-amber-500/40 bg-amber-500/10" : "border-border bg-card"}`}>
                       <span className="text-[8px] font-bold uppercase tracking-wide text-muted-foreground">Taça</span>
-                      <span className={`max-w-full truncate text-center text-[10px] font-black ${item.cupWinner ? "text-amber-700 dark:text-amber-300" : "text-muted-foreground"}`}>{cupPerformance}</span>
+                      <span className={`max-w-full truncate text-center text-[10px] font-black ${wonCup ? "text-amber-700 dark:text-amber-300" : "text-muted-foreground"}`}>{cupPerformance}</span>
                     </div>
                   </div>
                 </div>
