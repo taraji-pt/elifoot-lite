@@ -1955,35 +1955,49 @@ function PlayerProfileModal({ state, playerId, onClose }: { state: GameState; pl
             <div className="min-w-0 rounded-lg border border-border bg-background/50 px-1.5 py-2 text-center sm:px-2 sm:py-3"><div className="text-[8px] font-semibold uppercase tracking-tight text-muted-foreground sm:text-[10px]">🟨 Amarelos</div><div className="mt-1 font-mono-num text-lg font-black text-amber-500 sm:text-2xl">{totals.yellowCards}</div></div>
             <div className="min-w-0 rounded-lg border border-border bg-background/50 px-1.5 py-2 text-center sm:px-2 sm:py-3"><div className="text-[8px] font-semibold uppercase tracking-tight text-muted-foreground sm:text-[10px]">🟥 Vermelhos</div><div className="mt-1 font-mono-num text-lg font-black text-red-600 dark:text-red-400 sm:text-2xl">{totals.redCards}</div></div>
           </div>
+          <div className="mt-1.5 grid grid-cols-3 gap-1.5 sm:mt-2 sm:gap-2">
+            <div className="min-w-0 rounded-lg border border-border bg-background/50 px-2 py-2 text-center sm:py-3"><div className="text-[8px] font-semibold uppercase tracking-tight text-muted-foreground sm:text-[10px]">⚽ Golos/jogo</div><div className="mt-1 font-mono-num text-lg font-black text-emerald-600 dark:text-emerald-400 sm:text-2xl">{totals.appearances ? (totalGoals / totals.appearances).toFixed(2) : "—"}</div></div>
+            <div className="min-w-0 rounded-lg border border-border bg-background/50 px-2 py-2 text-center sm:py-3"><div className="text-[8px] font-semibold uppercase tracking-tight text-muted-foreground sm:text-[10px]">🟨 Amarelos/jogo</div><div className="mt-1 font-mono-num text-lg font-black text-amber-500 sm:text-2xl">{totals.appearances ? (totals.yellowCards / totals.appearances).toFixed(2) : "—"}</div></div>
+            <div className="min-w-0 rounded-lg border border-border bg-background/50 px-2 py-2 text-center sm:py-3"><div className="text-[8px] font-semibold uppercase tracking-tight text-muted-foreground sm:text-[10px]">🟥 Vermelhos/jogo</div><div className="mt-1 font-mono-num text-lg font-black text-red-600 dark:text-red-400 sm:text-2xl">{totals.appearances ? (totals.redCards / totals.appearances).toFixed(2) : "—"}</div></div>
+          </div>
         </section>
 
         <section className="mt-6" aria-labelledby="player-club-history">
           <div className="mb-3">
             <div className="text-[10px] font-black uppercase tracking-[0.16em] text-primary">Percurso</div>
-            <h3 id="player-club-history" className="text-lg font-black">Histórico por clube e época</h3>
+            <h3 id="player-club-history" className="text-lg font-black">Histórico de carreira</h3>
           </div>
           {allRecords.length ? (
-            <div className="space-y-1.5">
-              {[...allRecords].reverse().map((record, index) => {
-                const club = record.teamId === null ? undefined : state.teams[record.teamId];
-                return (
-                  <article key={`${record.season}-${record.teamId ?? "none"}-${index}`} className="rounded-lg border border-border bg-background/40 px-2.5 py-2 sm:px-3">
-                    <div className="flex min-w-0 items-center gap-2">
-                      <span className="w-[76px] shrink-0 font-mono-num text-xs font-black text-primary sm:w-[88px] sm:text-sm">{record.season}</span>
-                      {club ? <TeamBadge team={club} size={21} /> : <span className="text-base">⚽</span>}
-                      <span className="min-w-0 flex-1 truncate text-xs font-bold sm:text-sm">{record.teamName}</span>
-                      <Flag code={club?.country ?? player.nationality} size={15} />
-                    </div>
-                    <div className="mt-1.5 grid grid-cols-5 gap-1 border-t border-border/70 pt-1.5">
-                      <div className="min-w-0"><div className="text-[8px] font-semibold uppercase tracking-tight text-muted-foreground">Jogos</div><div className="font-mono-num text-sm font-bold">{record.appearances}</div></div>
-                      <div className="min-w-0"><div className="text-[8px] font-semibold uppercase tracking-tight text-muted-foreground">Golos L.</div><div className="font-mono-num text-sm font-bold">{record.goalsLeague}</div></div>
-                      <div className="min-w-0"><div className="text-[8px] font-semibold uppercase tracking-tight text-muted-foreground">Golos T.</div><div className="font-mono-num text-sm font-bold">{record.goalsCup}</div></div>
-                      <div className="min-w-0"><div className="text-[8px] font-semibold uppercase tracking-tight text-amber-600 dark:text-amber-400">🟨</div><div className="font-mono-num text-sm font-bold text-amber-500">{record.yellowCards ?? 0}</div></div>
-                      <div className="min-w-0"><div className="text-[8px] font-semibold uppercase tracking-tight text-red-600 dark:text-red-400">🟥</div><div className="font-mono-num text-sm font-bold text-red-600 dark:text-red-400">{record.redCards ?? 0}</div></div>
-                    </div>
-                  </article>
-                );
-              })}
+            <div className="overflow-x-auto">
+              <div className="min-w-[420px]">
+                <div className="grid grid-cols-[minmax(78px,0.8fr)_minmax(150px,2.4fr)_repeat(4,28px)] items-center gap-1 border-b border-border px-0 pb-2 text-xs font-bold text-muted-foreground">
+                  <span>Época</span>
+                  <span>Clube</span>
+                  <span className="text-center">J</span>
+                  <span className="text-center">⚽</span>
+                  <span className="text-center">🟨</span>
+                  <span className="text-center">🟥</span>
+                </div>
+                <div>
+                  {[...allRecords].reverse().map((record, index) => {
+                    const club = record.teamId === null ? undefined : state.teams[record.teamId];
+                    return (
+                      <div key={`${record.season}-${record.teamId ?? "none"}-${index}`} className="grid grid-cols-[minmax(78px,0.8fr)_minmax(150px,2.4fr)_repeat(4,28px)] items-center gap-1 border-b border-border/70 py-2 text-sm">
+                        <span className="font-mono-num font-black">{record.season}</span>
+                        <span className="flex min-w-0 items-center gap-1.5">
+                          <Flag code={club?.country ?? player.nationality} size={17} />
+                          {club && <TeamBadge team={club} size={19} />}
+                          <span className="min-w-0 truncate">{record.teamName}</span>
+                        </span>
+                        <span className="text-center font-mono-num font-bold">{record.appearances}</span>
+                        <span className="text-center font-mono-num font-bold">{record.goalsLeague + record.goalsCup}</span>
+                        <span className="text-center font-mono-num font-bold text-amber-500">{record.yellowCards ?? 0}</span>
+                        <span className="text-center font-mono-num font-bold text-red-600 dark:text-red-400">{record.redCards ?? 0}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           ) : <p className="rounded-lg border border-dashed border-border p-4 text-sm text-muted-foreground">Ainda não há épocas concluídas registadas.</p>}
         </section>
