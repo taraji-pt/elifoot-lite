@@ -56,6 +56,8 @@ function Editor() {
   const [search, setSearch] = useState("");
   const [info, setInfo] = useState<string | null>(null);
   const [savedAt, setSavedAt] = useState<Date | null>(null);
+  const [playerSort, setPlayerSort] = useState<"name" | "position" | "nationality" | "rating">("position");
+  const [playerSortDirection, setPlayerSortDirection] = useState<"asc" | "desc">("asc");
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -136,6 +138,21 @@ function Editor() {
   const stadiumPreview = editorAssetPath(selected?.stadiumImage, "stadiums");
   const badgePreview = editorAssetPath(selected?.badge, "badges");
   const positionCounts = POSITIONS.map((position) => ({ position, count: selected?.players?.filter((p) => p.position === position).length ?? 0 }));
+  const sortedPlayers = useMemo(() => (selected?.players ?? [])
+    .map((player, originalIndex) => ({ player, originalIndex }))
+    .sort((a, b) => {
+      let comparison = 0;
+      if (playerSort === "name") comparison = a.player.name.localeCompare(b.player.name, "pt");
+      else if (playerSort === "position") comparison = POSITIONS.indexOf(a.player.position) - POSITIONS.indexOf(b.player.position);
+      else if (playerSort === "nationality") comparison = (COUNTRIES[a.player.nationality]?.name ?? a.player.nationality).localeCompare(COUNTRIES[b.player.nationality]?.name ?? b.player.nationality, "pt");
+      else comparison = (a.player.rating ?? -1) - (b.player.rating ?? -1);
+      if (comparison === 0) comparison = a.originalIndex - b.originalIndex;
+      return playerSortDirection === "asc" ? comparison : -comparison;
+    }), [selected?.players, playerSort, playerSortDirection]);
+  const togglePlayerSort = (key: typeof playerSort) => {
+    if (playerSort === key) setPlayerSortDirection((direction) => direction === "asc" ? "desc" : "asc");
+    else { setPlayerSort(key); setPlayerSortDirection("asc"); }
+  };
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -204,8 +221,12 @@ function Editor() {
 
           {selected ? (
             <div className="space-y-4">
-              <div className={card}>
-                <div className="mb-3"><h2 className="text-base font-bold">Identidade e estádio</h2><p className="text-xs text-muted-foreground">Dados gerais, cores, badge e fotografia do recinto</p></div>
+              <details className={`${card} editor-collapsible`} open>
+                <summary>
+                  <span className="min-w-0"><span className="block text-base font-bold">Identidade e estádio</span><span className="mt-0.5 block text-xs text-muted-foreground">Dados gerais, cores, badge e fotografia do recinto</span></span>
+                  <span className="editor-chevron text-lg" aria-hidden="true">⌄</span>
+                </summary>
+                <div className="editor-collapsible-content">
                 <div className="mb-4 flex items-center gap-3">
                   <TeamBadge team={{ ...selected, division: 0, budget: 0, playerIds: [], lineup: [] }} size={48} />
                   <div className="min-w-0 flex-1 text-lg font-bold">{selected.name}<div className="text-xs font-normal text-muted-foreground">ID {selected.id} · {selected.players?.length ?? 0} jogadores</div></div>
@@ -315,32 +336,39 @@ function Editor() {
                 <div className="mt-4 flex justify-end">
                   <button className={btn2} onClick={removeTeam}>Apagar clube</button>
                 </div>
-              </div>
+                </div>
+              </details>
 
-              <div className={card}>
-                <div className="mb-3 flex items-center justify-between">
-                  <div className="font-semibold">
-                    Plantel ({selected.players?.length ?? 0})
-                    <span className="ml-2 text-xs font-normal text-muted-foreground">
-                      Os jogadores do plantel são definidos aqui. O jogo não gera jogadores automaticamente.
-                    </span>
-                  </div>
-                  <button
-                    className={btn2}
-                    onClick={() => updatePlayers([...(selected.players ?? []), emptyPlayer()])}
-                  >
-                    Adicionar jogador
-                  </button>
+              <details className={`${card} editor-collapsible`} open>
+                <summary>
+                  <span className="min-w-0"><span className="block text-base font-bold">Plantel ({selected.players?.length ?? 0})</span><span className="mt-0.5 block text-xs text-muted-foreground">Os jogadores do plantel são definidos aqui. O jogo não gera jogadores automaticamente.</span></span>
+                  <span className="editor-chevron text-lg" aria-hidden="true">⌄</span>
+                </summary>
+                <div className="editor-collapsible-content">
+                <div className="mb-3 flex justify-end">
+                  <button className={btn2} onClick={() => updatePlayers([...(selected.players ?? []), emptyPlayer()])}>Adicionar jogador</button>
                 </div>
                 <div className="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {positionCounts.map(({ position, count }) => <div key={position} className="rounded-md border border-border bg-background/40 px-3 py-2"><div className="text-xs text-muted-foreground">{position}</div><div className="font-mono-num text-lg font-bold">{count}</div></div>)}
                 </div>
-                <div className="space-y-2">
-                  {(selected.players ?? []).map((p, i) => (
-                    <div key={i} className="flex flex-wrap items-center gap-2">
-                      <span className="w-6 font-mono-num text-xs text-muted-foreground">{i + 1}</span>
-                      <input
-                        className={`${input} max-w-[240px] flex-1`}
+                <div className="editor-table-scroll">
+                  <table className="editor-player-table">
+                    <thead><tr>
+                      {([
+                        ["name", "Jogador"],
+                        ["position", "Posição"],
+                        ["nationality", "Nacionalidade"],
+                        ["rating", "Rating"],
+                      ] as const).map(([key, label]) => (
+                        <th key={key}><button type="button" onClick={() => togglePlayerSort(key)}>{label} {playerSort === key ? (playerSortDirection === "asc" ? "↑" : "↓") : "↕"}</button></th>
+                      ))}
+                      <th aria-label="Acções" />
+                    </tr></thead>
+                    <tbody>
+                      {sortedPlayers.map(({ player: p, originalIndex: i }) => (
+                    <tr key={i}>
+                      <td><input
+                        className={`${input} player-name-input`}
                         placeholder="Nome do jogador"
                         value={p.name}
                         onChange={(e) => {
@@ -349,7 +377,8 @@ function Editor() {
                           updatePlayers(next);
                         }}
                       />
-                      <select
+                      </td>
+                      <td><select
                         className={`${input} w-24`}
                         value={p.position}
                         onChange={(e) => {
@@ -362,8 +391,9 @@ function Editor() {
                           <option key={pos} value={pos}>{pos}</option>
                         ))}
                       </select>
-                      <select
-                        className={`${input} w-40`}
+                      </td>
+                      <td><select
+                        className={`${input} player-nationality-select w-40`}
                         value={p.nationality}
                         onChange={(e) => {
                           const next = [...(selected.players ?? [])];
@@ -377,30 +407,33 @@ function Editor() {
                           </option>
                         ))}
                       </select>
-                      <Flag code={p.nationality} />
-                      <label className="flex items-center gap-1 text-xs text-muted-foreground">Rating
+                      </td>
+                      <td><label className="flex items-center gap-1 text-xs text-muted-foreground">Rating
                         <input className={input + " w-20"} type="number" min={1} max={100} placeholder="Auto" value={p.rating ?? ""} onChange={(e) => {
                           const next = [...(selected.players ?? [])];
                           const value = e.target.value === "" ? undefined : Math.max(1, Math.min(100, Math.round(Number(e.target.value))));
                           next[i] = { ...p, rating: value };
                           updatePlayers(next);
                         }} />
-                      </label>
-                      <button
+                      </label></td>
+                      <td><div className="flex items-center justify-end gap-2"><Flag code={p.nationality} /><button
                         className={btn2}
                         onClick={() => updatePlayers((selected.players ?? []).filter((_, j) => j !== i))}
                       >
                         ✕
-                      </button>
-                    </div>
-                  ))}
-                  {!(selected.players ?? []).length && (
-                    <p className="text-sm text-muted-foreground">
-                      Sem jogadores definidos — o jogo não gera jogadores automaticamente e este clube não poderá iniciar uma época.
-                    </p>
-                  )}
+                      </button></div></td>
+                    </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
-              </div>
+                {!(selected.players ?? []).length && (
+                  <p className="mt-3 text-sm text-muted-foreground">
+                    Sem jogadores definidos — o jogo não gera jogadores automaticamente e este clube não poderá iniciar uma época.
+                  </p>
+                )}
+                </div>
+              </details>
             </div>
           ) : (
             <div className={card}>Cria o teu primeiro clube.</div>
