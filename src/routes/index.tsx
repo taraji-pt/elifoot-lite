@@ -1976,8 +1976,8 @@ function PlayerProfileModal({ state, playerId, onClose }: { state: GameState; pl
                     </div>
                     <div className="mt-1.5 grid grid-cols-5 gap-1 border-t border-border/70 pt-1.5">
                       <div className="min-w-0"><div className="text-[8px] font-semibold uppercase tracking-tight text-muted-foreground">Jogos</div><div className="font-mono-num text-sm font-bold">{record.appearances}</div></div>
-                      <div className="min-w-0"><div className="text-[8px] font-semibold uppercase tracking-tight text-muted-foreground">Liga</div><div className="font-mono-num text-sm font-bold">{record.goalsLeague}</div></div>
-                      <div className="min-w-0"><div className="text-[8px] font-semibold uppercase tracking-tight text-muted-foreground">Taça</div><div className="font-mono-num text-sm font-bold">{record.goalsCup}</div></div>
+                      <div className="min-w-0"><div className="text-[8px] font-semibold uppercase tracking-tight text-muted-foreground">Golos L.</div><div className="font-mono-num text-sm font-bold">{record.goalsLeague}</div></div>
+                      <div className="min-w-0"><div className="text-[8px] font-semibold uppercase tracking-tight text-muted-foreground">Golos T.</div><div className="font-mono-num text-sm font-bold">{record.goalsCup}</div></div>
                       <div className="min-w-0"><div className="text-[8px] font-semibold uppercase tracking-tight text-amber-600 dark:text-amber-400">🟨</div><div className="font-mono-num text-sm font-bold text-amber-500">{record.yellowCards ?? 0}</div></div>
                       <div className="min-w-0"><div className="text-[8px] font-semibold uppercase tracking-tight text-red-600 dark:text-red-400">🟥</div><div className="font-mono-num text-sm font-bold text-red-600 dark:text-red-400">{record.redCards ?? 0}</div></div>
                     </div>
