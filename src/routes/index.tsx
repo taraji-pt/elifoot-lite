@@ -576,7 +576,6 @@ function PlayerBids({ state }: { state: GameState }) {
           <div>
             <div className="text-[10px] font-bold uppercase tracking-wider text-primary">Mercado de transferências</div>
             <h2 id="player-bids-title" className="mt-1 text-xl font-bold">Propostas pelos teus jogadores</h2>
-            <p className="mt-1 text-sm text-muted-foreground">{bids.length} {bids.length === 1 ? "proposta pendente" : "propostas pendentes"}. Decide se aceitas, recusas ou apresentas uma contraproposta.</p>
           </div>
           <button type="button" className={btn2} onClick={() => setClosed(true)} aria-label="Fechar propostas">✕</button>
         </div>
@@ -633,7 +632,6 @@ function PlayerBids({ state }: { state: GameState }) {
                       />
                       <button type="button" className={btn} disabled={!Number.isFinite(Number(counterAmount)) || Number(counterAmount) <= 0} onClick={() => submitCounter(bid.playerId)}>Enviar contraproposta</button>
                     </div>
-                    <p className="mt-1 text-[10px] text-muted-foreground">A proposta só é enviada quando confirmares este valor.</p>
                   </div>
                 )}
               </article>
