@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Gugi&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Sirin+Stencil&display=swap");
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
@@ -167,7 +167,7 @@
 body { font-family: "Inter", system-ui, sans-serif; }
 .font-mono-num { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
 
-.font-club-name { font-family: "Gugi", sans-serif; font-weight: 400; font-synthesis: none; }
+.font-club-name { font-family: "Sirin Stencil", sans-serif; font-weight: 400; font-synthesis: none; }
 
 
 .match-flash {
@@ -283,7 +283,7 @@ h1, h2, h3, h4, h5, h6 {
   font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
 }
 .font-mono-num { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
-.font-club-name { font-family: "Gugi", sans-serif; font-weight: 400; font-synthesis: none; }
+.font-club-name { font-family: "Sirin Stencil", sans-serif; font-weight: 400; font-synthesis: none; }
 button, input, select, textarea { font-family: inherit; }
 button:not(:disabled) { transition: filter 150ms ease, transform 150ms ease, background-color 150ms ease, border-color 150ms ease; }
 button:not(:disabled):active { transform: translateY(1px); }
