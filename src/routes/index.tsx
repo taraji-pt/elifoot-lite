@@ -2385,7 +2385,7 @@ function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: 
         <div className="overflow-x-auto">
           <table className="w-full min-w-[560px] table-fixed text-sm">
             <thead className="text-left text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
-              <tr><th className="w-14 pb-2">Pos.</th><th className="w-[42%] pb-2 pr-2">Jogador / Clube</th><th className="w-20 pb-2">Rating</th><th className="pb-2 text-right">Valor</th><th className="w-24 pb-2"></th></tr>
+              <tr><th className="w-14 pb-2">Pos.</th><th className="w-[42%] pb-2 pr-2">Jogador / Clube</th><th className="w-20 pb-2">Rating</th><th className="pb-2 text-right">Valor</th><th className="w-32 pb-2"></th></tr>
             </thead>
             <tbody>
               {pagePlayers.map(({ player, teamId }) => (
@@ -2403,7 +2403,7 @@ function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: 
                   <td className="py-2 font-mono-num font-bold">{player.rating}</td>
                   <td className="py-2 text-right font-mono-num text-xs">{formatMoney(player.transferValue)}</td>
                   <td className="py-2 pl-2 text-right">
-                    <div className="flex flex-col items-end gap-1">
+                    <div className="flex items-center justify-end gap-1 whitespace-nowrap">
                       <button className={comparisonPlayerId === player.id ? btn : btn2} aria-pressed={comparisonPlayerId === player.id} onClick={() => setComparisonPlayerId((current) => current === player.id ? null : player.id)}>Comparar</button>
                       {teamId ? <button className={btn2} disabled={!marketOpen} onClick={() => { const raw = window.prompt(`Proposta por ${player.name} (referência: ${formatMoney(player.transferValue)})`, String(player.transferValue)); if (raw !== null) { const amount = Number(raw.replace(/[^0-9]/g, "")); if (amount > 0) propose(player.id, amount); } }}>Propor</button> : <button className={btn2} disabled={!marketOpen} onClick={() => buy(player.id)}>Comprar</button>}
                     </div>
@@ -2422,8 +2422,9 @@ function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: 
             <button className={btn2} disabled={currentPage >= totalPages - 1} onClick={() => setMarketPage((p) => Math.min(totalPages - 1, p + 1))}>Seguinte</button>
           </div>
         </div>
-        {comparisonPlayer && (
-          <section className="mt-4 rounded-lg border border-primary/25 bg-primary/[0.035] p-3 sm:p-4" aria-label="Comparação por posição">
+        {comparisonPlayer && createPortal(
+          <div className="game-modal-backdrop fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-black/70 p-4" role="dialog" aria-modal="true" aria-label="Comparação por posição" onClick={() => setComparisonPlayerId(null)}>
+          <section className="game-modal-panel mt-8 max-h-[calc(100dvh-4rem)] w-full max-w-xl overflow-y-auto rounded-xl border border-primary/25 bg-card p-3 shadow-2xl sm:p-4" onClick={(event) => event.stopPropagation()}>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <div className="text-[10px] font-bold uppercase tracking-wider text-primary">Comparação de posição · {comparisonPlayer.position}</div>
@@ -2462,8 +2463,9 @@ function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: 
                 })}
               </div>
             ) : <p className="rounded-md border border-dashed border-border p-3 text-xs text-muted-foreground">Não tens jogadores do plantel nesta posição.</p>}
-            <p className="mt-3 text-[10px] text-muted-foreground">Diferença de rating face a cada jogador do teu plantel. Valores positivos indicam que o potencial reforço tem rating superior.</p>
           </section>
+          </div>,
+          document.body,
         )}
       </section>
 
