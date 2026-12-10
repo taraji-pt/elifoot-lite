@@ -646,9 +646,11 @@ export function continueAfterSeasonReview(state: GameState) {
   );
   const cupPerformance = cupWinner
     ? "Vencedor"
-    : lastUserCupRound
-      ? `Elim. · ${lastUserCupRound.name}`
-      : "—";
+    : lastUserCupRound?.name === "Final"
+      ? "Finalista"
+      : lastUserCupRound
+        ? `Elim. · ${lastUserCupRound.name}`
+        : "—";
 
   state.history = [
     ...state.history,
