@@ -2611,7 +2611,11 @@ function History({ state }: { state: GameState }) {
                 {won && group.entries.length > 1 && (
                   <span className="absolute right-2 top-2 rounded-full bg-foreground px-2 py-0.5 font-mono-num text-[10px] font-black text-background">×{group.entries.length}</span>
                 )}
-                <div className={`mt-1 text-5xl leading-none drop-shadow-sm ${won ? "" : "grayscale opacity-30"}`} aria-label={won ? "Troféu conquistado" : "Troféu por conquistar"}>🏆</div>
+                <div
+                  className={`mt-1 leading-none drop-shadow-sm ${won ? "" : "grayscale opacity-30"} ${group.key === "cup" ? "grayscale brightness-125" : ""}`}
+                  style={{ fontSize: ({ "division-1": 52, "division-2": 50, "division-3": 48, "division-4": 46, cup: 52 } as Record<string, number>)[group.key] ?? 48 }}
+                  aria-label={won ? "Troféu conquistado" : "Troféu por conquistar"}
+                >🏆</div>
                 <div className="mt-3 text-sm font-black">{group.label}</div>
                 {won ? (
                   <div className="mt-2 w-full space-y-1.5 border-t border-current/15 pt-2 text-left">
@@ -2651,15 +2655,16 @@ function History({ state }: { state: GameState }) {
               const team = item.clubId ? state.teams[item.clubId] as Team | undefined : undefined;
               const wonCup = item.cupWinner ?? item.note.includes("Taça");
               const cupPerformance = item.cupPerformance ?? (wonCup ? "Vencedor" : "—");
+              const wonDivision = item.division > 0 && item.position === 1;
+              const divisionTone = trophyTone[trophyGroups[item.division - 1]?.tone ?? "gold"];
+              const divisionTextTone = divisionTone.split(" ").filter((className) => className.startsWith("text-")).join(" ");
               return (
                 <div key={`${item.season}-${item.clubId ?? item.club}-${index}`} className="overflow-x-auto rounded-lg border border-border bg-background/35 p-2">
                   <div className="flex min-w-[570px] items-center gap-1.5">
-                    <div className="flex h-12 w-[88px] shrink-0 flex-col items-center justify-center rounded-md border border-border bg-card px-2">
-                      <span className="text-[8px] font-bold uppercase tracking-wide text-muted-foreground">Época</span>
+                    <div className="flex h-12 w-[88px] shrink-0 items-center justify-center rounded-md border border-border bg-card px-2">
                       <span className="font-mono-num text-xs font-black">{item.season}</span>
                     </div>
-                    <div className="flex h-12 w-[82px] shrink-0 flex-col items-center justify-center rounded-md border border-border bg-card px-2">
-                      <span className="text-[8px] font-bold uppercase tracking-wide text-muted-foreground">Divisão</span>
+                    <div className={`flex h-12 w-[82px] shrink-0 items-center justify-center rounded-md border px-2 ${wonDivision ? divisionTone : `border-border bg-card ${divisionTextTone}`}`}>
                       <span className="text-xs font-black">{item.division > 0 ? `Div. ${item.division}` : "Fora"}</span>
                     </div>
                     <div className="flex h-12 min-w-0 flex-1 items-center gap-2 rounded-md border border-border bg-card px-2">
