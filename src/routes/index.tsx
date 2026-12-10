@@ -1910,13 +1910,13 @@ function PlayerProfileModal({ state, playerId, onClose }: { state: GameState; pl
   const currentDivision = currentTeam ? divisionLabel(currentTeam.division) : "Sem clube";
 
   return createPortal(
-    <div className="game-modal-backdrop fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto bg-black/70 p-3 sm:p-4" role="dialog" aria-modal="true" aria-label={\`Ficha de \${player.name}\`} onClick={onClose}>
+    <div className="game-modal-backdrop fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto bg-black/70 p-3 sm:p-4" role="dialog" aria-modal="true" aria-label={`Ficha de ${player.name}`} onClick={onClose}>
       <div className="game-modal-panel max-h-[calc(100dvh-1.5rem)] w-full max-w-2xl overflow-y-auto rounded-xl border border-border bg-card p-4 shadow-2xl sm:max-h-[calc(100dvh-2rem)] sm:p-5" onClick={(event) => event.stopPropagation()}>
         <section
           className="relative -mx-4 -mt-4 mb-5 overflow-hidden rounded-t-xl border-b border-white/15 px-4 py-5 sm:-mx-5 sm:-mt-5 sm:px-5 sm:py-6"
           style={{
             background: currentTeam
-              ? \`linear-gradient(110deg, \${currentTeam.primaryColor} 0%, \${currentTeam.primaryColor} 38%, \${currentTeam.secondaryColor} 100%)\`
+              ? `linear-gradient(110deg, ${currentTeam.primaryColor} 0%, ${currentTeam.primaryColor} 38%, ${currentTeam.secondaryColor} 100%)`
               : "linear-gradient(110deg, #26352c 0%, #17251d 100%)",
           }}
         >
@@ -1968,13 +1968,13 @@ function PlayerProfileModal({ state, playerId, onClose }: { state: GameState; pl
               {[...allRecords].reverse().map((record, index) => {
                 const club = record.teamId === null ? undefined : state.teams[record.teamId];
                 return (
-                  <article key={\`\${record.season}-\${record.teamId ?? "none"}-\${index}\`} className="overflow-hidden rounded-lg border border-border bg-background/40">
+                  <article key={`${record.season}-${record.teamId ?? "none"}-${index}`} className="overflow-hidden rounded-lg border border-border bg-background/40">
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-secondary/40 px-3 py-2">
                       <div className="flex min-w-0 items-center gap-2">
                         {club ? <TeamBadge team={club} size={25} /> : <span className="text-lg">⚽</span>}
                         <div className="min-w-0">
                           <div className="truncate text-sm font-bold">{record.teamName}</div>
-                          <div className="text-[10px] text-muted-foreground">{record.season}{club ? \` · \${divisionLabel(club.division)}\` : ""}</div>
+                          <div className="text-[10px] text-muted-foreground">{record.season}{club ? ` · ${divisionLabel(club.division)}` : ""}</div>
                         </div>
                       </div>
                       <Flag code={club?.country ?? player.nationality} size={17} />
@@ -2537,9 +2537,9 @@ function History({ state }: { state: GameState }) {
     const leagueChampion = h.leagueChampion ?? (h.division === 1 && h.position === 1);
     const cupWinner = h.cupWinner ?? h.note.includes("Taça");
     const promoted = h.promoted ?? h.note.includes("Subiu");
-    if (leagueChampion) items.push({ key: \`\${h.season}-league-\${h.clubId ?? h.club}\`, icon: "🏆", title: "Campeão da 1.ª Divisão", season: h.season, club: h.club, clubId: h.clubId, kind: "league" });
-    if (cupWinner) items.push({ key: \`\${h.season}-cup-\${h.clubId ?? h.club}\`, icon: "🏆", title: "Vencedor da Taça", season: h.season, club: h.club, clubId: h.clubId, kind: "cup" });
-    if (promoted) items.push({ key: \`\${h.season}-promotion-\${h.clubId ?? h.club}\`, icon: "🥇", title: \`Subida da Divisão \${h.division}\`, season: h.season, club: h.club, clubId: h.clubId, kind: "promotion" });
+    if (leagueChampion) items.push({ key: `${h.season}-league-${h.clubId ?? h.club}`, icon: "🏆", title: "Campeão da 1.ª Divisão", season: h.season, club: h.club, clubId: h.clubId, kind: "league" });
+    if (cupWinner) items.push({ key: `${h.season}-cup-${h.clubId ?? h.club}`, icon: "🏆", title: "Vencedor da Taça", season: h.season, club: h.club, clubId: h.clubId, kind: "cup" });
+    if (promoted) items.push({ key: `${h.season}-promotion-${h.clubId ?? h.club}`, icon: "🥇", title: `Subida da Divisão ${h.division}`, season: h.season, club: h.club, clubId: h.clubId, kind: "promotion" });
     return items;
   });
   const chronological = [...history].sort((a, b) => Number(a.season.slice(0, 4)) - Number(b.season.slice(0, 4)));
@@ -2582,7 +2582,7 @@ function History({ state }: { state: GameState }) {
               <div className="min-w-0">
                 <div className="text-[9px] font-black uppercase tracking-[0.16em] text-amber-700 dark:text-amber-300">Melhor classificação alcançada</div>
                 <div className="text-lg font-black">{bestSeason.position}.º lugar <span className="text-sm font-semibold text-muted-foreground">· {divisionLabel(bestSeason.division)}</span></div>
-                <div className="flex items-center gap-1.5 text-xs text-muted-foreground">{bestSeason.club}{bestSeason.season ? \` · \${bestSeason.season}\` : ""}</div>
+                <div className="flex items-center gap-1.5 text-xs text-muted-foreground">{bestSeason.club}{bestSeason.season ? ` · ${bestSeason.season}` : ""}</div>
               </div>
             </div>
           </div>
@@ -2602,7 +2602,7 @@ function History({ state }: { state: GameState }) {
             {trophies.map((t) => {
               const trophyTeam = t.clubId ? state.teams[t.clubId] as Team | undefined : undefined;
               return (
-                <article key={t.key} className={\`relative flex min-h-40 flex-col items-center justify-center overflow-hidden rounded-xl border p-4 text-center shadow-sm \${t.kind === "league" ? "border-yellow-500/50 bg-gradient-to-b from-yellow-500/15 to-yellow-500/[0.03]" : t.kind === "cup" ? "border-slate-400/60 bg-gradient-to-b from-slate-300/15 to-slate-500/[0.03]" : "border-primary/30 bg-gradient-to-b from-primary/10 to-transparent"}\`}>
+                <article key={t.key} className={`relative flex min-h-40 flex-col items-center justify-center overflow-hidden rounded-xl border p-4 text-center shadow-sm ${t.kind === "league" ? "border-yellow-500/50 bg-gradient-to-b from-yellow-500/15 to-yellow-500/[0.03]" : t.kind === "cup" ? "border-slate-400/60 bg-gradient-to-b from-slate-300/15 to-slate-500/[0.03]" : "border-primary/30 bg-gradient-to-b from-primary/10 to-transparent"}`}>
                   <div className="text-6xl leading-none drop-shadow-sm">{t.icon}</div>
                   <div className="mt-3 font-black">{t.title}</div>
                   <div className="mt-1 text-xs font-semibold text-muted-foreground">{t.season}</div>
@@ -2628,7 +2628,7 @@ function History({ state }: { state: GameState }) {
               const seasonTrophies = trophies.filter((t) => t.season === h.season && (t.clubId === h.clubId || t.club === h.club));
               const team = h.clubId ? state.teams[h.clubId] as Team | undefined : undefined;
               return (
-                <li key={\`\${h.season}-\${h.clubId ?? h.club}-\${index}\`} className="relative pb-5 last:pb-0">
+                <li key={`${h.season}-${h.clubId ?? h.club}-${index}`} className="relative pb-5 last:pb-0">
                   <span className="absolute -left-[1.63rem] top-1.5 h-3 w-3 rounded-full border-2 border-primary bg-card" />
                   <div className="rounded-lg border border-border bg-background/40 p-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -2640,7 +2640,7 @@ function History({ state }: { state: GameState }) {
                       <span className="truncate text-sm font-bold">{h.club}</span>
                       <span className="ml-auto shrink-0 text-sm font-black">{h.position}.º</span>
                     </div>
-                    <div className="mt-1 text-xs text-muted-foreground">{h.points} pts{h.note ? \` · \${h.note}\` : ""}</div>
+                    <div className="mt-1 text-xs text-muted-foreground">{h.points} pts{h.note ? ` · ${h.note}` : ""}</div>
                     {seasonTrophies.length > 0 && <div className="mt-2 flex flex-wrap gap-1.5">{seasonTrophies.map((t) => <span key={t.key} className="inline-flex items-center gap-1 rounded-md border border-amber-500/25 bg-amber-500/10 px-2 py-1 text-[10px] font-semibold"><span>{t.icon}</span>{t.title}</span>)}</div>}
                   </div>
                 </li>
@@ -2662,14 +2662,14 @@ function History({ state }: { state: GameState }) {
                 <thead className="text-left text-[10px] uppercase tracking-wide text-muted-foreground"><tr><th className="py-2 pr-3">Época</th><th className="pr-3">Clube</th><th className="pr-3">Divisão</th><th className="pr-3 text-right">Class.</th><th className="pr-3 text-right">Pts</th><th>Nota</th></tr></thead>
                 <tbody>{[...chronological].reverse().map((h, index) => {
                   const team = h.clubId ? state.teams[h.clubId] as Team | undefined : undefined;
-                  return <tr key={\`\${h.season}-\${index}\`} className="border-t border-border"><td className="py-2 pr-3 font-mono-num whitespace-nowrap">{h.season}</td><td className="pr-3"><span className="inline-flex items-center gap-2 font-semibold">{team ? <TeamBadge team={team} size={21} /> : null}<span className="max-w-48 truncate">{h.club}</span></span></td><td className="pr-3 whitespace-nowrap">{divisionLabel(h.division)}</td><td className="pr-3 text-right font-mono-num font-bold">{h.position}.º</td><td className="pr-3 text-right font-mono-num">{h.points}</td><td className="text-xs text-muted-foreground">{h.note || "—"}</td></tr>;
+                  return <tr key={`${h.season}-${index}`} className="border-t border-border"><td className="py-2 pr-3 font-mono-num whitespace-nowrap">{h.season}</td><td className="pr-3"><span className="inline-flex items-center gap-2 font-semibold">{team ? <TeamBadge team={team} size={21} /> : null}<span className="max-w-48 truncate">{h.club}</span></span></td><td className="pr-3 whitespace-nowrap">{divisionLabel(h.division)}</td><td className="pr-3 text-right font-mono-num font-bold">{h.position}.º</td><td className="pr-3 text-right font-mono-num">{h.points}</td><td className="text-xs text-muted-foreground">{h.note || "—"}</td></tr>;
                 })}</tbody>
               </table>
             </div>
             <div className="space-y-2 sm:hidden">
               {[...chronological].reverse().map((h, index) => {
                 const team = h.clubId ? state.teams[h.clubId] as Team | undefined : undefined;
-                return <article key={\`\${h.season}-mobile-\${index}\`} className="rounded-lg border border-border bg-background/40 p-3"><div className="flex items-center justify-between gap-2"><span className="font-mono-num text-sm font-black">{h.season}</span><span className="text-xs text-muted-foreground">{divisionLabel(h.division)}</span></div><div className="mt-2 flex items-center gap-2">{team ? <TeamBadge team={team} size={24} /> : null}<span className="min-w-0 flex-1 truncate text-sm font-bold">{h.club}</span><span className="font-mono-num text-sm font-black">{h.position}.º</span></div><div className="mt-1 flex justify-between gap-2 text-xs text-muted-foreground"><span>{h.points} pontos</span><span className="truncate text-right">{h.note || "—"}</span></div></article>;
+                return <article key={`${h.season}-mobile-${index}`} className="rounded-lg border border-border bg-background/40 p-3"><div className="flex items-center justify-between gap-2"><span className="font-mono-num text-sm font-black">{h.season}</span><span className="text-xs text-muted-foreground">{divisionLabel(h.division)}</span></div><div className="mt-2 flex items-center gap-2">{team ? <TeamBadge team={team} size={24} /> : null}<span className="min-w-0 flex-1 truncate text-sm font-bold">{h.club}</span><span className="font-mono-num text-sm font-black">{h.position}.º</span></div><div className="mt-1 flex justify-between gap-2 text-xs text-muted-foreground"><span>{h.points} pontos</span><span className="truncate text-right">{h.note || "—"}</span></div></article>;
               })}
             </div>
           </>
