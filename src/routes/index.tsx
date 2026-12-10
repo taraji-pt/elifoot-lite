@@ -2232,6 +2232,7 @@ function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: 
   const [maxPrice, setMaxPrice] = useState(true);
   const [marketSeed] = useState(() => Math.random());
   const [marketPage, setMarketPage] = useState(0);
+  const [comparisonPlayerId, setComparisonPlayerId] = useState<number | null>(null);
   useEffect(() => setMarketPage(0), [pos, search, minRating, maxValue, maxPrice]);
   const team = userTeam(state);
   const marketOpen = [1, 2, 3, 4, 10, 11].includes(state.round);
@@ -2273,6 +2274,10 @@ function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: 
   const totalPages = Math.max(1, Math.ceil(market.length / pageSize));
   const currentPage = Math.min(marketPage, totalPages - 1);
   const pagePlayers = market.slice(currentPage * pageSize, (currentPage + 1) * pageSize);
+  const comparisonPlayer = comparisonPlayerId === null ? null : state.players[comparisonPlayerId];
+  const positionalComparisons = comparisonPlayer
+    ? mine.filter((player) => player.position === comparisonPlayer.position).sort((a, b) => b.rating - a.rating)
+    : [];
   return (
     <div className="space-y-4">
       {proposals.map((proposal) => {
@@ -2398,7 +2403,10 @@ function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: 
                   <td className="py-2 font-mono-num font-bold">{player.rating}</td>
                   <td className="py-2 text-right font-mono-num text-xs">{formatMoney(player.transferValue)}</td>
                   <td className="py-2 pl-2 text-right">
-                    {teamId ? <button className={btn2} disabled={!marketOpen} onClick={() => { const raw = window.prompt(`Proposta por ${player.name} (referência: ${formatMoney(player.transferValue)})`, String(player.transferValue)); if (raw !== null) { const amount = Number(raw.replace(/[^0-9]/g, "")); if (amount > 0) propose(player.id, amount); } }}>Propor</button> : <button className={btn2} disabled={!marketOpen} onClick={() => buy(player.id)}>Comprar</button>}
+                    <div className="flex flex-col items-end gap-1">
+                      <button className={comparisonPlayerId === player.id ? btn : btn2} aria-pressed={comparisonPlayerId === player.id} onClick={() => setComparisonPlayerId((current) => current === player.id ? null : player.id)}>Comparar</button>
+                      {teamId ? <button className={btn2} disabled={!marketOpen} onClick={() => { const raw = window.prompt(`Proposta por ${player.name} (referência: ${formatMoney(player.transferValue)})`, String(player.transferValue)); if (raw !== null) { const amount = Number(raw.replace(/[^0-9]/g, "")); if (amount > 0) propose(player.id, amount); } }}>Propor</button> : <button className={btn2} disabled={!marketOpen} onClick={() => buy(player.id)}>Comprar</button>}
+                    </div>
                   </td>
                 </tr>
               ))}
@@ -2414,6 +2422,49 @@ function Transfers({ state, onPlayerClick }: { state: GameState; onPlayerClick: 
             <button className={btn2} disabled={currentPage >= totalPages - 1} onClick={() => setMarketPage((p) => Math.min(totalPages - 1, p + 1))}>Seguinte</button>
           </div>
         </div>
+        {comparisonPlayer && (
+          <section className="mt-4 rounded-lg border border-primary/25 bg-primary/[0.035] p-3 sm:p-4" aria-label="Comparação por posição">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div className="text-[10px] font-bold uppercase tracking-wider text-primary">Comparação de posição · {comparisonPlayer.position}</div>
+                <h4 className="font-semibold">{comparisonPlayer.name} <span className="font-normal text-muted-foreground">vs. plantel atual</span></h4>
+              </div>
+              <button type="button" className={btn2} onClick={() => setComparisonPlayerId(null)}>Fechar</button>
+            </div>
+            <div className="mb-3 rounded-md border border-primary/20 bg-background/70 p-3">
+              <div className="flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="truncate text-sm font-bold">{comparisonPlayer.name}</div>
+                  <div className="text-[11px] text-muted-foreground">{comparisonPlayer.position} · {state.teams[marketPlayers(state).find(({ player }) => player.id === comparisonPlayer.id)?.teamId ?? -1]?.name ?? "Jogador livre"}</div>
+                </div>
+                <div className="text-right">
+                  <div className="text-[9px] font-bold uppercase text-muted-foreground">Rating</div>
+                  <div className="font-mono-num text-2xl font-black text-primary">{comparisonPlayer.rating}</div>
+                </div>
+              </div>
+              <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-primary" style={{ width: `${Math.max(0, Math.min(100, comparisonPlayer.rating))}%` }} /></div>
+            </div>
+            <div className="mb-2 flex items-center justify-between text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
+              <span>Jogadores do plantel na mesma posição</span><span>{positionalComparisons.length} {positionalComparisons.length === 1 ? "jogador" : "jogadores"}</span>
+            </div>
+            {positionalComparisons.length ? (
+              <div className="space-y-2">
+                {positionalComparisons.map((player) => {
+                  const difference = comparisonPlayer.rating - player.rating;
+                  return (
+                    <div key={player.id} className="grid grid-cols-[minmax(0,1fr)_minmax(70px,1fr)_34px_54px] items-center gap-2 text-xs">
+                      <button type="button" className="truncate text-left font-medium hover:underline" onClick={() => onPlayerClick(player.id)}>{player.name}</button>
+                      <div className="h-1.5 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-foreground/55" style={{ width: `${Math.max(0, Math.min(100, player.rating))}%` }} /></div>
+                      <span className="text-right font-mono-num font-bold">{player.rating}</span>
+                      <span className={`text-right font-mono-num text-[10px] font-bold ${difference > 0 ? "text-green-600 dark:text-green-400" : difference < 0 ? "text-red-600 dark:text-red-400" : "text-muted-foreground"}`}>{difference > 0 ? `+${difference}` : difference === 0 ? "＝" : difference}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : <p className="rounded-md border border-dashed border-border p-3 text-xs text-muted-foreground">Não tens jogadores do plantel nesta posição.</p>}
+            <p className="mt-3 text-[10px] text-muted-foreground">Diferença de rating face a cada jogador do teu plantel. Valores positivos indicam que o potencial reforço tem rating superior.</p>
+          </section>
+        )}
       </section>
 
       <section className={`${card} overflow-hidden`} aria-labelledby="my-squad-title">
