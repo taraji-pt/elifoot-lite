@@ -745,10 +745,7 @@ function Game({ state }: { state: GameState }) {
             <div className="flex items-start justify-between gap-4">
               <p className="flex-1 py-1 font-medium leading-relaxed">{message}</p>
               <button type="button" className="shrink-0 rounded-md px-2 py-1 text-muted-foreground hover:bg-accent hover:text-foreground" onClick={() => setMessage(null)} aria-label="Fechar mensagem">✕</button>
-            </div>
-            <div className="mt-3 h-1 overflow-hidden rounded-full bg-muted">
-              <div className="h-full origin-left animate-[shrink_4.5s_linear_forwards] rounded-full bg-primary" />
-            </div>
+            </div> 
           </div>
         </div>,
         document.body,
