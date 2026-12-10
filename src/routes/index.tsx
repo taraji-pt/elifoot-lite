@@ -1901,16 +1901,19 @@ function PlayerProfileModal({ state, playerId, onClose }: { state: GameState; pl
   });
   const totals = allRecords.reduce((sum, item) => ({
     appearances: sum.appearances + item.appearances,
-    goals: sum.goals + item.goalsLeague + item.goalsCup,
+    goalsLeague: sum.goalsLeague + item.goalsLeague,
+    goalsCup: sum.goalsCup + item.goalsCup,
     yellowCards: sum.yellowCards + (item.yellowCards ?? 0),
     redCards: sum.redCards + (item.redCards ?? 0),
-  }), { appearances: 0, goals: 0, yellowCards: 0, redCards: 0 });
+  }), { appearances: 0, goalsLeague: 0, goalsCup: 0, yellowCards: 0, redCards: 0 });
+  const totalGoals = totals.goalsLeague + totals.goalsCup;
+  const currentDivision = currentTeam ? divisionLabel(currentTeam.division) : "Sem clube";
 
   return createPortal(
-    <div className="game-modal-backdrop fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto bg-black/70 p-4" role="dialog" aria-modal="true" aria-label={`Ficha de ${player.name}`} onClick={onClose}>
-      <div className="game-modal-panel max-h-[calc(100dvh-2rem)] w-full max-w-xl overflow-y-auto rounded-xl border border-border bg-card p-4 shadow-2xl sm:p-5" onClick={(event) => event.stopPropagation()}>
-        <div
-          className="relative -mx-4 -mt-4 mb-4 overflow-hidden rounded-t-xl border-b border-white/15 px-4 py-4 sm:-mx-5 sm:-mt-5 sm:px-5"
+    <div className="game-modal-backdrop fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto bg-black/70 p-3 sm:p-4" role="dialog" aria-modal="true" aria-label={`Ficha de ${player.name}`} onClick={onClose}>
+      <div className="game-modal-panel max-h-[calc(100dvh-1.5rem)] w-full max-w-2xl overflow-y-auto rounded-xl border border-border bg-card p-4 shadow-2xl sm:max-h-[calc(100dvh-2rem)] sm:p-5" onClick={(event) => event.stopPropagation()}>
+        <section
+          className="relative -mx-4 -mt-4 mb-5 overflow-hidden rounded-t-xl border-b border-white/15 px-4 py-5 sm:-mx-5 sm:-mt-5 sm:px-5 sm:py-6"
           style={{
             background: currentTeam
               ? `linear-gradient(110deg, ${currentTeam.primaryColor} 0%, ${currentTeam.primaryColor} 38%, ${currentTeam.secondaryColor} 100%)`
@@ -1920,61 +1923,81 @@ function PlayerProfileModal({ state, playerId, onClose }: { state: GameState; pl
           <div className="absolute inset-0 bg-black/20" />
           <div className="relative flex items-start justify-between gap-3 text-white drop-shadow-[0_2px_3px_rgba(0,0,0,0.65)]">
             <div className="flex min-w-0 items-center gap-3">
-              <Flag code={player.nationality} size={28} />
+              <Flag code={player.nationality} size={30} />
               <div className="min-w-0">
                 <div className="font-club-name text-2xl font-semibold leading-none tracking-tight sm:text-3xl">{player.name}</div>
-                <div className="mt-1.5 text-sm font-medium text-white/85">{player.position} · Rating {player.rating} · Valor {formatMoney(player.transferValue)}</div>
+                <div className="mt-2 text-sm font-semibold text-white/90">{player.position} <span className="px-1 text-white/50">·</span> Rating {player.rating}</div>
+                <div className="mt-1 text-xs text-white/80">{currentTeam ? currentTeam.name : "Jogador sem clube"} <span className="px-1 text-white/50">·</span> {currentDivision}</div>
               </div>
             </div>
-            <div className="flex shrink-0 items-center gap-2">
-              {currentTeam && (
-                <div className="flex flex-col items-center gap-1 text-center">
-                  <TeamBadge team={currentTeam} size={42} />
-                  <span className="max-w-24 truncate text-xs font-semibold text-white/90">{currentTeam.name}</span>
-                </div>
-              )}
+            <div className="flex shrink-0 items-start gap-2">
+              {currentTeam && <TeamBadge team={currentTeam} size={44} />}
               <button className="rounded-md border border-white/20 bg-black/20 px-3 py-2 text-white hover:bg-black/30" onClick={onClose} aria-label="Fechar">✕</button>
             </div>
           </div>
-        </div>
-        <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-          <div className="rounded-md border border-border p-3"><div className="text-xs text-muted-foreground">Épocas</div><div className="text-xl font-bold">{new Set(allRecords.map((record) => record.season)).size}</div></div>
-          <div className="rounded-md border border-border p-3"><div className="text-xs text-muted-foreground">Presenças</div><div className="text-xl font-bold">{totals.appearances}</div></div>
-          <div className="rounded-md border border-border p-3"><div className="text-xs text-muted-foreground">⚽ Golos</div><div className="text-xl font-bold">{totals.goals}</div></div>
-          <div className="rounded-md border border-border p-3"><div className="text-xs text-muted-foreground">🟨 Amarelos</div><div className="text-xl font-bold">{totals.yellowCards}</div></div>
-          <div className="rounded-md border border-border p-3"><div className="text-xs text-muted-foreground">🟥 Vermelhos</div><div className="text-xl font-bold">{totals.redCards}</div></div>
-          <div className="rounded-md border border-border p-3"><div className="text-xs text-muted-foreground">⚽ Golos/jogo</div><div className="text-xl font-bold">{totals.appearances ? (totals.goals / totals.appearances).toLocaleString("pt-PT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "—"}</div></div>
-          <div className="rounded-md border border-border p-3"><div className="text-xs text-muted-foreground">🟨 Amarelos/jogo</div><div className="text-xl font-bold">{totals.appearances ? (totals.yellowCards / totals.appearances).toLocaleString("pt-PT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "—"}</div></div>
-          <div className="rounded-md border border-border p-3"><div className="text-xs text-muted-foreground">🟥 Vermelhos/jogo</div><div className="text-xl font-bold">{totals.appearances ? (totals.redCards / totals.appearances).toLocaleString("pt-PT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "—"}</div></div>
-        </div>
-        <div className="mt-5 font-semibold">Histórico de carreira</div>
-        {allRecords.length ? (
-          <div className="mt-2 overflow-x-auto">
-            <table className="w-full min-w-[350px] text-sm">
-              <thead className="text-left text-xs text-muted-foreground"><tr><th className="py-1">Época</th><th>Clube</th><th className="text-right">J</th><th className="text-right">⚽</th><th className="text-right">🟨</th><th className="text-right">🟥</th></tr></thead>
-              <tbody>{allRecords.map((record, index) => {
+          <div className="relative mt-4 flex flex-wrap gap-2 text-xs font-semibold text-white">
+            <span className="rounded-md border border-white/20 bg-black/20 px-2.5 py-1.5">Valor de mercado · {formatMoney(player.transferValue)}</span>
+            <span className="rounded-md border border-white/20 bg-black/20 px-2.5 py-1.5">{currentTeam ? "No plantel" : "Livre"}</span>
+          </div>
+        </section>
+
+        <section aria-labelledby="player-career-totals">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <div>
+              <div className="text-[10px] font-black uppercase tracking-[0.16em] text-primary">02 · Carreira</div>
+              <h3 id="player-career-totals" className="text-lg font-black">Estatísticas totais</h3>
+            </div>
+            <span className="text-xs text-muted-foreground">{new Set(allRecords.map((record) => record.season)).size} épocas</span>
+          </div>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            <div className="rounded-lg border border-border bg-background/50 p-3"><div className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Presenças</div><div className="mt-1 font-mono-num text-2xl font-black">{totals.appearances}</div></div>
+            <div className="rounded-lg border border-border bg-background/50 p-3"><div className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Golos totais</div><div className="mt-1 font-mono-num text-2xl font-black">{totalGoals}</div><div className="text-[10px] text-muted-foreground">{totals.goalsLeague} Liga · {totals.goalsCup} Taça</div></div>
+            <div className="rounded-lg border border-border bg-background/50 p-3"><div className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Cartões amarelos</div><div className="mt-1 font-mono-num text-2xl font-black">{totals.yellowCards}</div></div>
+            <div className="rounded-lg border border-border bg-background/50 p-3"><div className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Cartões vermelhos</div><div className="mt-1 font-mono-num text-2xl font-black">{totals.redCards}</div></div>
+          </div>
+        </section>
+
+        <section className="mt-6" aria-labelledby="player-club-history">
+          <div className="mb-3">
+            <div className="text-[10px] font-black uppercase tracking-[0.16em] text-primary">03 · Percurso</div>
+            <h3 id="player-club-history" className="text-lg font-black">Histórico por clube e época</h3>
+            <p className="mt-0.5 text-xs text-muted-foreground">Cada registo mostra os números acumulados nesse clube durante essa época.</p>
+          </div>
+          {allRecords.length ? (
+            <div className="space-y-2.5">
+              {[...allRecords].reverse().map((record, index) => {
                 const club = record.teamId === null ? undefined : state.teams[record.teamId];
                 return (
-                  <tr key={`${record.season}-${index}`} className="border-t border-border">
-                    <td className="py-2 font-mono-num whitespace-nowrap">{record.season}</td>
-                    <td><span className="inline-flex min-w-0 items-center gap-1.5"><Flag code={club?.country ?? "POR"} size={15} /><span className="truncate">{record.teamName}</span></span></td>
-                    <td className="text-right font-mono-num">{record.appearances}</td>
-                    <td className="text-right font-mono-num">{record.goalsLeague + record.goalsCup}</td>
-                    <td className="text-right font-mono-num">{record.yellowCards ?? 0}</td>
-                    <td className="text-right font-mono-num">{record.redCards ?? 0}</td>
-                  </tr>
+                  <article key={`${record.season}-${record.teamId ?? "none"}-${index}`} className="overflow-hidden rounded-lg border border-border bg-background/40">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-secondary/40 px-3 py-2">
+                      <div className="flex min-w-0 items-center gap-2">
+                        {club ? <TeamBadge team={club} size={25} /> : <span className="text-lg">⚽</span>}
+                        <div className="min-w-0">
+                          <div className="truncate text-sm font-bold">{record.teamName}</div>
+                          <div className="text-[10px] text-muted-foreground">{record.season}</div>
+                        </div>
+                      </div>
+                      <Flag code={club?.country ?? player.nationality} size={17} />
+                    </div>
+                    <div className="grid grid-cols-2 gap-px bg-border sm:grid-cols-5">
+                      <div className="bg-card px-3 py-2"><div className="text-[9px] font-bold uppercase tracking-wide text-muted-foreground">Presenças</div><div className="font-mono-num text-lg font-black">{record.appearances}</div></div>
+                      <div className="bg-card px-3 py-2"><div className="text-[9px] font-bold uppercase tracking-wide text-muted-foreground">Golos Liga</div><div className="font-mono-num text-lg font-black">{record.goalsLeague}</div></div>
+                      <div className="bg-card px-3 py-2"><div className="text-[9px] font-bold uppercase tracking-wide text-muted-foreground">Golos Taça</div><div className="font-mono-num text-lg font-black">{record.goalsCup}</div></div>
+                      <div className="bg-card px-3 py-2"><div className="text-[9px] font-bold uppercase tracking-wide text-muted-foreground">🟨 Amarelos</div><div className="font-mono-num text-lg font-black">{record.yellowCards ?? 0}</div></div>
+                      <div className="bg-card px-3 py-2"><div className="text-[9px] font-bold uppercase tracking-wide text-muted-foreground">🟥 Vermelhos</div><div className="font-mono-num text-lg font-black">{record.redCards ?? 0}</div></div>
+                    </div>
+                  </article>
                 );
-              })}</tbody>
-            </table>
-          </div>
-        ) : <p className="mt-2 text-sm text-muted-foreground">Ainda não há épocas concluídas registadas.</p>}
-        <div className="mt-3 text-xs text-muted-foreground">Os jogos incluem Liga e Taça. As presenças contam sempre que o jogador entra em campo.</div>
+              })}
+            </div>
+          ) : <p className="rounded-lg border border-dashed border-border p-4 text-sm text-muted-foreground">Ainda não há épocas concluídas registadas.</p>}
+          <div className="mt-3 text-[11px] text-muted-foreground">Os jogos incluem Liga e Taça. As presenças contam sempre que o jogador entra em campo.</div>
+        </section>
       </div>
     </div>,
     document.body,
   );
 }
-
 function TopScorers({
   state,
   division,
@@ -2508,52 +2531,24 @@ function CupView({ state }: { state: GameState }) {
 }
 
 function History({ state }: { state: GameState }) {
-  const history = state.history;
-  if (!history.length)
-    return <div className={card}>Ainda não terminaste nenhuma época.</div>;
-
+  const history = state.history ?? [];
   const trophies = history.flatMap((h) => {
     const items: { key: string; icon: string; title: string; season: string; club: string; clubId?: number; kind: string }[] = [];
     const leagueChampion = h.leagueChampion ?? (h.division === 1 && h.position === 1);
     const cupWinner = h.cupWinner ?? h.note.includes("Taça");
     const promoted = h.promoted ?? h.note.includes("Subiu");
-
-    if (leagueChampion) {
-      items.push({
-        key: `${h.season}-league-${h.clubId ?? h.club}`,
-        icon: "🏆",
-        title: "Campeão da 1.ª Divisão",
-        season: h.season,
-        club: h.club,
-        clubId: h.clubId,
-        kind: "league",
-      });
-    }
-    if (cupWinner) {
-      items.push({
-        key: `${h.season}-cup-${h.clubId ?? h.club}`,
-        icon: "🏆",
-        title: "Vencedor da Taça",
-        season: h.season,
-        club: h.club,
-        clubId: h.clubId,
-        kind: "cup",
-      });
-    }
-    if (promoted) {
-      items.push({
-        key: `${h.season}-promotion-${h.clubId ?? h.club}`,
-        icon: "🥇",
-        title: `Subida da Divisão ${h.division}`,
-        season: h.season,
-        club: h.club,
-        clubId: h.clubId,
-        kind: "promotion",
-      });
-    }
+    if (leagueChampion) items.push({ key: `${h.season}-league-${h.clubId ?? h.club}`, icon: "🏆", title: "Campeão da 1.ª Divisão", season: h.season, club: h.club, clubId: h.clubId, kind: "league" });
+    if (cupWinner) items.push({ key: `${h.season}-cup-${h.clubId ?? h.club}`, icon: "🏆", title: "Vencedor da Taça", season: h.season, club: h.club, clubId: h.clubId, kind: "cup" });
+    if (promoted) items.push({ key: `${h.season}-promotion-${h.clubId ?? h.club}`, icon: "🥇", title: `Subida da Divisão ${h.division}`, season: h.season, club: h.club, clubId: h.clubId, kind: "promotion" });
     return items;
   });
-
+  const chronological = [...history].sort((a, b) => Number(a.season.slice(0, 4)) - Number(b.season.slice(0, 4)));
+  const bestSeason = history.reduce<(typeof history)[number] | null>((best, item) => {
+    if (!best) return item;
+    const itemDivision = item.division > 0 ? item.division : Number.MAX_SAFE_INTEGER;
+    const bestDivision = best.division > 0 ? best.division : Number.MAX_SAFE_INTEGER;
+    return itemDivision < bestDivision || (itemDivision === bestDivision && item.position < best.position) ? item : best;
+  }, null);
   const clubStats = new Map<string, { club: string; clubId?: number; trophies: number; seasons: number }>();
   for (const h of history) {
     const key = String(h.clubId ?? h.club);
@@ -2564,104 +2559,128 @@ function History({ state }: { state: GameState }) {
     current.trophies += Number(h.promoted ?? h.note.includes("Subiu"));
     clubStats.set(key, current);
   }
-  const mostSuccessfulClub = [...clubStats.values()]
-    .sort((a, b) => b.trophies - a.trophies || b.seasons - a.seasons)[0];
+  const mostSuccessfulClub = [...clubStats.values()].sort((a, b) => b.trophies - a.trophies || b.seasons - a.seasons)[0];
 
   return (
-    <div className="space-y-4">
-      <div className={card}>
-        <div className="flex flex-wrap items-end justify-between gap-2">
+    <div className="space-y-5">
+      <section className="overflow-hidden rounded-xl border border-border bg-card">
+        <div className="flex flex-wrap items-end justify-between gap-3 bg-gradient-to-r from-primary/10 via-card to-card px-4 py-4 sm:px-5">
           <div>
-            <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Sala de Troféus</div>
-            <div className="mt-1 text-2xl font-black">A tua carreira</div>
+            <div className="text-[10px] font-black uppercase tracking-[0.18em] text-primary">Percurso desportivo</div>
+            <h2 className="mt-1 text-2xl font-black tracking-tight sm:text-3xl">Histórico da carreira</h2>
+            <p className="mt-1 text-xs text-muted-foreground">Épocas, clubes, classificações e conquistas.</p>
           </div>
-          <div className="text-sm text-muted-foreground">
-            {trophies.length} {trophies.length === 1 ? "troféu" : "troféus"} · {history.length} {history.length === 1 ? "época" : "épocas"}
+          <div className="flex gap-2 text-right">
+            <div className="rounded-lg border border-border bg-background/70 px-3 py-2"><div className="font-mono-num text-xl font-black">{history.length}</div><div className="text-[9px] font-bold uppercase tracking-wide text-muted-foreground">Épocas</div></div>
+            <div className="rounded-lg border border-border bg-background/70 px-3 py-2"><div className="font-mono-num text-xl font-black">{trophies.length}</div><div className="text-[9px] font-bold uppercase tracking-wide text-muted-foreground">Conquistas</div></div>
           </div>
         </div>
+        {bestSeason && (
+          <div className="border-t border-border bg-gradient-to-r from-amber-500/10 to-transparent px-4 py-3 sm:px-5">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-3xl" aria-hidden="true">🥇</span>
+              <div className="min-w-0">
+                <div className="text-[9px] font-black uppercase tracking-[0.16em] text-amber-700 dark:text-amber-300">Melhor classificação alcançada</div>
+                <div className="text-lg font-black">{bestSeason.position}.º lugar <span className="text-sm font-semibold text-muted-foreground">· {divisionLabel(bestSeason.division)}</span></div>
+                <div className="flex items-center gap-1.5 text-xs text-muted-foreground">{bestSeason.club}{bestSeason.season ? ` · ${bestSeason.season}` : ""}</div>
+              </div>
+            </div>
+          </div>
+        )}
+      </section>
 
+      <section className={card}>
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <div className="text-[10px] font-black uppercase tracking-[0.16em] text-amber-600 dark:text-amber-400">Palmarés</div>
+            <h3 className="text-xl font-black">Conquistas</h3>
+          </div>
+          <span className="text-xs text-muted-foreground">{trophies.length} {trophies.length === 1 ? "conquista" : "conquistas"}</span>
+        </div>
         {trophies.length ? (
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {trophies.map((t) => {
               const trophyTeam = t.clubId ? state.teams[t.clubId] as Team | undefined : undefined;
               return (
-                <div
-                  key={t.key}
-                  className={`relative overflow-hidden rounded-xl border p-4 text-center ${
-                    t.kind === "league"
-                      ? "border-yellow-500/40 bg-yellow-500/10"
-                      : t.kind === "cup"
-                        ? "border-slate-400/50 bg-slate-400/10"
-                        : "border-primary/30 bg-primary/10"
-                  }`}
-                >
-                  <div className="text-5xl leading-none">{t.icon}</div>
-                  <div className="mt-2 font-black">{t.title}</div>
+                <article key={t.key} className={`relative flex min-h-40 flex-col items-center justify-center overflow-hidden rounded-xl border p-4 text-center shadow-sm ${t.kind === "league" ? "border-yellow-500/50 bg-gradient-to-b from-yellow-500/15 to-yellow-500/[0.03]" : t.kind === "cup" ? "border-slate-400/60 bg-gradient-to-b from-slate-300/15 to-slate-500/[0.03]" : "border-primary/30 bg-gradient-to-b from-primary/10 to-transparent"}`}>
+                  <div className="text-6xl leading-none drop-shadow-sm">{t.icon}</div>
+                  <div className="mt-3 font-black">{t.title}</div>
                   <div className="mt-1 text-xs font-semibold text-muted-foreground">{t.season}</div>
-                  <div className="mt-2 flex items-center justify-center gap-2 text-sm font-semibold">
-                    {trophyTeam ? <TeamBadge team={trophyTeam} size={24} /> : null}
-                    <span>{t.club}</span>
+                  <div className="mt-2 flex items-center justify-center gap-2 text-sm font-semibold">{trophyTeam ? <TeamBadge team={trophyTeam} size={26} /> : null}<span>{t.club}</span></div>
+                </article>
+              );
+            })}
+          </div>
+        ) : <div className="rounded-lg border border-dashed border-border p-6 text-center text-sm text-muted-foreground">Ainda não há conquistas registadas. A vitrina aguarda o primeiro título. 🏆</div>}
+      </section>
+
+      <section className={card}>
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <div className="text-[10px] font-black uppercase tracking-[0.16em] text-primary">Evolução</div>
+            <h3 className="text-xl font-black">Linha temporal da carreira</h3>
+          </div>
+          <span className="text-xs text-muted-foreground">Da primeira à última época</span>
+        </div>
+        {chronological.length ? (
+          <ol className="relative ml-2 space-y-0 border-l-2 border-primary/20 pl-5">
+            {chronological.map((h, index) => {
+              const seasonTrophies = trophies.filter((t) => t.season === h.season && (t.clubId === h.clubId || t.club === h.club));
+              const team = h.clubId ? state.teams[h.clubId] as Team | undefined : undefined;
+              return (
+                <li key={`${h.season}-${h.clubId ?? h.club}-${index}`} className="relative pb-5 last:pb-0">
+                  <span className="absolute -left-[1.63rem] top-1.5 h-3 w-3 rounded-full border-2 border-primary bg-card" />
+                  <div className="rounded-lg border border-border bg-background/40 p-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono-num text-sm font-black">{h.season}</span>
+                      <span className="rounded-md bg-secondary px-2 py-1 text-[10px] font-bold">{divisionLabel(h.division)}</span>
+                    </div>
+                    <div className="mt-2 flex min-w-0 items-center gap-2">
+                      {team ? <TeamBadge team={team} size={28} /> : null}
+                      <span className="truncate text-sm font-bold">{h.club}</span>
+                      <span className="ml-auto shrink-0 text-sm font-black">{h.position}.º</span>
+                    </div>
+                    <div className="mt-1 text-xs text-muted-foreground">{h.points} pts{h.note ? ` · ${h.note}` : ""}</div>
+                    {seasonTrophies.length > 0 && <div className="mt-2 flex flex-wrap gap-1.5">{seasonTrophies.map((t) => <span key={t.key} className="inline-flex items-center gap-1 rounded-md border border-amber-500/25 bg-amber-500/10 px-2 py-1 text-[10px] font-semibold"><span>{t.icon}</span>{t.title}</span>)}</div>}
                   </div>
-                </div>
-              );            })}
-          </div>
-        ) : (
-          <div className="mt-4 rounded-md border border-dashed border-border p-5 text-center text-sm text-muted-foreground">
-            Ainda não conquistaste troféus. A tua vitrina está à espera do primeiro título. 🏆
-          </div>
-        )}
-      </div>
+                </li>
+              );
+            })}
+          </ol>
+        ) : <p className="text-sm text-muted-foreground">A linha temporal ficará disponível após a primeira época concluída.</p>}
+      </section>
 
-      <div className={`${card} grid gap-3 sm:grid-cols-3`}>
-        <div className="rounded-md border border-border bg-card p-3 text-center">
-          <div className="text-xs uppercase text-muted-foreground">Total de troféus</div>
-          <div className="mt-1 text-2xl font-black text-primary">{trophies.length}</div>
+      <section className={card}>
+        <div className="mb-3">
+          <div className="text-[10px] font-black uppercase tracking-[0.16em] text-primary">Arquivo</div>
+          <h3 className="text-xl font-black">Histórico de épocas</h3>
         </div>
-        <div className="rounded-md border border-border bg-card p-3 text-center">
-          <div className="text-xs uppercase text-muted-foreground">Épocas disputadas</div>
-          <div className="mt-1 text-2xl font-black">{history.length}</div>
-        </div>
-        <div className="rounded-md border border-border bg-card p-3 text-center">
-          <div className="text-xs uppercase text-muted-foreground">Maior sucesso</div>
-          <div className="mt-1 flex items-center justify-center gap-2 text-sm font-bold">
-            {mostSuccessfulClub?.clubId && state.teams[mostSuccessfulClub.clubId] ? (
-              <TeamBadge team={state.teams[mostSuccessfulClub.clubId] as Team} size={24} />
-            ) : null}
-            <span>{mostSuccessfulClub?.club ?? "—"}</span>
-          </div>
-          {mostSuccessfulClub && (
-            <div className="mt-1 text-xs text-muted-foreground">
-              {mostSuccessfulClub.trophies} {mostSuccessfulClub.trophies === 1 ? "troféu" : "troféus"}
+        {history.length ? (
+          <>
+            <div className="hidden overflow-x-auto sm:block">
+              <table className="w-full min-w-[620px] text-sm">
+                <thead className="text-left text-[10px] uppercase tracking-wide text-muted-foreground"><tr><th className="py-2 pr-3">Época</th><th className="pr-3">Clube</th><th className="pr-3">Divisão</th><th className="pr-3 text-right">Class.</th><th className="pr-3 text-right">Pts</th><th>Nota</th></tr></thead>
+                <tbody>{[...chronological].reverse().map((h, index) => {
+                  const team = h.clubId ? state.teams[h.clubId] as Team | undefined : undefined;
+                  return <tr key={`${h.season}-${index}`} className="border-t border-border"><td className="py-2 pr-3 font-mono-num whitespace-nowrap">{h.season}</td><td className="pr-3"><span className="inline-flex items-center gap-2 font-semibold">{team ? <TeamBadge team={team} size={21} /> : null}<span className="max-w-48 truncate">{h.club}</span></span></td><td className="pr-3 whitespace-nowrap">{divisionLabel(h.division)}</td><td className="pr-3 text-right font-mono-num font-bold">{h.position}.º</td><td className="pr-3 text-right font-mono-num">{h.points}</td><td className="text-xs text-muted-foreground">{h.note || "—"}</td></tr>;
+                })}</tbody>
+              </table>
             </div>
-          )}
+            <div className="space-y-2 sm:hidden">
+              {[...chronological].reverse().map((h, index) => {
+                const team = h.clubId ? state.teams[h.clubId] as Team | undefined : undefined;
+                return <article key={`${h.season}-mobile-${index}`} className="rounded-lg border border-border bg-background/40 p-3"><div className="flex items-center justify-between gap-2"><span className="font-mono-num text-sm font-black">{h.season}</span><span className="text-xs text-muted-foreground">{divisionLabel(h.division)}</span></div><div className="mt-2 flex items-center gap-2">{team ? <TeamBadge team={team} size={24} /> : null}<span className="min-w-0 flex-1 truncate text-sm font-bold">{h.club}</span><span className="font-mono-num text-sm font-black">{h.position}.º</span></div><div className="mt-1 flex justify-between gap-2 text-xs text-muted-foreground"><span>{h.points} pontos</span><span className="truncate text-right">{h.note || "—"}</span></div></article>;
+              })}
+            </div>
+          </>
+        ) : <p className="text-sm text-muted-foreground">Ainda não terminaste nenhuma época.</p>}
+      </section>
+      {mostSuccessfulClub && history.length > 1 && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-card px-3 py-2 text-xs">
+          <span className="text-muted-foreground">Clube com mais conquistas na carreira</span>
+          <span className="inline-flex items-center gap-2 font-bold">{mostSuccessfulClub.clubId && state.teams[mostSuccessfulClub.clubId] ? <TeamBadge team={state.teams[mostSuccessfulClub.clubId] as Team} size={20} /> : null}{mostSuccessfulClub.club} · {mostSuccessfulClub.trophies} {mostSuccessfulClub.trophies === 1 ? "conquista" : "conquistas"}</span>
         </div>
-      </div>
-
-      <div className={card}>
-        <div className="mb-3 font-semibold">Histórico de épocas</div>
-        <table className="w-full text-sm">
-          <thead className="text-left text-xs text-muted-foreground">
-            <tr><th>Época</th><th>Clube</th><th>Divisão</th><th>Posição</th><th>Pts</th><th>Nota</th></tr>
-          </thead>
-          <tbody>
-            {history.map((h, i) => (
-              <tr key={i} className="border-t border-border">
-                <td className="py-1.5">{h.season}</td>
-                <td>
-                  <span className="inline-flex items-center gap-2 font-semibold">
-                    {h.clubId && state.teams[h.clubId] ? <TeamBadge team={state.teams[h.clubId] as Team} size={22} /> : null}
-                    {h.club ?? "—"}
-                  </span>
-                </td>
-                <td>{h.division}</td>
-                <td>{h.position}.º</td>
-                <td>{h.points}</td>
-                <td>{h.note}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      )}
     </div>
   );
 }
