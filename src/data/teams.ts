@@ -6208,5 +6208,40 @@ export const TEAMS: TeamSeed[] = [{
       { "name": "Sandro Lima", "position": "AV", "nationality": "BRA" },
       { "name": "Arayik Eloyan", "position": "AV", "nationality": "ARM" }
     ]
+  },
+  {
+    "id": 402,
+    "name": "Sporting Clube de Portugal",
+    "country": "POR",
+    "stadium": "Estádio José Alvalade",
+    "city": "Lisbon",
+    "capacity": 52000,
+    "founded": 1906,
+    "rating": 78,
+    "badge": "",
+    "primaryColor": "#186239",
+    "secondaryColor": "#FFFFFF",
+    "players": [
+      { "name": "Rui Silva", "position": "GR", "nationality": "POR" },
+      { "name": "Kaique", "position": "GR", "nationality": "BRA" },
+      { "name": "Maximiliano Araújo", "position": "DEF", "nationality": "URU" },
+      { "name": "Gonçalo Inácio", "position": "DEF", "nationality": "POR" },
+      { "name": "Zeno Debast", "position": "DEF", "nationality": "BEL" },
+      { "name": "Geny", "position": "DEF", "nationality": "MOZ" },
+      { "name": "Iván Fresneda", "position": "DEF", "nationality": "ESP" },
+      { "name": "Eduardo Quaresma", "position": "DEF", "nationality": "POR" },
+      { "name": "Rodrigo Zalazar", "position": "MED", "nationality": "URU" },
+      { "name": "Sergi Altimira", "position": "MED", "nationality": "ESP" },
+      { "name": "Issa Doumbia", "position": "MED", "nationality": "ITA" },
+      { "name": "João Simões", "position": "MED", "nationality": "POR" },
+      { "name": "Silas Andersen", "position": "MED", "nationality": "DEN" },
+      { "name": "Nuno Santos", "position": "MED", "nationality": "POR" },
+      { "name": "Luis Suárez", "position": "AV", "nationality": "COL" },
+      { "name": "Fotis Ioannidis", "position": "AV", "nationality": "GRE" },
+      { "name": "Luís Guilherme", "position": "AV", "nationality": "BRA" },
+      { "name": "Nestory Irankunda", "position": "AV", "nationality": "AUS" },
+      { "name": "Flávio Gonçalves", "position": "AV", "nationality": "POR" },
+      { "name": "Jesse Derry", "position": "AV", "nationality": "ENG" }
+    ]
   }
 ];
