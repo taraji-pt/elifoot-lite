@@ -339,7 +339,7 @@ function Editor() {
                 </div>
               </details>
 
-              <details className={`${card} editor-collapsible`} open>
+              <details className={`${card} editor-collapsible`}>
                 <summary>
                   <span className="min-w-0"><span className="block text-base font-bold">Plantel ({selected.players?.length ?? 0})</span><span className="mt-0.5 block text-xs text-muted-foreground">Os jogadores do plantel são definidos aqui. O jogo não gera jogadores automaticamente.</span></span>
                   <span className="editor-chevron text-lg" aria-hidden="true">⌄</span>
@@ -354,14 +354,11 @@ function Editor() {
                 <div className="editor-table-scroll">
                   <table className="editor-player-table">
                     <thead><tr>
-                      {([
-                        ["name", "Jogador"],
-                        ["position", "Posição"],
-                        ["nationality", "Nacionalidade"],
-                        ["rating", "Rating"],
-                      ] as const).map(([key, label]) => (
-                        <th key={key}><button type="button" onClick={() => togglePlayerSort(key)}>{label} {playerSort === key ? (playerSortDirection === "asc" ? "↑" : "↓") : "↕"}</button></th>
-                      ))}
+                      <th><button type="button" onClick={() => togglePlayerSort("name")}>Jogador {playerSort === "name" ? (playerSortDirection === "asc" ? "↑" : "↓") : "↕"}</button></th>
+                      <th><button type="button" onClick={() => togglePlayerSort("position")}>Posição {playerSort === "position" ? (playerSortDirection === "asc" ? "↑" : "↓") : "↕"}</button></th>
+                      <th className="w-10 text-center"> </th>
+                      <th><button type="button" onClick={() => togglePlayerSort("nationality")}>Nacionalidade {playerSort === "nationality" ? (playerSortDirection === "asc" ? "↑" : "↓") : "↕"}</button></th>
+                      <th><button type="button" onClick={() => togglePlayerSort("rating")}>Rating {playerSort === "rating" ? (playerSortDirection === "asc" ? "↑" : "↓") : "↕"}</button></th>
                       <th aria-label="Acções" />
                     </tr></thead>
                     <tbody>
@@ -392,6 +389,7 @@ function Editor() {
                         ))}
                       </select>
                       </td>
+                      <td className="text-center"><Flag code={p.nationality} /></td>
                       <td><select
                         className={`${input} player-nationality-select w-40`}
                         value={p.nationality}
@@ -416,7 +414,7 @@ function Editor() {
                           updatePlayers(next);
                         }} />
                       </label></td>
-                      <td><div className="flex items-center justify-end gap-2"><Flag code={p.nationality} /><button
+                      <td><div className="flex items-center justify-end gap-2"><button
                         className={btn2}
                         onClick={() => updatePlayers((selected.players ?? []).filter((_, j) => j !== i))}
                       >
