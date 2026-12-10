@@ -1459,14 +1459,15 @@ function Match({ state, onPlayerClick }: { state: GameState; onPlayerClick: (pla
     const ok = availableCount === 11;
     return (
       <div className="relative isolate overflow-hidden rounded-2xl border border-white/15 bg-[#10251B] p-3 text-center shadow-2xl sm:p-5 lg:p-7">
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background: `linear-gradient(90deg, ${home.primaryColor} 0%, ${home.primaryColor} 18%, #10251B 50%, ${away.primaryColor} 82%, ${away.primaryColor} 100%)`,
-          }}
-          aria-hidden="true"
-        />
-        <div className="relative z-10">
+        <div className="relative z-10 -mx-3 -mt-3 px-3 pt-3 sm:-mx-5 sm:-mt-5 sm:px-5 sm:pt-5 lg:-mx-7 lg:-mt-7 lg:px-7 lg:pt-7">
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background: `linear-gradient(90deg, ${home.primaryColor} 0%, ${home.primaryColor} 18%, #10251B 50%, ${away.primaryColor} 82%, ${away.primaryColor} 100%)`,
+            }}
+            aria-hidden="true"
+          />
+          <div className="relative"> 
           <div className="mx-auto flex flex-col items-center gap-1 text-white/65">
             <MatchStadium team={home} imageSrc={stadiumImageSrc({ ...home, stadiumImage: homeStadiumImage })} onClick={() => setStadiumOpen(true)} showBackdrop={false} />
             <div className="text-[10px] font-black uppercase tracking-[0.2em] text-white/45">
@@ -1494,9 +1495,12 @@ function Match({ state, onPlayerClick }: { state: GameState; onPlayerClick: (pla
               <MatchTeam team={away} side="away" size={68} />
             </div>
           </div>
+          </div>
+        </div>
 
-          <StartingLineups home={home} away={away} state={state} onPlayerClick={onPlayerClick} />
+        <StartingLineups home={home} away={away} state={state} onPlayerClick={onPlayerClick} />
 
+        <div className="relative z-10">
           {!ok && <p className="mb-3 mt-4 rounded-lg border border-red-400/30 bg-red-500/10 px-3 py-2 text-sm text-red-200">Precisas de 11 jogadores disponíveis no onze. Jogadores expulsos ficam fora do próximo jogo, seja Liga ou Taça.</p>}
           <div className="mt-6 flex flex-wrap justify-center gap-2.5">
             <button className="min-w-40 rounded-lg bg-[#E2D52B] px-6 py-3 text-sm font-black text-[#17251A] shadow-lg transition-transform hover:-translate-y-0.5 hover:bg-[#F0E34A] hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-40" disabled={!ok} onClick={startMatch}>Jogar jogo</button>
