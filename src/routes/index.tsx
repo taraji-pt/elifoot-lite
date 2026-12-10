@@ -2534,7 +2534,7 @@ function History({ state }: { state: GameState }) {
       return {
         key: `division-${division}`,
         label: `Div. ${division}`,
-        tone: ["gold", "silver", "bronze", "blue"][index],
+        tone: ["gold", "silver", "bronze", "blue"][index] ?? "gold",
         entries: chronological.filter((item) => item.division === division && item.position === 1),
       };
     }),
