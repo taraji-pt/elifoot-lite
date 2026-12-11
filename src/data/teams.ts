@@ -7095,7 +7095,8 @@ export const TEAMS: TeamSeed[] = [{
   "rating": 60,
   "capacity": 8000,
   "founded": 2020,
-  "badge": "",
+  "badge": "/assets/badges/club_413.png",
+  "stadiumImage": "/assets/stadiums/lion-city-sailors.jpg",
   "primaryColor": "#FFFFFF",
   "secondaryColor": "#0052D5",
   "players": [
@@ -7210,7 +7211,8 @@ export const TEAMS: TeamSeed[] = [{
   "rating": 42,
   "capacity": 5200,
   "founded": 1945,
-  "badge": "",
+  "badge": "/assets/badges/club_414.png",
+  "stadiumImage": "/assets/stadiums/tampines-rovers.jpg",
   "primaryColor": "#FFF600",
   "secondaryColor": "#101010",
   "players": [
