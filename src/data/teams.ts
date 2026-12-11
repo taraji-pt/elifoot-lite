@@ -7318,4 +7318,235 @@ export const TEAMS: TeamSeed[] = [{
     }
   ]
 }
+,
+{
+  "id": 415,
+  "name": "Celtic FC",
+  "country": "SCO",
+  "stadium": "Celtic Park",
+  "city": "Glasgow",
+  "rating": 72,
+  "capacity": 60363,
+  "founded": 1888,
+  "badge": "",
+  "primaryColor": "#08A429",
+  "secondaryColor": "#FFFFFF",
+  "players": [
+    {
+      "name": "Sam Johnstone",
+      "position": "GR",
+      "nationality": "ENG"
+    },
+    {
+      "name": "Viljami Sinisalo",
+      "position": "GR",
+      "nationality": "FIN"
+    },
+    {
+      "name": "Cameron Carter-Vickers",
+      "position": "DEF",
+      "nationality": "USA"
+    },
+    {
+      "name": "Kieran Tierney",
+      "position": "DEF",
+      "nationality": "SCO"
+    },
+    {
+      "name": "Alistair Johnston",
+      "position": "DEF",
+      "nationality": "CAN"
+    },
+    {
+      "name": "Jordan Lotomba",
+      "position": "DEF",
+      "nationality": "SUI"
+    },
+    {
+      "name": "Liam Scales",
+      "position": "DEF",
+      "nationality": "IRL"
+    },
+    {
+      "name": "Auston Trusty",
+      "position": "DEF",
+      "nationality": "USA"
+    },
+    {
+      "name": "Mika Baur",
+      "position": "MED",
+      "nationality": "GER"
+    },
+    {
+      "name": "Benjamin Nygren",
+      "position": "MED",
+      "nationality": "SWE"
+    },
+    {
+      "name": "Callum McGregor",
+      "position": "MED",
+      "nationality": "SCO"
+    },
+    {
+      "name": "Oliver Sørensen",
+      "position": "MED",
+      "nationality": "DEN"
+    },
+    {
+      "name": "Alex Oxlade-Chamberlain",
+      "position": "MED",
+      "nationality": "ENG"
+    },
+    {
+      "name": "Luke McCowan",
+      "position": "MED",
+      "nationality": "SCO"
+    },
+    {
+      "name": "Jota",
+      "position": "AV",
+      "nationality": "POR"
+    },
+    {
+      "name": "Kasper Høgh",
+      "position": "AV",
+      "nationality": "DEN"
+    },
+    {
+      "name": "Camilo Durán",
+      "position": "AV",
+      "nationality": "COL"
+    },
+    {
+      "name": "Haissem Hassan",
+      "position": "AV",
+      "nationality": "EGY"
+    },
+    {
+      "name": "Sebastian Tounekti",
+      "position": "AV",
+      "nationality": "TUN"
+    },
+    {
+      "name": "Yang Hyunjun",
+      "position": "AV",
+      "nationality": "KOR"
+    }
+  ]
+},
+{
+  "id": 416,
+  "name": "Heart of Midlothian",
+  "country": "SCO",
+  "stadium": "Tynecastle Park",
+  "city": "Edinburgh",
+  "rating": 65,
+  "capacity": 20099,
+  "founded": 1874,
+  "badge": "",
+  "primaryColor": "#4A1829",
+  "secondaryColor": "#FFFFFF",
+  "players": [
+    {
+      "name": "Beau Reus",
+      "position": "GR",
+      "nationality": "NED"
+    },
+    {
+      "name": "Zander Clark",
+      "position": "GR",
+      "nationality": "SCO"
+    },
+    {
+      "name": "Craig Halkett",
+      "position": "DEF",
+      "nationality": "SCO"
+    },
+    {
+      "name": "Oisin McEntee",
+      "position": "DEF",
+      "nationality": "IRL"
+    },
+    {
+      "name": "Harry Milne",
+      "position": "DEF",
+      "nationality": "SCO"
+    },
+    {
+      "name": "Jordi Altena",
+      "position": "DEF",
+      "nationality": "NED"
+    },
+    {
+      "name": "Stuart Findlay",
+      "position": "DEF",
+      "nationality": "SCO"
+    },
+    {
+      "name": "Malachi Fagan-Walcott",
+      "position": "DEF",
+      "nationality": "ENG"
+    },
+    {
+      "name": "Josh McPake",
+      "position": "MED",
+      "nationality": "SCO"
+    },
+    {
+      "name": "Eduardo Ageu",
+      "position": "MED",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Tom Renaud",
+      "position": "MED",
+      "nationality": "FRA"
+    },
+    {
+      "name": "Blair Spittal",
+      "position": "MED",
+      "nationality": "SCO"
+    },
+    {
+      "name": "Tómas Bent Magnússon",
+      "position": "MED",
+      "nationality": "ISL"
+    },
+    {
+      "name": "Finlay Pollock",
+      "position": "MED",
+      "nationality": "SCO"
+    },
+    {
+      "name": "Cláudio Braga",
+      "position": "AV",
+      "nationality": "POR"
+    },
+    {
+      "name": "Calvin Miller",
+      "position": "AV",
+      "nationality": "SCO"
+    },
+    {
+      "name": "Sabah Kerjota",
+      "position": "AV",
+      "nationality": "ALB"
+    },
+    {
+      "name": "James Wilson",
+      "position": "AV",
+      "nationality": "SCO"
+    },
+    {
+      "name": "Rogers Mato",
+      "position": "AV",
+      "nationality": "UGA"
+    },
+    {
+      "name": "Sabri Guendouz",
+      "position": "AV",
+      "nationality": "FRA"
+    }
+  ]
+}
 ];
