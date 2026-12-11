@@ -7085,5 +7085,235 @@ export const TEAMS: TeamSeed[] = [{
         "nationality": "FIN"
       }
     ]
-  }
+  },
+{
+  "id": 413,
+  "name": "Lion City Sailors FC",
+  "country": "SGP",
+  "stadium": "Jalan Besar Stadium",
+  "city": "Bishan",
+  "rating": 60,
+  "capacity": 8000,
+  "founded": 2020,
+  "badge": "",
+  "primaryColor": "#FFFFFF",
+  "secondaryColor": "#0052D5",
+  "players": [
+    {
+      "name": "Victor Aznar",
+      "position": "GR",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Ivan Sušak",
+      "position": "GR",
+      "nationality": "CRO"
+    },
+    {
+      "name": "Toni Datković",
+      "position": "DEF",
+      "nationality": "CRO"
+    },
+    {
+      "name": "Hugo Gomes",
+      "position": "DEF",
+      "nationality": "BRA"
+    },
+    {
+      "name": "Bailey Wright",
+      "position": "DEF",
+      "nationality": "AUS"
+    },
+    {
+      "name": "Ryhan Stewart",
+      "position": "DEF",
+      "nationality": "SGP"
+    },
+    {
+      "name": "Jorge Karseladze",
+      "position": "DEF",
+      "nationality": "GEO"
+    },
+    {
+      "name": "Diogo Costa",
+      "position": "DEF",
+      "nationality": "POR"
+    },
+    {
+      "name": "Bart Ramselaar",
+      "position": "MED",
+      "nationality": "NED"
+    },
+    {
+      "name": "Giovanni Haag",
+      "position": "MED",
+      "nationality": "FRA"
+    },
+    {
+      "name": "Tsiy-William Ndenge",
+      "position": "MED",
+      "nationality": "CMR"
+    },
+    {
+      "name": "Kyoga Nakamura",
+      "position": "MED",
+      "nationality": "SGP"
+    },
+    {
+      "name": "Song Ui-Young",
+      "position": "MED",
+      "nationality": "SGP"
+    },
+    {
+      "name": "Hariss Harun",
+      "position": "MED",
+      "nationality": "SGP"
+    },
+    {
+      "name": "Lennart Thy",
+      "position": "AV",
+      "nationality": "GER"
+    },
+    {
+      "name": "Matthias Phaëton",
+      "position": "AV",
+      "nationality": "GLP"
+    },
+    {
+      "name": "Antonio Mance",
+      "position": "AV",
+      "nationality": "CRO"
+    },
+    {
+      "name": "Bobby Adekanye",
+      "position": "AV",
+      "nationality": "NED"
+    },
+    {
+      "name": "Ilhan Fandi",
+      "position": "AV",
+      "nationality": "SGP"
+    },
+    {
+      "name": "Shawal Anuar",
+      "position": "AV",
+      "nationality": "SGP"
+    }
+  ]
+},
+{
+  "id": 414,
+  "name": "Tampines Rovers FC",
+  "country": "SGP",
+  "stadium": "Our Tampines Hub",
+  "city": "Tampines",
+  "rating": 42,
+  "capacity": 5200,
+  "founded": 1945,
+  "badge": "",
+  "primaryColor": "#FFF600",
+  "secondaryColor": "#101010",
+  "players": [
+    {
+      "name": "Syazwan Buhari",
+      "position": "GR",
+      "nationality": "SGP"
+    },
+    {
+      "name": "Zharfan Rohaizad",
+      "position": "GR",
+      "nationality": "SGP"
+    },
+    {
+      "name": "Irfan Fandi",
+      "position": "DEF",
+      "nationality": "SGP"
+    },
+    {
+      "name": "Dylan Fox",
+      "position": "DEF",
+      "nationality": "AUS"
+    },
+    {
+      "name": "Seiga Sumi",
+      "position": "DEF",
+      "nationality": "JPN"
+    },
+    {
+      "name": "Amirul Adli",
+      "position": "DEF",
+      "nationality": "SGP"
+    },
+    {
+      "name": "Irfan Najeeb",
+      "position": "DEF",
+      "nationality": "SGP"
+    },
+    {
+      "name": "Jacob Mahler",
+      "position": "DEF",
+      "nationality": "SGP"
+    },
+    {
+      "name": "Koya Kazama",
+      "position": "MED",
+      "nationality": "JPN"
+    },
+    {
+      "name": "Shodai Yokoyama",
+      "position": "MED",
+      "nationality": "JPN"
+    },
+    {
+      "name": "Shah Shahiran",
+      "position": "MED",
+      "nationality": "SGP"
+    },
+    {
+      "name": "Ong Yu En",
+      "position": "MED",
+      "nationality": "SGP"
+    },
+    {
+      "name": "Iman Hakim Ibrahim",
+      "position": "MED",
+      "nationality": "SGP"
+    },
+    {
+      "name": "Aaryan Ishmael",
+      "position": "MED",
+      "nationality": "SGP"
+    },
+    {
+      "name": "Hide Higashikawa",
+      "position": "AV",
+      "nationality": "JPN"
+    },
+    {
+      "name": "Yuki Kobayashi",
+      "position": "AV",
+      "nationality": "JPN"
+    },
+    {
+      "name": "Faris Ramli",
+      "position": "AV",
+      "nationality": "SGP"
+    },
+    {
+      "name": "Yuma Kimura",
+      "position": "AV",
+      "nationality": "JPN"
+    },
+    {
+      "name": "Naufal Mohamad",
+      "position": "AV",
+      "nationality": "SGP"
+    },
+    {
+      "name": "Rasul Ramli",
+      "position": "AV",
+      "nationality": "SGP"
+    }
+  ]
+}
 ];
