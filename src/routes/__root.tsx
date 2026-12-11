@@ -98,7 +98,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: `${import.meta.env.BASE_URL}tt-foot-icon.png`, type: "image/png", sizes: "512x512" },
+      { rel: "icon", href: `${import.meta.env.BASE_URL}tt-foot-icon.png`, type: "image/png", sizes: "192x192" },
       { rel: "apple-touch-icon", href: `${import.meta.env.BASE_URL}tt-foot-icon.png`, sizes: "512x512" },
       { rel: "manifest", href: `${import.meta.env.BASE_URL}manifest.webmanifest` },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -127,6 +127,13 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useEffect(() => {
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch((error) => {
+        console.error("TT Foot service worker registration failed", error);
+      });
+    }
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
