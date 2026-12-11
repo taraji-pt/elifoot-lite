@@ -19,7 +19,15 @@ export function defaultDatabase(): TeamSeed[] {
 
 export function loadDatabase(): TeamSeed[] {
   if (typeof window === "undefined") return defaultDatabase();
-  const raw = window.localStorage.getItem(KEY);
+  // O acesso ao armazenamento pode falhar em sessões privadas ou quando o
+  // navegador bloqueia storage. Nesse caso, iniciar com a base embutida é
+  // preferível a deixar a aplicação cair ao entrar no jogo.
+  let raw: string | null;
+  try {
+    raw = window.localStorage.getItem(KEY);
+  } catch {
+    return defaultDatabase();
+  }
   if (!raw) return defaultDatabase();
   try {
     const parsed = parseDatabase(raw);
