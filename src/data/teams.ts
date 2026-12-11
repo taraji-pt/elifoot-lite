@@ -6853,4 +6853,235 @@ export const TEAMS: TeamSeed[] = [{
       { "name": "Umut Nayir", "position": "AV", "nationality": "TUR" }
     ]
   }
+,
+  {
+    "id": 411,
+    "name": "Jagiellonia Białystok",
+    "country": "POL",
+    "stadium": "Stadion Miejski w Białymstoku",
+    "city": "Białystok",
+    "rating": 65,
+    "capacity": 22386,
+    "founded": 1920,
+    "badge": "",
+    "primaryColor": "#FFDE08",
+    "secondaryColor": "#080808",
+    "players": [
+      {
+        "name": "Sławomir Abramowicz",
+        "position": "GR",
+        "nationality": "POL"
+      },
+      {
+        "name": "Michał Perchel",
+        "position": "GR",
+        "nationality": "POL"
+      },
+      {
+        "name": "Bernardo Vital",
+        "position": "DEF",
+        "nationality": "POR"
+      },
+      {
+        "name": "Norbert Wojtuszek",
+        "position": "DEF",
+        "nationality": "POL"
+      },
+      {
+        "name": "Bartłomiej Wdowik",
+        "position": "DEF",
+        "nationality": "POL"
+      },
+      {
+        "name": "Rodrigo Conceição",
+        "position": "DEF",
+        "nationality": "POR"
+      },
+      {
+        "name": "Yuki Kobayashi",
+        "position": "DEF",
+        "nationality": "JPN"
+      },
+      {
+        "name": "Guilherme Montóia",
+        "position": "DEF",
+        "nationality": "POR"
+      },
+      {
+        "name": "Sergio Lozano",
+        "position": "MED",
+        "nationality": "ESP"
+      },
+      {
+        "name": "Hampus Finndell",
+        "position": "MED",
+        "nationality": "SWE"
+      },
+      {
+        "name": "Taras Romanczuk",
+        "position": "MED",
+        "nationality": "POL"
+      },
+      {
+        "name": "Kajetan Szmyt",
+        "position": "MED",
+        "nationality": "POL"
+      },
+      {
+        "name": "Anders Klynge",
+        "position": "MED",
+        "nationality": "DEN"
+      },
+      {
+        "name": "Jeremy Agbonifo",
+        "position": "MED",
+        "nationality": "SWE"
+      },
+      {
+        "name": "Jesús Imaz",
+        "position": "AV",
+        "nationality": "ESP"
+      },
+      {
+        "name": "Ousmane Sow",
+        "position": "AV",
+        "nationality": "SEN"
+      },
+      {
+        "name": "Nik Prelec",
+        "position": "AV",
+        "nationality": "SVN"
+      },
+      {
+        "name": "Kamil Jóźwiak",
+        "position": "AV",
+        "nationality": "POL"
+      },
+      {
+        "name": "Youssuf Sylla",
+        "position": "AV",
+        "nationality": "BEL"
+      },
+      {
+        "name": "Dimitris Rallis",
+        "position": "AV",
+        "nationality": "GRE"
+      }
+    ]
+  },
+  {
+    "id": 412,
+    "name": "Lech Poznań",
+    "country": "POL",
+    "stadium": "Poznań Stadium",
+    "city": "Poznań",
+    "rating": 66,
+    "capacity": 42837,
+    "founded": 1922,
+    "badge": "",
+    "primaryColor": "#316AB4",
+    "secondaryColor": "#FFFFFF",
+    "players": [
+      {
+        "name": "Mateusz Lis",
+        "position": "GR",
+        "nationality": "POL"
+      },
+      {
+        "name": "Adrian Kostrzewski",
+        "position": "GR",
+        "nationality": "POL"
+      },
+      {
+        "name": "Terry Yegbe",
+        "position": "DEF",
+        "nationality": "GHA"
+      },
+      {
+        "name": "Joel Pereira",
+        "position": "DEF",
+        "nationality": "POR"
+      },
+      {
+        "name": "Robert Gumny",
+        "position": "DEF",
+        "nationality": "POL"
+      },
+      {
+        "name": "Michał Gurgul",
+        "position": "DEF",
+        "nationality": "POL"
+      },
+      {
+        "name": "Mateusz Skrzypczak",
+        "position": "DEF",
+        "nationality": "POL"
+      },
+      {
+        "name": "João Moutinho",
+        "position": "DEF",
+        "nationality": "POR"
+      },
+      {
+        "name": "Patrik Wålemark",
+        "position": "MED",
+        "nationality": "SWE"
+      },
+      {
+        "name": "Gustav Berggren",
+        "position": "MED",
+        "nationality": "SWE"
+      },
+      {
+        "name": "Leo Bengtsson",
+        "position": "MED",
+        "nationality": "SWE"
+      },
+      {
+        "name": "Antoni Kozubal",
+        "position": "MED",
+        "nationality": "POL"
+      },
+      {
+        "name": "Radosław Murawski",
+        "position": "MED",
+        "nationality": "POL"
+      },
+      {
+        "name": "Filip Jagiełło",
+        "position": "MED",
+        "nationality": "POL"
+      },
+      {
+        "name": "Mikael Ishak",
+        "position": "AV",
+        "nationality": "SWE"
+      },
+      {
+        "name": "Allahyar Sayyadmanesh",
+        "position": "AV",
+        "nationality": "IRN"
+      },
+      {
+        "name": "Pablo Rodríguez",
+        "position": "AV",
+        "nationality": "ESP"
+      },
+      {
+        "name": "Luis Palma",
+        "position": "AV",
+        "nationality": "HON"
+      },
+      {
+        "name": "Ali Gholizadeh",
+        "position": "AV",
+        "nationality": "IRN"
+      },
+      {
+        "name": "Daniel Håkans",
+        "position": "AV",
+        "nationality": "FIN"
+      }
+    ]
+  }
 ];
