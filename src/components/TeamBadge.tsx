@@ -10,16 +10,18 @@ interface Props {
 /** Badge da equipa: usa a imagem em team.badge; se não existir, gera um escudo com as cores. */
 export function TeamBadge({ team, size = 32, className = "" }: Props) {
   const [failed, setFailed] = useState(false);
-  const showImage = Boolean(team.badge) && !failed;
-  const badgeSrc = team.badge
-    ? `${import.meta.env.BASE_URL}${team.badge.replace(/^\/+/, "")}`
+  const badge = typeof team.badge === "string" ? team.badge : "";
+  const teamName = typeof team.name === "string" ? team.name : "";
+  const showImage = Boolean(badge) && !failed;
+  const badgeSrc = badge
+    ? `${import.meta.env.BASE_URL}${badge.replace(/^\/+/, "")}`
     : "";
 
   if (showImage) {
     return (
       <img
         src={badgeSrc}
-        alt={team.name}
+        alt={teamName}
         width={size}
         height={size}
         onError={() => setFailed(true)}
@@ -42,9 +44,9 @@ export function TeamBadge({ team, size = 32, className = "" }: Props) {
         border: `1px solid ${team.secondaryColor}`,
         letterSpacing: "0.02em",
       }}
-      aria-label={team.name}
+      aria-label={teamName}
     >
-      {team.name.replace(/[^A-Za-zÀ-ÿ ]/g, "").split(" ").filter(Boolean).map((w) => w[0]).join("").slice(0, 3).toUpperCase()}
+      {teamName.replace(/[^A-Za-zÀ-ÿ ]/g, "").split(" ").filter(Boolean).map((w) => w[0]).join("").slice(0, 3).toUpperCase() || "?"}
     </span>
   );
 }
