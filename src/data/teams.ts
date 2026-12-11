@@ -6256,7 +6256,8 @@ export const TEAMS: TeamSeed[] = [{
     "rating": 62,
     "capacity": 12000,
     "founded": 2009,
-    "badge": "",
+    "badge": "/assets/badges/club_403.png",
+    "stadiumImage": "/assets/stadiums/torreense.jpg",
     "primaryColor": "#E60000",
     "secondaryColor": "#FFFFFF",
     "players": [
@@ -6371,7 +6372,8 @@ export const TEAMS: TeamSeed[] = [{
     "rating": 79,
     "capacity": 68100,
     "founded": 1904,
-    "badge": "",
+    "badge": "/assets/badges/club_404.png",
+    "stadiumImage": "/assets/stadiums/sl-benfica.jpg",
     "primaryColor": "#CD1018",
     "secondaryColor": "#FFFFFF",
     "players": [
@@ -6486,7 +6488,8 @@ export const TEAMS: TeamSeed[] = [{
     "rating": 80,
     "capacity": 50033,
     "founded": 1893,
-    "badge": "",
+    "badge": "/assets/badges/club_405.png",
+    "stadiumImage": "/assets/stadiums/fc-porto.jpg",
     "primaryColor": "#FFFFFF",
     "secondaryColor": "#20397B",
     "players": [
@@ -6601,7 +6604,8 @@ export const TEAMS: TeamSeed[] = [{
     "rating": 75,
     "capacity": 30286,
     "founded": 1921,
-    "badge": "",
+    "badge": "/assets/badges/club_406.png",
+    "stadiumImage": "/assets/stadiums/sc-braga.jpg",
     "primaryColor": "#CD1018",
     "secondaryColor": "#FFFFFF",
     "players": [
