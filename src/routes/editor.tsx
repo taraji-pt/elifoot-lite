@@ -78,8 +78,15 @@ function Editor() {
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return teams
-      .filter((t) => !q || t.name.toLowerCase().includes(q) || t.country.toLowerCase().includes(q))
-      .sort((a, b) => a.country.localeCompare(b.country) || b.rating - a.rating);
+      .filter((team) => {
+        const name = String(team.name ?? "");
+        const country = String(team.country ?? "POR");
+        return !q || name.toLowerCase().includes(q) || country.toLowerCase().includes(q);
+      })
+      .sort((a, b) =>
+        String(a.country ?? "POR").localeCompare(String(b.country ?? "POR")) ||
+        (Number(b.rating) || 0) - (Number(a.rating) || 0),
+      );
   }, [teams, search]);
 
   const update = (patch: Partial<TeamSeed>) => {
@@ -142,9 +149,9 @@ function Editor() {
     .map((player, originalIndex) => ({ player, originalIndex }))
     .sort((a, b) => {
       let comparison = 0;
-      if (playerSort === "name") comparison = a.player.name.localeCompare(b.player.name, "pt");
+      if (playerSort === "name") comparison = String(a.player.name ?? "").localeCompare(String(b.player.name ?? ""), "pt");
       else if (playerSort === "position") comparison = POSITIONS.indexOf(a.player.position) - POSITIONS.indexOf(b.player.position);
-      else if (playerSort === "nationality") comparison = (COUNTRIES[a.player.nationality]?.name ?? a.player.nationality).localeCompare(COUNTRIES[b.player.nationality]?.name ?? b.player.nationality, "pt");
+      else if (playerSort === "nationality") comparison = String(COUNTRIES[a.player.nationality]?.name ?? a.player.nationality ?? "").localeCompare(String(COUNTRIES[b.player.nationality]?.name ?? b.player.nationality ?? ""), "pt");
       else comparison = (a.player.rating ?? -1) - (b.player.rating ?? -1);
       if (comparison === 0) comparison = a.originalIndex - b.originalIndex;
       return playerSortDirection === "asc" ? comparison : -comparison;
