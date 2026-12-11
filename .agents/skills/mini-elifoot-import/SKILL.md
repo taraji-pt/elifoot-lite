@@ -86,6 +86,16 @@ Aplicar as regras de [club-data-rules.md](references/club-data-rules.md). O resu
 7. Construir jogadores como objectos `PlayerSeed` com `name`, `position`, `nationality`; nunca como tuplos/listas.
 8. Não introduzir arrays aninhados dentro de `TEAMS`. Cada clube tem de ser um objecto de topo no array.
 
+**Validação obrigatória da estrutura de `TEAMS` (não basta contar IDs):**
+
+- Tratar `TEAMS` como um único array de primeiro nível: cada elemento directo tem de ser um objecto `TeamSeed`.
+- Confirmar que a transição entre clubes mantém a forma `},` seguida do próximo objecto `{`; nunca deixar uma vírgula seguida de `[` entre dois clubes.
+- Verificar explicitamente o início e o fecho do array e dos objectos. Um `[` excedentário pode criar um array aninhado e fazer com que os clubes seguintes deixem de ser elementos directos de `TEAMS`, mesmo que os seus IDs e dados continuem visíveis no ficheiro.
+- Não validar a estrutura apenas com expressões regulares, contagem de IDs ou inspecção visual de um excerto. Usar o parser/AST TypeScript disponível no projecto (ou uma verificação de compilação equivalente) para inspeccionar o inicializador de `TEAMS`: tem de ser um `ArrayExpression` cujos elementos são todos objectos, sem elementos que sejam arrays, spreads inesperados ou valores não-objecto.
+- Comparar o número de elementos directos do array com o número de clubes esperado e confirmar que os IDs extraídos desses objectos correspondem exactamente aos IDs validados, sem duplicados.
+- Depois da edição, inspeccionar o diff na zona imediatamente anterior e posterior a cada clube inserido, sobretudo na passagem do último clube existente para o primeiro clube novo. Confirmar que nenhum delimitador `[`, `]`, `{`, `}` ou vírgula foi perdido, duplicado ou deslocado.
+- Executar os testes e o build reais antes de considerar a validação concluída. Se o build falhar por sintaxe, não tentar corrigir apenas o último carácter do ficheiro: localizar a transição estrutural exacta que originou o erro.
+
 ### 5. Imagens
 
 Seguir [github-workflow.md](references/github-workflow.md) e o importador real.
