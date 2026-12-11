@@ -6719,6 +6719,7 @@ export const TEAMS: TeamSeed[] = [{
     "capacity": 42445,
     "founded": 1903,
     "badge": "/assets/badges/club_407.png",
+    "stadiumImage": "/assets/stadiums/tupras-stadyumu-besiktas.jpg",
     "primaryColor": "#080808",
     "secondaryColor": "#F6F6F6",
     "players": [
@@ -6754,6 +6755,7 @@ export const TEAMS: TeamSeed[] = [{
     "capacity": 53978,
     "founded": 1905,
     "badge": "/assets/badges/club_408.png",
+    "stadiumImage": "/assets/stadiums/rams-park-galatasaray.jpg",
     "primaryColor": "#A42039",
     "secondaryColor": "#FFB410",
     "players": [
@@ -6789,6 +6791,7 @@ export const TEAMS: TeamSeed[] = [{
     "capacity": 47430,
     "founded": 1907,
     "badge": "/assets/badges/club_409.png",
+    "stadiumImage": "/assets/stadiums/sukru-saracoglu-fenerbahce.jpg",
     "primaryColor": "#E6DE00",
     "secondaryColor": "#002973",
     "players": [
@@ -6824,6 +6827,7 @@ export const TEAMS: TeamSeed[] = [{
     "capacity": 40782,
     "founded": 1967,
     "badge": "/assets/badges/club_410.png",
+    "stadiumImage": "/assets/stadiums/papara-park-trabzonspor.jpg",
     "primaryColor": "#629CC5",
     "secondaryColor": "#FFFFFF",
     "players": [
