@@ -6711,4 +6711,5 @@ export const TEAMS: TeamSeed[] = [{
       }
     ]
   }
+]
 ];
