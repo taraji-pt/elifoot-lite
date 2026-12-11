@@ -6863,7 +6863,8 @@ export const TEAMS: TeamSeed[] = [{
     "rating": 65,
     "capacity": 22386,
     "founded": 1920,
-    "badge": "",
+    "badge": "/assets/badges/club_411.png",
+    "stadiumImage": "/assets/stadiums/jagiellonia-bialystok.jpg",
     "primaryColor": "#FFDE08",
     "secondaryColor": "#080808",
     "players": [
@@ -6978,7 +6979,8 @@ export const TEAMS: TeamSeed[] = [{
     "rating": 66,
     "capacity": 42837,
     "founded": 1922,
-    "badge": "",
+    "badge": "/assets/badges/club_412.png",
+    "stadiumImage": "/assets/stadiums/lech-poznan.jpg",
     "primaryColor": "#316AB4",
     "secondaryColor": "#FFFFFF",
     "players": [
