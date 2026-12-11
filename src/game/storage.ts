@@ -22,6 +22,7 @@ export function loadGame(): GameState | null {
       team.stadium = seed.stadium;
       team.city = seed.city;
       team.stadiumImage = seed.stadiumImage;
+      if (seed.badge?.trim()) team.badge = seed.badge;
     }
     return state;
   } catch {

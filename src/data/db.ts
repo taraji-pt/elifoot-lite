@@ -14,6 +14,7 @@ type RawRec = { [K in "id" | "name" | "country" | "stadium" | "city" | "stadiumI
 const deepClone = <T,>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
 
 const CLUBS_403_406_MIGRATION_KEY = "elifoot-db-migration-clubs-403-406-v1";
+const CLUBS_413_416_MIGRATION_KEY = "elifoot-db-migration-clubs-413-416-v1";
 
 /** Acrescenta apenas os IDs de uma migração de catálogo ainda não presentes. */
 export function mergeMissingDefaultTeams(
@@ -112,9 +113,29 @@ export function loadDatabase(): TeamSeed[] {
     let result = migratedTeams;
     try {
       if (window.localStorage.getItem(CLUBS_403_406_MIGRATION_KEY) !== "done") {
-        result = mergeMissingDefaultTeams(migratedTeams, defaults, [403, 404, 405, 406]);
+        result = mergeMissingDefaultTeams(result, defaults, [403, 404, 405, 406]);
         window.localStorage.setItem(KEY, JSON.stringify(result));
         window.localStorage.setItem(CLUBS_403_406_MIGRATION_KEY, "done");
+      }
+
+      // Acrescenta os clubes importados mais recentemente às bases locais antigas.
+      // Se o clube já existir numa base personalizada, só completa os caminhos
+      // dos assets quando estiverem vazios; as restantes edições são preservadas.
+      if (window.localStorage.getItem(CLUBS_413_416_MIGRATION_KEY) !== "done") {
+        const recentIds = [413, 414, 415, 416];
+        const merged = mergeMissingDefaultTeams(result, defaults, recentIds);
+        const recentDefaults = new Map(defaults.filter((team) => recentIds.includes(team.id)).map((team) => [team.id, team]));
+        result = merged.map((team) => {
+          const source = recentDefaults.get(team.id);
+          if (!source) return team;
+          return {
+            ...team,
+            badge: team.badge?.trim() ? team.badge : source.badge,
+            stadiumImage: team.stadiumImage?.trim() ? team.stadiumImage : source.stadiumImage,
+          };
+        });
+        window.localStorage.setItem(KEY, JSON.stringify(result));
+        window.localStorage.setItem(CLUBS_413_416_MIGRATION_KEY, "done");
       }
     } catch {
       // Mantém a base migrada em memória; tenta novamente numa próxima abertura.
