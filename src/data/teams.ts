@@ -7328,7 +7328,8 @@ export const TEAMS: TeamSeed[] = [{
   "rating": 72,
   "capacity": 60363,
   "founded": 1888,
-  "badge": "",
+  "badge": "/assets/badges/club_415.png",
+  "stadiumImage": "/assets/stadiums/celtic.jpg",
   "primaryColor": "#08A429",
   "secondaryColor": "#FFFFFF",
   "players": [
@@ -7443,7 +7444,8 @@ export const TEAMS: TeamSeed[] = [{
   "rating": 65,
   "capacity": 20099,
   "founded": 1874,
-  "badge": "",
+  "badge": "/assets/badges/club_416.png",
+  "stadiumImage": "/assets/stadiums/hearts.jpg",
   "primaryColor": "#4A1829",
   "secondaryColor": "#FFFFFF",
   "players": [
