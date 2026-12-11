@@ -27,9 +27,6 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "Escolhe titulares, joga, faz substituições e sobe de divisão." },
       
     ],
-    links: [
-      { rel: "icon", href: `${import.meta.env.BASE_URL}tt-foot-icon.svg`, type: "image/svg+xml" },
-    ],
   }),
   component: () => (
     <GameProvider>
