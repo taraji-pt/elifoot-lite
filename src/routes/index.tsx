@@ -21,9 +21,9 @@ import { FORMATION_GROUPS } from "@/game/formations";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Mini Elifoot — Gere a tua equipa" },
+      { title: "TT Foot — Gere a tua equipa" },
       { name: "description", content: "Escolhe titulares, joga, faz substituições e sobe de divisão." },
-      { property: "og:title", content: "Mini Elifoot — Gere a tua equipa" },
+      { property: "og:title", content: "TT Foot — Gere a tua equipa" },
       { property: "og:description", content: "Escolhe titulares, joga, faz substituições e sobe de divisão." },
       
     ],
@@ -76,7 +76,7 @@ function Landing({ onEnter }: { onEnter: () => void }) {
             <span className="h-px w-10 bg-lime-300" /> A tua equipa. A tua história.
           </div>
           <h1 className="text-6xl font-black uppercase leading-[0.88] tracking-[-0.065em] sm:text-8xl lg:text-[7.5rem]">
-            Mini<br /><span className="text-lime-300">Elifoot</span>
+            TT<br /><span className="text-lime-300">Foot</span>
           </h1>
           <p className="mt-7 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
             Constrói o plantel. Escolhe a táctica. Vive cada jornada. Leva o teu clube até ao topo.
@@ -135,7 +135,7 @@ function Start() {
     <div className="min-h-screen bg-[#101812] px-4 py-6 text-foreground sm:px-6 sm:py-10">
       <div className="mx-auto max-w-5xl">
         <div className="mb-8 flex items-center justify-between gap-3">
-          <button type="button" onClick={() => setStep(1)} className="text-left text-xl font-black uppercase tracking-tight text-white">Mini <span className="text-lime-300">Elifoot</span></button>
+          <button type="button" onClick={() => setStep(1)} className="text-left text-xl font-black uppercase tracking-tight text-white">TT <span className="text-lime-300">Foot</span></button>
           <div className="flex items-center gap-3">
             {saveExists && <button className="rounded-md border border-white/20 px-3 py-2 text-xs font-bold text-white hover:bg-white/10" onClick={load}>Continuar jogo guardado</button>}
             <Link to="/editor" className="rounded-md border border-white/20 px-3 py-2 text-xs font-bold text-white hover:bg-white/10">Editor de clubes</Link>
