@@ -6245,4 +6245,467 @@ export const TEAMS: TeamSeed[] = [{
       { "name": "Jesse Derry", "position": "AV", "nationality": "ENG" }
     ]
   }
+,
+[
+  {
+    "id": 403,
+    "name": "Sport Clube União Torreense",
+    "country": "POR",
+    "stadium": "Estádio Manuel Marques",
+    "city": "Torres Vedras",
+    "rating": 62,
+    "capacity": 12000,
+    "founded": 2009,
+    "badge": "",
+    "primaryColor": "#E60000",
+    "secondaryColor": "#FFFFFF",
+    "players": [
+      {
+        "name": "Adriel",
+        "position": "GR",
+        "nationality": "BRA"
+      },
+      {
+        "name": "Lucas Paes",
+        "position": "GR",
+        "nationality": "BRA"
+      },
+      {
+        "name": "Javi Vázquez",
+        "position": "DEF",
+        "nationality": "ESP"
+      },
+      {
+        "name": "Hugo Pérez",
+        "position": "DEF",
+        "nationality": "ESP"
+      },
+      {
+        "name": "Mohamed Ali Diadié",
+        "position": "DEF",
+        "nationality": "MTN"
+      },
+      {
+        "name": "Juan María Alcedo",
+        "position": "DEF",
+        "nationality": "ESP"
+      },
+      {
+        "name": "Volnei",
+        "position": "DEF",
+        "nationality": "BRA"
+      },
+      {
+        "name": "Stopira",
+        "position": "DEF",
+        "nationality": "CPV"
+      },
+      {
+        "name": "Manu Pozo",
+        "position": "MED",
+        "nationality": "ESP"
+      },
+      {
+        "name": "João Marques",
+        "position": "MED",
+        "nationality": "POR"
+      },
+      {
+        "name": "Costinha",
+        "position": "MED",
+        "nationality": "POR"
+      },
+      {
+        "name": "Alejandro Alfaro",
+        "position": "MED",
+        "nationality": "ESP"
+      },
+      {
+        "name": "Joel Romero",
+        "position": "MED",
+        "nationality": "COL"
+      },
+      {
+        "name": "Zé Breno",
+        "position": "MED",
+        "nationality": "BRA"
+      },
+      {
+        "name": "Luis Quintero",
+        "position": "AV",
+        "nationality": "COL"
+      },
+      {
+        "name": "Malik Abubakari",
+        "position": "AV",
+        "nationality": "GHA"
+      },
+      {
+        "name": "Karem Zoabi",
+        "position": "AV",
+        "nationality": "ISR"
+      },
+      {
+        "name": "Jorge Aguirre",
+        "position": "AV",
+        "nationality": "CUB"
+      },
+      {
+        "name": "Carlos Reina",
+        "position": "AV",
+        "nationality": "ESP"
+      },
+      {
+        "name": "Paulinho",
+        "position": "AV",
+        "nationality": "BRA"
+      }
+    ]
+  },
+  {
+    "id": 404,
+    "name": "Sport Lisboa e Benfica",
+    "country": "POR",
+    "stadium": "Estádio da Luz",
+    "city": "Lisbon",
+    "rating": 79,
+    "capacity": 68100,
+    "founded": 1904,
+    "badge": "",
+    "primaryColor": "#CD1018",
+    "secondaryColor": "#FFFFFF",
+    "players": [
+      {
+        "name": "Anatolii Trubin",
+        "position": "GR",
+        "nationality": "UKR"
+      },
+      {
+        "name": "Samuel Soares",
+        "position": "GR",
+        "nationality": "POR"
+      },
+      {
+        "name": "Tomás Araújo",
+        "position": "DEF",
+        "nationality": "POR"
+      },
+      {
+        "name": "Alexander Bah",
+        "position": "DEF",
+        "nationality": "DEN"
+      },
+      {
+        "name": "Clément Lenglet",
+        "position": "DEF",
+        "nationality": "FRA"
+      },
+      {
+        "name": "Samuel Dahl",
+        "position": "DEF",
+        "nationality": "SWE"
+      },
+      {
+        "name": "Souffian El Karouani",
+        "position": "DEF",
+        "nationality": "MAR"
+      },
+      {
+        "name": "Martim Pereira",
+        "position": "DEF",
+        "nationality": "POR"
+      },
+      {
+        "name": "Gianluca Prestianni",
+        "position": "MED",
+        "nationality": "ARG"
+      },
+      {
+        "name": "Fredrik Aursnes",
+        "position": "MED",
+        "nationality": "NOR"
+      },
+      {
+        "name": "João Palhinha",
+        "position": "MED",
+        "nationality": "POR"
+      },
+      {
+        "name": "Andreas Schjelderup",
+        "position": "MED",
+        "nationality": "NOR"
+      },
+      {
+        "name": "Claudio Echeverri",
+        "position": "MED",
+        "nationality": "ARG"
+      },
+      {
+        "name": "Deivid Vieira",
+        "position": "MED",
+        "nationality": "BRA"
+      },
+      {
+        "name": "Vangelis Pavlidis",
+        "position": "AV",
+        "nationality": "GRE"
+      },
+      {
+        "name": "Rafa",
+        "position": "AV",
+        "nationality": "POR"
+      },
+      {
+        "name": "Jhon Durán",
+        "position": "AV",
+        "nationality": "COL"
+      },
+      {
+        "name": "Tiago Rodrigues",
+        "position": "AV",
+        "nationality": "POR"
+      },
+      {
+        "name": "Alan Santos",
+        "position": "AV",
+        "nationality": "BRA"
+      },
+      {
+        "name": "Anisse Saidi",
+        "position": "AV",
+        "nationality": "TUN"
+      }
+    ]
+  },
+  {
+    "id": 405,
+    "name": "Futebol Clube do Porto",
+    "country": "POR",
+    "stadium": "Estádio do Dragão",
+    "city": "Porto",
+    "rating": 80,
+    "capacity": 50033,
+    "founded": 1893,
+    "badge": "",
+    "primaryColor": "#FFFFFF",
+    "secondaryColor": "#20397B",
+    "players": [
+      {
+        "name": "Diogo Costa",
+        "position": "GR",
+        "nationality": "POR"
+      },
+      {
+        "name": "Cláudio Ramos",
+        "position": "GR",
+        "nationality": "POR"
+      },
+      {
+        "name": "Jakub Kiwior",
+        "position": "DEF",
+        "nationality": "POL"
+      },
+      {
+        "name": "Jan Bednarek",
+        "position": "DEF",
+        "nationality": "POL"
+      },
+      {
+        "name": "Alberto Costa",
+        "position": "DEF",
+        "nationality": "POR"
+      },
+      {
+        "name": "Pablo Rosario",
+        "position": "DEF",
+        "nationality": "DOM"
+      },
+      {
+        "name": "Nehuén Pérez",
+        "position": "DEF",
+        "nationality": "ARG"
+      },
+      {
+        "name": "Souza",
+        "position": "DEF",
+        "nationality": "BRA"
+      },
+      {
+        "name": "Victor Froholdt",
+        "position": "MED",
+        "nationality": "DEN"
+      },
+      {
+        "name": "Gabri Veiga",
+        "position": "MED",
+        "nationality": "ESP"
+      },
+      {
+        "name": "William Gomes",
+        "position": "MED",
+        "nationality": "BRA"
+      },
+      {
+        "name": "Hwang In-Beom",
+        "position": "MED",
+        "nationality": "KOR"
+      },
+      {
+        "name": "Séko Fofana",
+        "position": "MED",
+        "nationality": "CIV"
+      },
+      {
+        "name": "Gideon Otabil",
+        "position": "MED",
+        "nationality": "GHA"
+      },
+      {
+        "name": "Pepê",
+        "position": "AV",
+        "nationality": "BRA"
+      },
+      {
+        "name": "Samu Aghehowa",
+        "position": "AV",
+        "nationality": "ESP"
+      },
+      {
+        "name": "Santiago Giménez",
+        "position": "AV",
+        "nationality": "MEX"
+      },
+      {
+        "name": "André Silva",
+        "position": "AV",
+        "nationality": "POR"
+      },
+      {
+        "name": "Oskar Pietuszewski",
+        "position": "AV",
+        "nationality": "POL"
+      },
+      {
+        "name": "Gabriel Mec",
+        "position": "AV",
+        "nationality": "BRA"
+      }
+    ]
+  },
+  {
+    "id": 406,
+    "name": "Sporting Clube de Braga",
+    "country": "POR",
+    "stadium": "Estádio Municipal de Braga",
+    "city": "Braga",
+    "rating": 75,
+    "capacity": 30286,
+    "founded": 1921,
+    "badge": "",
+    "primaryColor": "#CD1018",
+    "secondaryColor": "#FFFFFF",
+    "players": [
+      {
+        "name": "Bernardo Fontes",
+        "position": "GR",
+        "nationality": "BRA"
+      },
+      {
+        "name": "Lukas Pelegrin",
+        "position": "GR",
+        "nationality": "SVK"
+      },
+      {
+        "name": "Víctor Gómez",
+        "position": "DEF",
+        "nationality": "ESP"
+      },
+      {
+        "name": "Gustaf Lagerbielke",
+        "position": "DEF",
+        "nationality": "SWE"
+      },
+      {
+        "name": "Vitor Carvalho",
+        "position": "DEF",
+        "nationality": "BRA"
+      },
+      {
+        "name": "Sikou Niakaté",
+        "position": "DEF",
+        "nationality": "MLI"
+      },
+      {
+        "name": "Diogo Travassos",
+        "position": "DEF",
+        "nationality": "POR"
+      },
+      {
+        "name": "Bright Arrey-Mbi",
+        "position": "DEF",
+        "nationality": "GER"
+      },
+      {
+        "name": "João Moutinho",
+        "position": "MED",
+        "nationality": "POR"
+      },
+      {
+        "name": "Demir Ege Tıknaz",
+        "position": "MED",
+        "nationality": "TUR"
+      },
+      {
+        "name": "Mario Dorgeles",
+        "position": "MED",
+        "nationality": "CIV"
+      },
+      {
+        "name": "Gabriel Silva",
+        "position": "MED",
+        "nationality": "BRA"
+      },
+      {
+        "name": "Jean-Baptiste Gorby",
+        "position": "MED",
+        "nationality": "FRA"
+      },
+      {
+        "name": "Diego Rodrigues",
+        "position": "MED",
+        "nationality": "POR"
+      },
+      {
+        "name": "Ricardo Horta",
+        "position": "AV",
+        "nationality": "POR"
+      },
+      {
+        "name": "Pau Víctor",
+        "position": "AV",
+        "nationality": "ESP"
+      },
+      {
+        "name": "Jonas Wind",
+        "position": "AV",
+        "nationality": "DEN"
+      },
+      {
+        "name": "Jovan Milošević",
+        "position": "AV",
+        "nationality": "SRB"
+      },
+      {
+        "name": "Sayfiddin Sodiqov",
+        "position": "AV",
+        "nationality": "UZB"
+      },
+      {
+        "name": "Ronaldir Catatau",
+        "position": "AV",
+        "nationality": "BRA"
+      }
+    ]
+  }
+]
 ];
