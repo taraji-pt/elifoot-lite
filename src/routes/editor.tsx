@@ -22,9 +22,9 @@ import { POSITIONS, type Position } from "@/game/types";
 export const Route = createFileRoute("/editor")({
   head: () => ({
     meta: [
-      { title: "Editor de Clubes — Mini Elifoot" },
+      { title: "Editor de Clubes — TT Foot" },
       { name: "description", content: "Cria e edita clubes, plantéis, cores e países da tua base de dados." },
-      { property: "og:title", content: "Editor de Clubes — Mini Elifoot" },
+      { property: "og:title", content: "Editor de Clubes — TT Foot" },
       { property: "og:description", content: "Cria e edita clubes, plantéis, cores e países da tua base de dados." },
     ],
   }),
