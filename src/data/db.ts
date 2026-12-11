@@ -189,10 +189,15 @@ export function nextTeamId(teams: TeamSeed[]): number {
 /** Países presentes na base de dados, com o número de clubes de cada um. */
 export function countryList(teams: TeamSeed[]): { code: string; count: number }[] {
   const counts = new Map<string, number>();
-  for (const t of teams) counts.set(t.country, (counts.get(t.country) ?? 0) + 1);
+  for (const team of teams) {
+    // Bases antigas/importadas podem conter clubes sem código de país.
+    // Normaliza aqui para impedir que a ordenação receba um valor undefined.
+    const code = String(team?.country ?? "POR").trim().toUpperCase() || "POR";
+    counts.set(code, (counts.get(code) ?? 0) + 1);
+  }
   return [...counts.entries()]
     .map(([code, count]) => ({ code, count }))
-    .sort((a, b) => b.count - a.count || a.code.localeCompare(b.code));
+    .sort((a, b) => b.count - a.count || String(a.code).localeCompare(String(b.code)));
 }
 
 export function emptyTeam(id: number): TeamSeed {
