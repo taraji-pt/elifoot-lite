@@ -1,0 +1,26 @@
+[
+  {
+    "team_id": 407,
+    "badge_url": "https://sortitoutsi.b-cdn.net/uploads/team/club_1866.png",
+    "stadium_url": "https://sortitoutsidospaces.b-cdn.net/media/SjSF242crE4eDpmcbfdHG5NMOM1DDzeJCOt3oBeV.jpg?width=800&height=600",
+    "stadium_filename": "tupras-stadyumu-besiktas"
+  },
+  {
+    "team_id": 408,
+    "badge_url": "https://sortitoutsi.b-cdn.net/uploads/team/club_1871.png",
+    "stadium_url": "https://sortitoutsi.b-cdn.net/uploads/media_2025/DzdZb0Hjh40NjOLLqn6jBBjd7JiYLg0GT5ehbDRF.jpg?width=800&height=600",
+    "stadium_filename": "rams-park-galatasaray"
+  },
+  {
+    "team_id": 409,
+    "badge_url": "https://sortitoutsi.b-cdn.net/uploads/team/club_1870.png",
+    "stadium_url": "https://sortitoutsiidospaces.b-cdn.net/media/2HhoYyHhZQFtHvyzLMfpH1yUuZzHrCbiL3cSCnS2.jpg?width=800&height=600",
+    "stadium_filename": "sukru-saracoglu-fenerbahce"
+  },
+  {
+    "team_id": 410,
+    "badge_url": "https://sortitoutsi.b-cdn.net/uploads/team/club_1879.png",
+    "stadium_url": "https://sortitoutsiidospaces.b-cdn.net/media/3RvtyEZMFbX2xCu4IO5I8Nn8nMXtoLO1SmsVlYnG.jpg?width=800&height=600",
+    "stadium_filename": "papara-park-trabzonspor"
+  }
+]
