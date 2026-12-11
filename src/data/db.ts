@@ -13,21 +13,23 @@ type RawRec = { [K in "id" | "name" | "country" | "stadium" | "city" | "stadiumI
 
 const deepClone = <T,>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
 
-/**
- * Acrescenta os clubes de catálogo que foram introduzidos depois da base local.
- * Os IDs são sequenciais: o maior ID guardado funciona como marca de versão.
- * Não repõe IDs ausentes abaixo dessa marca, pois podem ter sido apagados
- * intencionalmente pelo utilizador.
- */
-export function mergeNewerDefaultTeams(parsed: TeamSeed[], defaults: TeamSeed[]): TeamSeed[] {
+const CLUBS_403_406_MIGRATION_KEY = "elifoot-db-migration-clubs-403-406-v1";
+
+/** Acrescenta apenas os IDs de uma migração de catálogo ainda não presentes. */
+export function mergeMissingDefaultTeams(
+  parsed: TeamSeed[],
+  defaults: TeamSeed[],
+  ids: number[],
+): TeamSeed[] {
   const merged = parsed.map((team) => ({ ...team }));
   const existingIds = new Set(merged.map((team) => team.id));
-  const highestStoredId = merged.reduce((max, team) => Math.max(max, team.id), 0);
+  const defaultsById = new Map(defaults.map((team) => [team.id, team]));
 
-  for (const source of defaults) {
-    if (source.id > highestStoredId && !existingIds.has(source.id)) {
+  for (const id of ids) {
+    const source = defaultsById.get(id);
+    if (source && !existingIds.has(id)) {
       merged.push(deepClone(source));
-      existingIds.add(source.id);
+      existingIds.add(id);
     }
   }
 
@@ -104,9 +106,20 @@ export function loadDatabase(): TeamSeed[] {
       }
       return migrated;
     });
-    // Acrescenta automaticamente os clubes com IDs posteriores à última versão local.
-    // Assim, futuras importações não exigem actualizar uma lista fixa de IDs.
-    return mergeNewerDefaultTeams(migratedTeams, defaults);
+    // Migração pontual: não depende do maior ID local, que pode incluir clubes
+    // criados pelo utilizador. Grava o resultado e uma marca para não repor clubes
+    // que o utilizador venha a apagar intencionalmente depois desta actualização.
+    let result = migratedTeams;
+    try {
+      if (window.localStorage.getItem(CLUBS_403_406_MIGRATION_KEY) !== "done") {
+        result = mergeMissingDefaultTeams(migratedTeams, defaults, [403, 404, 405, 406]);
+        window.localStorage.setItem(KEY, JSON.stringify(result));
+        window.localStorage.setItem(CLUBS_403_406_MIGRATION_KEY, "done");
+      }
+    } catch {
+      // Mantém a base migrada em memória; tenta novamente numa próxima abertura.
+    }
+    return result;
   } catch {
     return defaultDatabase();
   }
@@ -120,6 +133,7 @@ export function saveDatabase(teams: TeamSeed[]) {
 export function resetDatabase() {
   if (typeof window === "undefined") return;
   window.localStorage.removeItem(KEY);
+  window.localStorage.removeItem(CLUBS_403_406_MIGRATION_KEY);
 }
 
 export function isCustomDatabase(): boolean {
