@@ -13,6 +13,27 @@ type RawRec = { [K in "id" | "name" | "country" | "stadium" | "city" | "stadiumI
 
 const deepClone = <T,>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
 
+/**
+ * Acrescenta os clubes de catálogo que foram introduzidos depois da base local.
+ * Os IDs são sequenciais: o maior ID guardado funciona como marca de versão.
+ * Não repõe IDs ausentes abaixo dessa marca, pois podem ter sido apagados
+ * intencionalmente pelo utilizador.
+ */
+export function mergeNewerDefaultTeams(parsed: TeamSeed[], defaults: TeamSeed[]): TeamSeed[] {
+  const merged = parsed.map((team) => ({ ...team }));
+  const existingIds = new Set(merged.map((team) => team.id));
+  const highestStoredId = merged.reduce((max, team) => Math.max(max, team.id), 0);
+
+  for (const source of defaults) {
+    if (source.id > highestStoredId && !existingIds.has(source.id)) {
+      merged.push(deepClone(source));
+      existingIds.add(source.id);
+    }
+  }
+
+  return merged;
+}
+
 export function defaultDatabase(): TeamSeed[] {
   return deepClone(TEAMS);
 }
@@ -83,14 +104,9 @@ export function loadDatabase(): TeamSeed[] {
       }
       return migrated;
     });
-    // Acrescenta apenas os clubes recém-importados à base personalizada já existente.
-    for (const id of [376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394]) {
-      const source = defaultsById.get(id);
-      if (source && !migratedTeams.some((team) => team.id === id)) {
-        migratedTeams.push(deepClone(source));
-      }
-    }
-    return migratedTeams;
+    // Acrescenta automaticamente os clubes com IDs posteriores à última versão local.
+    // Assim, futuras importações não exigem actualizar uma lista fixa de IDs.
+    return mergeNewerDefaultTeams(migratedTeams, defaults);
   } catch {
     return defaultDatabase();
   }
