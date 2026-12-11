@@ -3231,7 +3231,7 @@ export const TEAMS: TeamSeed[] = [{
     {
       "name": "Abiboulaye Hainikoye",
       "position": "GR",
-      "nationality": "NER"
+      "nationality": "NIG"
     },
     {
       "name": "Yassin El Welly",
