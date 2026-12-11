@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title">
+<title id="title">TT Foot</title>
+<defs>
+ <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D2FF69"/><stop offset=".52" stop-color="#83DB32"/><stop offset="1" stop-color="#39A91F"/></linearGradient>
+ <linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dce8df"/></linearGradient>
+</defs>
+<path d="M92 150Q104 55 206 55H450Q530 55 542 140M105 268Q170 370 320 380Q470 365 520 255" fill="none" stroke="url(#lime)" stroke-width="20" stroke-linecap="round"/>
+<path d="M116 154H285L266 207H216L187 306H117L147 207H96Z" fill="url(#white)"/>
+<path d="M270 154H438L421 207H369L341 306H270L299 207H250Z" fill="url(#lime)"/>
+<text x="565" y="270" font-family="Arial,sans-serif" font-size="142" font-style="italic" font-weight="900" letter-spacing="-8" fill="url(#white)">FOOT</text>
+<path d="M294 337Q320 298 347 337L365 367Q331 393 296 367Z" fill="#f7fff7" stroke="#9be34c" stroke-width="5"/>
+<path d="M316 328l15 11-5 18h-19l-7-17zM347 337l12 12-6 15-15-7 5-18M307 357h19l10 14-18 7-14-10z" fill="#102017"/>
+</svg>
