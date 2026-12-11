@@ -77,10 +77,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Mini Elifoot — Gestão de Futebol" },
-      { name: "description", content: "Jogo simples de gestão de futebol inspirado no Elifoot." },
+      { title: "TT Foot — Gestão de Futebol" },
+      { name: "description", content: "Jogo de gestão de futebol." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Mini Elifoot" },
+      { property: "og:title", content: "TT Foot" },
       { property: "og:description", content: "Gere a tua equipa, joga o campeonato e sobe de divisão." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
