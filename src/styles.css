@@ -221,7 +221,7 @@ body { font-family: "Inter", system-ui, sans-serif; }
 }
 
 
-/* Mini Elifoot v1 visual language — presentation only */
+/* TT Foot v1 visual language — presentation only */
 :root {
   --background: oklch(0.155 0.022 155);
   --foreground: oklch(0.955 0.018 115);
@@ -249,7 +249,7 @@ body {
 }
 .font-mono-num { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
 
-/* Mini Elifoot v1.0 — global visual system */
+/* TT Foot v1.0 — global visual system */
 :root {
   --brand-lime: #BBF451;
   --background: #101812;
