@@ -6244,9 +6244,7 @@ export const TEAMS: TeamSeed[] = [{
       { "name": "Flávio Gonçalves", "position": "AV", "nationality": "POR" },
       { "name": "Jesse Derry", "position": "AV", "nationality": "ENG" }
     ]
-  }
-,
-[
+  },
   {
     "id": 403,
     "name": "Sport Clube União Torreense",
